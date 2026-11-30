@@ -20,7 +20,7 @@
     "issues": "https://github.com/TerraformersMC/ModMenu/issues"
   },
   "depends": {
-    "fabric-resource-loader-v0": "*",
+    "fabric-resource-loader-v1": "*",
     "fabric-screen-api-v1": "*",
     "fabric-key-binding-api-v1": "*",
     "fabric-lifecycle-events-v1": "*",
@@ -30,6 +30,7 @@
   "authors": [
     "Prospector",
     "haykam821",
+    "gniftygnome",
     "TerraformersMC"
   ],
   "contributors": [
@@ -97,10 +98,13 @@
     "Benjamin-Norton",
     "triphora",
     "Pyrrha",
-	"sakura-ryoko",
-	"gniftygnome",
-	"lowercasebtw",
-	"tnoctua"
+    "sakura-ryoko",
+    "lowercasebtw",
+    "tnoctua",
+    "litetex",
+    "Starmoe(Celestia)",
+    "Coredex",
+    "LostLuma"
   ],
   "description": "Adds a mod menu to view the list of mods you have installed.",
   "mixins": [

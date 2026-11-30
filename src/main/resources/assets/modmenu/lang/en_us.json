@@ -39,7 +39,10 @@
   "modmenu.badge.forge": "Forge",
   "modmenu.badge.modpack": "Modpack",
   "modmenu.badge.minecraft": "Minecraft",
-  
+
+  "modmenu.modrinth.v2_removed.title": "Update check failed",
+  "modmenu.modrinth.v2_removed.description": "Cannot check for updates because Modrinth's API v2 is no longer available.",
+
   "modmenu.dropInfo.line1": "Drag and drop files into",
   "modmenu.dropInfo.line2": "this window to add mods",
   "modmenu.dropConfirm": "Do you want to copy the following mods into the mods directory?",
@@ -63,9 +66,11 @@
   "modmenu.experimental": "(Mod Menu update checker is experimental!)",
   "modmenu.childHasUpdate": "A child of this mod has an update available.",
   "modmenu.updateText": "v%s on %s",
+  "modmenu.updateText.nonNumerical": "%s on %s",
   "modmenu.install_version": "Install version %s",
   "modmenu.downloadLink": "Download",
-  
+
+  "modmenu.bluesky": "Bluesky",
   "modmenu.buymeacoffee": "Buy Me a Coffee",
   "modmenu.coindrop": "Coindrop",
   "modmenu.crowdin": "Crowdin",
@@ -84,8 +89,8 @@
   "modmenu.paypal": "PayPal",
   "modmenu.reddit": "Reddit",
   "modmenu.twitch": "Twitch",
-  "modmenu.twitter": "X (Twitter)",
   "modmenu.wiki": "Wiki",
+  "modmenu.twitter": "X (Twitter)",
   "modmenu.youtube": "YouTube",
   
   "modmenu.credits.role.author": "Authors",
@@ -113,6 +118,7 @@
   "option.modmenu.show_libraries": "Libraries",
   "option.modmenu.show_libraries.true": "Shown",
   "option.modmenu.show_libraries.false": "Hidden",
+  "option.modmenu.show_libraries.with_config": "With Config",
   "option.modmenu.hide_config_buttons": "Config Buttons",
   "option.modmenu.hide_config_buttons.true": "Hidden",
   "option.modmenu.hide_config_buttons.false": "Shown",

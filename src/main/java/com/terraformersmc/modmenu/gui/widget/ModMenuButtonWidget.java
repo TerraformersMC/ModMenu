@@ -3,34 +3,33 @@ package com.terraformersmc.modmenu.gui.widget;
 import com.terraformersmc.modmenu.ModMenu;
 import com.terraformersmc.modmenu.config.ModMenuConfig;
 import com.terraformersmc.modmenu.gui.ModsScreen;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.gui.DrawContext;
-import net.minecraft.client.gui.screen.Screen;
-import net.minecraft.client.gui.widget.ButtonWidget;
-import net.minecraft.text.Text;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.screens.Screen;
 
-public class ModMenuButtonWidget extends ButtonWidget {
-	public ModMenuButtonWidget(int x, int y, int width, int height, Text text, Screen screen) {
-		super(
-			x,
-			y,
-			width,
-			height,
-			text,
-			button -> MinecraftClient.getInstance().setScreen(new ModsScreen(screen)),
-			ButtonWidget.DEFAULT_NARRATION_SUPPLIER
-		);
-	}
+public class ModMenuButtonWidget extends Button {
+    public ModMenuButtonWidget(int x, int y, int width, int height, net.minecraft.network.chat.Component text, Screen screen) {
+        super(
+                x,
+                y,
+                width,
+                height,
+                text,
+                button -> Minecraft.getInstance().setScreen(new ModsScreen(screen)),
+                Button.DEFAULT_NARRATION
+        );
+    }
 
-	@Override
-	public void renderWidget(DrawContext drawContext, int mouseX, int mouseY, float delta) {
-		super.renderWidget(drawContext, mouseX, mouseY, delta);
-		if (ModMenuConfig.BUTTON_UPDATE_BADGE.getValue() && ModMenu.areModUpdatesAvailable()) {
-			UpdateAvailableBadge.renderBadge(
-				drawContext,
-				this.width + this.getX() - 13,
-				this.height / 2 + this.getY() - 5
-			);
-		}
-	}
+    @Override
+    public void renderWidget(GuiGraphics drawContext, int mouseX, int mouseY, float delta) {
+        super.renderWidget(drawContext, mouseX, mouseY, delta);
+        if (ModMenuConfig.BUTTON_UPDATE_BADGE.getValue() && ModMenu.areModUpdatesAvailable() && alpha >= 1.0f) {
+            UpdateAvailableBadge.renderBadge(
+                    drawContext,
+                    this.width + this.getX() - 13,
+                    this.height / 2 + this.getY() - 5
+            );
+        }
+    }
 }
