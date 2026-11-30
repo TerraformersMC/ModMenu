@@ -8,203 +8,202 @@ import com.terraformersmc.modmenu.util.mod.Mod;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
 import net.fabricmc.loader.api.metadata.ContactInformation;
-import net.minecraft.client.texture.NativeImageBackedTexture;
-import org.jetbrains.annotations.NotNull;
-import org.jetbrains.annotations.Nullable;
+import net.minecraft.client.renderer.texture.DynamicTexture;
+import org.jspecify.annotations.Nullable;
 
 import java.util.*;
 
 public class FabricDummyParentMod implements Mod {
-	private final String id;
-	private final FabricMod host;
-	private boolean childHasUpdate;
+    private final String id;
+    private final FabricMod host;
+    private boolean childHasUpdate;
 
-	public FabricDummyParentMod(FabricMod host, String id) {
-		this.host = host;
-		this.id = id;
-	}
+    public FabricDummyParentMod(FabricMod host, String id) {
+        this.host = host;
+        this.id = id;
+    }
 
-	@Override
-	public @NotNull String getId() {
-		return id;
-	}
+    @Override
+    public String getId() {
+        return id;
+    }
 
-	@Override
-	public @NotNull String getName() {
-		FabricMod.ModMenuData.DummyParentData parentData = host.getModMenuData().getDummyParentData();
-		if (parentData != null) {
-			return parentData.getName().orElse("");
-		}
-		if (id.equals("fabric-api")) {
-			return "Fabric API";
-		}
-		return id;
-	}
+    @Override
+    public String getName() {
+        FabricMod.ModMenuData.DummyParentData parentData = host.getModMenuData().getDummyParentData();
+        if (parentData != null) {
+            return parentData.getName().orElseGet(parentData::getId);
+        }
+        if (id.equals("fabric-api")) {
+            return "Fabric API";
+        }
+        return id;
+    }
 
-	@Override
-	public @NotNull NativeImageBackedTexture getIcon(FabricIconHandler iconHandler, int i) {
-		String iconSourceId = host.getId();
-		FabricMod.ModMenuData.DummyParentData parentData = host.getModMenuData().getDummyParentData();
-		String iconPath = null;
-		if (parentData != null) {
-			iconPath = parentData.getIcon().orElse(null);
-		}
-		if ("inherit".equals(iconPath)) {
-			return host.getIcon(iconHandler, i);
-		}
-		if (iconPath == null) {
-			iconSourceId = ModMenu.MOD_ID;
-			if (id.equals("fabric-api")) {
-				iconPath = "assets/" + ModMenu.MOD_ID + "/fabric.png";
-			} else {
-				iconPath = "assets/" + ModMenu.MOD_ID + "/unknown_parent.png";
-			}
-		}
-		final String finalIconSourceId = iconSourceId;
-		ModContainer iconSource = FabricLoader.getInstance()
-			.getModContainer(iconSourceId)
-			.orElseThrow(() -> new RuntimeException("Cannot get ModContainer for Fabric mod with id " + finalIconSourceId));
-		return Objects.requireNonNull(
-			iconHandler.createIcon(iconSource, iconPath),
-			"Mod icon for " + getId() + " is null somehow (should be filled with default in this case)"
-		);
-	}
+    @Override
+    public DynamicTexture getIcon(FabricIconHandler iconHandler, int i) {
+        String iconSourceId = host.getId();
+        FabricMod.ModMenuData.DummyParentData parentData = host.getModMenuData().getDummyParentData();
+        String iconPath = null;
+        if (parentData != null) {
+            iconPath = parentData.getIcon().orElse(null);
+        }
+        if ("inherit".equals(iconPath)) {
+            return host.getIcon(iconHandler, i);
+        }
+        if (iconPath == null) {
+            iconSourceId = ModMenu.MOD_ID;
+            if (id.equals("fabric-api")) {
+                iconPath = "assets/" + ModMenu.MOD_ID + "/fabric.png";
+            } else {
+                iconPath = "assets/" + ModMenu.MOD_ID + "/unknown_parent.png";
+            }
+        }
+        final String finalIconSourceId = iconSourceId;
+        ModContainer iconSource = FabricLoader.getInstance()
+                .getModContainer(iconSourceId)
+                .orElseThrow(() -> new RuntimeException("Cannot get ModContainer for Fabric mod with id " + finalIconSourceId));
+        return Objects.requireNonNull(
+                iconHandler.createIcon(iconSource, iconPath),
+                "Mod icon for " + getId() + " is null somehow (should be filled with default in this case)"
+        );
+    }
 
-	@Override
-	public @NotNull String getDescription() {
-		FabricMod.ModMenuData.DummyParentData parentData = host.getModMenuData().getDummyParentData();
-		if (parentData != null) {
-			return parentData.getDescription().orElse("");
-		}
-		return "";
-	}
+    @Override
+    public String getDescription() {
+        FabricMod.ModMenuData.DummyParentData parentData = host.getModMenuData().getDummyParentData();
+        if (parentData != null) {
+            return parentData.getDescription().orElse("");
+        }
+        return "";
+    }
 
-	@Override
-	public @NotNull String getVersion() {
-		return "";
-	}
+    @Override
+    public String getVersion() {
+        return "";
+    }
 
-	@Override
-	public @NotNull String getPrefixedVersion() {
-		return "";
-	}
+    @Override
+    public String getPrefixedVersion() {
+        return "";
+    }
 
-	@Override
-	public @NotNull List<String> getAuthors() {
-		return new ArrayList<>();
-	}
+    @Override
+    public List<String> getAuthors() {
+        return new ArrayList<>();
+    }
 
-	@Override
-    public ContactInformation getContact(String author) {
+    @Override
+    public @Nullable ContactInformation getContact(String author) {
         return null;
     }
 
     @Override
-	public @NotNull Map<String, Collection<String>> getContributors() {
-		return Map.of();
-	}
+    public Map<String, Collection<String>> getContributors() {
+        return Map.of();
+    }
 
-	@Override
-	public @NotNull SortedMap<String, Set<String>> getCredits() {
-		return new TreeMap<>();
-	}
+    @Override
+    public SortedMap<String, Set<String>> getCredits() {
+        return new TreeMap<>();
+    }
 
-	@Override
-	public @NotNull Set<Badge> getBadges() {
-		FabricMod.ModMenuData.DummyParentData parentData = host.getModMenuData().getDummyParentData();
-		if (parentData != null) {
-			return parentData.getBadges();
-		}
-		var badges = new HashSet<Badge>();
-		if (id.equals("fabric-api")) {
-			badges.add(Badge.LIBRARY);
-		}
+    @Override
+    public Set<Badge> getBadges() {
+        FabricMod.ModMenuData.DummyParentData parentData = host.getModMenuData().getDummyParentData();
+        if (parentData != null) {
+            return parentData.getBadges();
+        }
+        var badges = new HashSet<Badge>();
+        if (id.equals("fabric-api")) {
+            badges.add(Badge.LIBRARY);
+        }
 
-		boolean modpackChildren = true;
-		for (Mod mod : ModMenu.PARENT_MAP.get(this)) {
-			if (!mod.getBadges().contains(Badge.MODPACK)) {
-				modpackChildren = false;
-			}
-		}
-		if (modpackChildren) {
-			badges.add(Badge.MODPACK);
-		}
+        boolean modpackChildren = true;
+        for (Mod mod : ModMenu.PARENT_MAP.get(this)) {
+            if (!mod.getBadges().contains(Badge.MODPACK)) {
+                modpackChildren = false;
+            }
+        }
+        if (modpackChildren) {
+            badges.add(Badge.MODPACK);
+        }
 
-		return badges;
-	}
+        return badges;
+    }
 
-	@Override
-	public @Nullable String getWebsite() {
-		return null;
-	}
+    @Override
+    public @Nullable String getWebsite() {
+        return null;
+    }
 
-	@Override
-	public @Nullable String getIssueTracker() {
-		return null;
-	}
+    @Override
+    public @Nullable String getIssueTracker() {
+        return null;
+    }
 
-	@Override
-	public @Nullable String getSource() {
-		return null;
-	}
+    @Override
+    public @Nullable String getSource() {
+        return null;
+    }
 
-	@Override
-	public @Nullable String getParent() {
-		return null;
-	}
+    @Override
+    public @Nullable String getParent() {
+        return null;
+    }
 
-	@Override
-	public @NotNull Set<String> getLicense() {
-		return new HashSet<>();
-	}
+    @Override
+    public Set<String> getLicense() {
+        return new HashSet<>();
+    }
 
-	@Override
-	public @NotNull Map<String, String> getLinks() {
-		return new HashMap<>();
-	}
+    @Override
+    public Map<String, String> getLinks() {
+        return new HashMap<>();
+    }
 
-	@Override
-	public boolean isReal() {
-		return false;
-	}
+    @Override
+    public boolean isReal() {
+        return false;
+    }
 
-	@Override
-	public boolean allowsUpdateChecks() {
-		return false;
-	}
+    @Override
+    public boolean allowsUpdateChecks() {
+        return false;
+    }
 
-	@Override
-	public @Nullable UpdateChecker getUpdateChecker() {
-		return null;
-	}
+    @Override
+    public @Nullable UpdateChecker getUpdateChecker() {
+        return null;
+    }
 
-	@Override
-	public void setUpdateChecker(@Nullable UpdateChecker updateChecker) {
+    @Override
+    public void setUpdateChecker(@Nullable UpdateChecker updateChecker) {
 
-	}
+    }
 
-	@Override
-	public @Nullable UpdateInfo getUpdateInfo() {
-		return null;
-	}
+    @Override
+    public @Nullable UpdateInfo getUpdateInfo() {
+        return null;
+    }
 
-	@Override
-	public void setUpdateInfo(@Nullable UpdateInfo updateInfo) {
+    @Override
+    public void setUpdateInfo(@Nullable UpdateInfo updateInfo) {
 
-	}
+    }
 
-	@Override
-	public boolean getChildHasUpdate() {
-		return childHasUpdate;
-	}
+    @Override
+    public boolean getChildHasUpdate() {
+        return childHasUpdate;
+    }
 
-	@Override
-	public void setChildHasUpdate() {
-		this.childHasUpdate = true;
-	}
+    @Override
+    public void setChildHasUpdate() {
+        this.childHasUpdate = true;
+    }
 
-	@Override
-	public boolean isHidden() {
-		return ModMenuConfig.HIDDEN_MODS.getValue().contains(this.getId());
-	}
+    @Override
+    public boolean isHidden() {
+        return ModMenuConfig.HIDDEN_MODS.getValue().contains(this.getId());
+    }
 }

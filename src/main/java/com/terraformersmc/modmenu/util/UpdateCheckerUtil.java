@@ -11,12 +11,11 @@ import com.terraformersmc.modmenu.config.ModMenuConfig;
 import com.terraformersmc.modmenu.util.mod.Mod;
 import com.terraformersmc.modmenu.util.mod.ModrinthUpdateInfo;
 import net.minecraft.SharedConstants;
-import net.minecraft.client.MinecraftClient;
-import net.minecraft.client.toast.SystemToast;
-import net.minecraft.text.Text;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.toasts.SystemToast;
+import net.minecraft.network.chat.Component;
 import net.minecraft.util.Util;
-import org.jetbrains.annotations.Nullable;
-import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -33,21 +32,21 @@ import java.util.concurrent.Executors;
 import java.util.concurrent.Future;
 
 public class UpdateCheckerUtil {
-	public static final Logger LOGGER = LoggerFactory.getLogger("Mod Menu/Update Checker");
+    public static final Logger LOGGER = LoggerFactory.getLogger("Mod Menu/Update Checker");
 
     private static boolean modrinthApiV2Removed = false;
 
-	private static boolean allowsUpdateChecks(Mod mod) {
-		return mod.allowsUpdateChecks();
-	}
+    private static boolean allowsUpdateChecks(Mod mod) {
+        return mod.allowsUpdateChecks();
+    }
 
-	public static void checkForUpdates() {
-		if (!ModMenuConfig.UPDATE_CHECKER.getValue()) {
-			return;
-		}
+    public static void checkForUpdates() {
+        if (!ModMenuConfig.UPDATE_CHECKER.getValue()) {
+            return;
+        }
 
         LOGGER.info("Checking mod updates...");
-        Util.getDownloadWorkerExecutor().execute(UpdateCheckerUtil::checkForUpdates0);
+        Util.nonCriticalIoPool().execute(UpdateCheckerUtil::checkForUpdates0);
     }
 
     private static void checkForUpdates0() {
@@ -55,8 +54,8 @@ public class UpdateCheckerUtil {
         Map<String, Instant> currentVersions = null;
         Map<String, VersionUpdate> updatedVersions = null;
         Map<String, Set<Mod>> modHashes;
-        Future<Map<String, Instant>> currentVersionsFuture;
-        Future<Map<String, UpdateCheckerUtil.VersionUpdate>> updatedVersionsFuture;
+        Future<@Nullable Map<String, Instant>> currentVersionsFuture;
+        Future<@Nullable Map<String, UpdateCheckerUtil.VersionUpdate>> updatedVersionsFuture;
 
         List<Mod> updatableMods = ModMenu.MODS.values()
                 .stream()
@@ -144,50 +143,50 @@ public class UpdateCheckerUtil {
         }
     }
 
-	private static Map<String, Set<Mod>> getModHashes(Collection<Mod> mods) {
-		Map<String, Set<Mod>> results = new HashMap<>();
+    private static Map<String, Set<Mod>> getModHashes(Collection<Mod> mods) {
+        Map<String, Set<Mod>> results = new HashMap<>();
 
-		for (var mod : mods) {
-			String modId = mod.getId();
+        for (var mod : mods) {
+            String modId = mod.getId();
 
-			try {
-				String hash = mod.getSha512Hash();
+            try {
+                String hash = mod.getSha512Hash();
 
-				if (hash != null) {
-					LOGGER.debug("Hash for {} is {}", modId, hash);
-					results.putIfAbsent(hash, new HashSet<>());
-					results.get(hash).add(mod);
-				}
-			} catch (IOException e) {
-				LOGGER.error("Error getting mod hash for mod {}: ", modId, e);
-			}
-		}
+                if (hash != null) {
+                    LOGGER.debug("Hash for {} is {}", modId, hash);
+                    results.putIfAbsent(hash, new HashSet<>());
+                    results.get(hash).add(mod);
+                }
+            } catch (IOException e) {
+                LOGGER.error("Error getting mod hash for mod {}: ", modId, e);
+            }
+        }
 
-		return results;
-	}
+        return results;
+    }
 
     public static void triggerV2RemovedToast() {
         if (modrinthApiV2Removed && ModMenuConfig.UPDATE_CHECKER.getValue()) {
-            MinecraftClient.getInstance().getToastManager().add(new SystemToast(SystemToast.Type.PERIODIC_NOTIFICATION,
-                    Text.translatable("modmenu.modrinth.v2_removed.title"),
-                    Text.translatable("modmenu.modrinth.v2_removed.description")
+            Minecraft.getInstance().getToastManager().addToast(new SystemToast(SystemToast.SystemToastId.PERIODIC_NOTIFICATION,
+                    Component.translatable("modmenu.modrinth.v2_removed.title"),
+                    Component.translatable("modmenu.modrinth.v2_removed.description")
             ));
         }
     }
 
-	/**
-	 * @return a map of file hash to its release date on Modrinth.
-	 */
-	private static @Nullable Map<String, Instant> getCurrentVersions(Collection<String> modHashes) {
-		String body = ModMenu.GSON_MINIFIED.toJson(new CurrentVersionsFromHashes(modHashes));
+    /**
+     * @return a map of file hash to its release date on Modrinth.
+     */
+    private static @Nullable Map<String, Instant> getCurrentVersions(Collection<String> modHashes) {
+        String body = ModMenu.GSON_MINIFIED.toJson(new CurrentVersionsFromHashes(modHashes));
 
-		var request = HttpRequest.newBuilder()
-			.POST(HttpRequest.BodyPublishers.ofString(body))
-			.header("Content-Type", "application/json")
-			.uri(URI.create("https://api.modrinth.com/v2/version_files"));
+        var request = HttpRequest.newBuilder()
+                .POST(HttpRequest.BodyPublishers.ofString(body))
+                .header("Content-Type", "application/json")
+                .uri(URI.create("https://api.modrinth.com/v2/version_files"));
 
-		try {
-			var response = HttpUtil.request(request, HttpResponse.BodyHandlers.ofString());
+        try {
+            var response = HttpUtil.request(request, HttpResponse.BodyHandlers.ofString());
 
             if (response.statusCode() == 410) {
                 modrinthApiV2Removed = true;
@@ -196,18 +195,18 @@ public class UpdateCheckerUtil {
                 Map<String, Instant> results = new HashMap<>();
                 JsonObject data = JsonParser.parseString(response.body()).getAsJsonObject();
 
-				data.asMap().forEach((hash, inner) -> {
-					Instant date;
-					var version = inner.getAsJsonObject();
+                data.asMap().forEach((hash, inner) -> {
+                    Instant date;
+                    var version = inner.getAsJsonObject();
 
-					try {
-						date = Instant.parse(version.get("date_published").getAsString());
-					} catch (DateTimeParseException e) {
-						return;
-					}
+                    try {
+                        date = Instant.parse(version.get("date_published").getAsString());
+                    } catch (DateTimeParseException e) {
+                        return;
+                    }
 
-					results.put(hash, date);
-				});
+                    results.put(hash, date);
+                });
 
                 return results;
             }
@@ -218,45 +217,45 @@ public class UpdateCheckerUtil {
             LOGGER.error("Error checking for versions: ", e);
         }
 
-		return null;
-	}
+        return null;
+    }
 
-	public static class CurrentVersionsFromHashes {
-		public Collection<String> hashes;
-		public String algorithm = "sha512";
+    public static class CurrentVersionsFromHashes {
+        public Collection<String> hashes;
+        public String algorithm = "sha512";
 
-		public CurrentVersionsFromHashes(Collection<String> hashes) {
-			this.hashes = hashes;
-		}
-	}
+        public CurrentVersionsFromHashes(Collection<String> hashes) {
+            this.hashes = hashes;
+        }
+    }
 
-	private static UpdateChannel getUpdateChannel(String versionType) {
-		try {
-			return UpdateChannel.valueOf(versionType.toUpperCase(Locale.ROOT));
-		} catch (IllegalArgumentException | NullPointerException e) {
-			return UpdateChannel.RELEASE;
-		}
-	}
+    private static UpdateChannel getUpdateChannel(String versionType) {
+        try {
+            return UpdateChannel.valueOf(versionType.toUpperCase(Locale.ROOT));
+        } catch (IllegalArgumentException | NullPointerException e) {
+            return UpdateChannel.RELEASE;
+        }
+    }
 
     private static @Nullable Map<String, VersionUpdate> getUpdatedVersions(Collection<String> modHashes) {
-        String mcVer = SharedConstants.getGameVersion().name();
+        String mcVer = SharedConstants.getCurrentVersion().name();
         List<String> loaders = ModMenu.RUNNING_QUILT ? List.of("fabric", "quilt") : List.of("fabric");
         List<UpdateChannel> updateChannels = getUpdateChannels();
 
-		String body = ModMenu.GSON_MINIFIED.toJson(new LatestVersionsFromHashesBody(modHashes,
-			loaders,
-			mcVer,
-			updateChannels
-		));
+        String body = ModMenu.GSON_MINIFIED.toJson(new LatestVersionsFromHashesBody(modHashes,
+                loaders,
+                mcVer,
+                updateChannels
+        ));
 
-		LOGGER.debug("Body: {}", body);
-		var latestVersionsRequest = HttpRequest.newBuilder()
-			.POST(HttpRequest.BodyPublishers.ofString(body))
-			.header("Content-Type", "application/json")
-			.uri(URI.create("https://api.modrinth.com/v2/version_files/update"));
+        LOGGER.debug("Body: {}", body);
+        var latestVersionsRequest = HttpRequest.newBuilder()
+                .POST(HttpRequest.BodyPublishers.ofString(body))
+                .header("Content-Type", "application/json")
+                .uri(URI.create("https://api.modrinth.com/v2/version_files/update"));
 
-		try {
-			var latestVersionsResponse = HttpUtil.request(latestVersionsRequest, HttpResponse.BodyHandlers.ofString());
+        try {
+            var latestVersionsResponse = HttpUtil.request(latestVersionsRequest, HttpResponse.BodyHandlers.ofString());
 
             int status = latestVersionsResponse.statusCode();
             LOGGER.debug("Status: {}", status);
@@ -280,30 +279,30 @@ public class UpdateCheckerUtil {
                             .filter(file -> file.getAsJsonObject().get("primary").getAsBoolean())
                             .findFirst();
 
-					if (primaryFile.isEmpty()) {
-						return;
-					}
+                    if (primaryFile.isEmpty()) {
+                        return;
+                    }
 
-					Instant date;
+                    Instant date;
 
-					try {
-						date = Instant.parse(versionObj.get("date_published").getAsString());
-					} catch (DateTimeParseException e) {
-						return;
-					}
+                    try {
+                        date = Instant.parse(versionObj.get("date_published").getAsString());
+                    } catch (DateTimeParseException e) {
+                        return;
+                    }
 
-					var updateChannel = UpdateCheckerUtil.getUpdateChannel(versionType);
-					var versionHash = primaryFile.get()
-						.getAsJsonObject()
-						.get("hashes")
-						.getAsJsonObject()
-						.get("sha512")
-						.getAsString();
+                    var updateChannel = UpdateCheckerUtil.getUpdateChannel(versionType);
+                    var versionHash = primaryFile.get()
+                            .getAsJsonObject()
+                            .get("hashes")
+                            .getAsJsonObject()
+                            .get("sha512")
+                            .getAsString();
 
-					results.put(lookupHash,
-						new VersionUpdate(projectId, versionId, versionNumber, date, updateChannel, versionHash)
-					);
-				});
+                    results.put(lookupHash,
+                            new VersionUpdate(projectId, versionId, versionNumber, date, updateChannel, versionHash)
+                    );
+                });
 
                 return results;
             }
@@ -314,10 +313,10 @@ public class UpdateCheckerUtil {
             LOGGER.error("Error checking for updates: ", e);
         }
 
-		return null;
-	}
+        return null;
+    }
 
-    private static @NullMarked List<UpdateChannel> getUpdateChannels() {
+    private static List<UpdateChannel> getUpdateChannels() {
         return switch(UpdateChannel.getUserPreference()) {
             case RELEASE -> List.of(UpdateChannel.RELEASE);
             case BETA -> List.of(UpdateChannel.BETA, UpdateChannel.RELEASE);
@@ -338,25 +337,25 @@ public class UpdateCheckerUtil {
         }
     }
 
-	public static class LatestVersionsFromHashesBody {
-		public Collection<String> hashes;
-		public String algorithm = "sha512";
-		public Collection<String> loaders;
-		@SerializedName("game_versions")
-		public Collection<String> gameVersions;
-		@SerializedName("version_types")
-		public Collection<String> versionTypes;
+    public static class LatestVersionsFromHashesBody {
+        public Collection<String> hashes;
+        public String algorithm = "sha512";
+        public Collection<String> loaders;
+        @SerializedName("game_versions")
+        public Collection<String> gameVersions;
+        @SerializedName("version_types")
+        public Collection<String> versionTypes;
 
-		public LatestVersionsFromHashesBody(
-			Collection<String> hashes,
-			Collection<String> loaders,
-			String mcVersion,
-			Collection<UpdateChannel> updateChannels
-		) {
-			this.hashes = hashes;
-			this.loaders = loaders;
-			this.gameVersions = Set.of(mcVersion);
-			this.versionTypes = updateChannels.stream().map(value -> value.toString().toLowerCase()).toList();
-		}
-	}
+        public LatestVersionsFromHashesBody(
+                Collection<String> hashes,
+                Collection<String> loaders,
+                String mcVersion,
+                Collection<UpdateChannel> updateChannels
+        ) {
+            this.hashes = hashes;
+            this.loaders = loaders;
+            this.gameVersions = Set.of(mcVersion);
+            this.versionTypes = updateChannels.stream().map(value -> value.toString().toLowerCase()).toList();
+        }
+    }
 }

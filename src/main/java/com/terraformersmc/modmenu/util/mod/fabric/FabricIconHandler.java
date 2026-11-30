@@ -1,11 +1,12 @@
 package com.terraformersmc.modmenu.util.mod.fabric;
 
+import com.mojang.blaze3d.platform.NativeImage;
 import com.terraformersmc.modmenu.ModMenu;
 import net.fabricmc.loader.api.ModContainer;
-import net.minecraft.client.texture.NativeImage;
-import net.minecraft.client.texture.NativeImageBackedTexture;
-import net.minecraft.util.Identifier;
+import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.resources.Identifier;
 import org.apache.commons.lang3.Validate;
+import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -18,14 +19,14 @@ import java.util.Map;
 import java.util.Objects;
 
 public class FabricIconHandler implements Closeable {
-	private static final Logger LOGGER = LoggerFactory.getLogger("Mod Menu | FabricIconHandler");
+    private static final Logger LOGGER = LoggerFactory.getLogger("Mod Menu | FabricIconHandler");
 
-	private final Map<Path, NativeImageBackedTexture> modIconCache = new HashMap<>();
+    private final Map<Path, DynamicTexture> modIconCache = new HashMap<>();
 
-    public NativeImageBackedTexture createIcon(ModContainer iconSource, String iconPath) {
+    public @Nullable DynamicTexture createIcon(ModContainer iconSource, String iconPath) {
         try {
             Path path = iconSource.getPath(iconPath);
-            NativeImageBackedTexture cachedIcon = getCachedModIcon(path);
+            DynamicTexture cachedIcon = getCachedModIcon(path);
 
             if (cachedIcon != null) {
                 return cachedIcon;
@@ -34,7 +35,7 @@ public class FabricIconHandler implements Closeable {
             try (InputStream inputStream = Files.newInputStream(path)) {
                 NativeImage image = NativeImage.read(Objects.requireNonNull(inputStream));
                 Validate.validState(image.getHeight() == image.getWidth(), "Must be square icon");
-                NativeImageBackedTexture tex = new NativeImageBackedTexture(() -> Identifier.of(ModMenu.MOD_ID, iconPath).toString(), image);
+                DynamicTexture tex = new DynamicTexture(() -> Identifier.fromNamespaceAndPath(ModMenu.MOD_ID, iconPath).toString(), image);
                 cacheModIcon(path, tex);
 
                 return tex;
@@ -57,18 +58,18 @@ public class FabricIconHandler implements Closeable {
         }
     }
 
-	@Override
-	public void close() {
-		for (NativeImageBackedTexture tex : modIconCache.values()) {
-			tex.close();
-		}
-	}
+    @Override
+    public void close() {
+        for (DynamicTexture tex : modIconCache.values()) {
+            tex.close();
+        }
+    }
 
-	NativeImageBackedTexture getCachedModIcon(Path path) {
-		return modIconCache.get(path);
-	}
+    @Nullable DynamicTexture getCachedModIcon(Path path) {
+        return modIconCache.get(path);
+    }
 
-	void cacheModIcon(Path path, NativeImageBackedTexture tex) {
-		modIconCache.put(path, tex);
-	}
+    void cacheModIcon(Path path, DynamicTexture tex) {
+        modIconCache.put(path, tex);
+    }
 }
