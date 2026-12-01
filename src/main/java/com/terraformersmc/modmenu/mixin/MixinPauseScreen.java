@@ -4,7 +4,6 @@ import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.terraformersmc.modmenu.ModMenu;
-import com.terraformersmc.modmenu.api.ModMenuApi;
 import com.terraformersmc.modmenu.config.ModMenuConfig;
 import com.terraformersmc.modmenu.gui.ModsScreen;
 import com.terraformersmc.modmenu.gui.widget.ModMenuButtonWidget;
@@ -45,7 +44,7 @@ public abstract class MixinPauseScreen extends Screen {
                     0,
                     20,
                     20,
-                    ModMenuApi.createModsButtonText(),
+                    ModMenu.createModsButtonText(false),
                     20,
                     20,
                     0,
