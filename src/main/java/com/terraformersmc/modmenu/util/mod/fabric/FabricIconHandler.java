@@ -1,11 +1,12 @@
 package com.terraformersmc.modmenu.util.mod.fabric;
 
+import com.mojang.blaze3d.platform.NativeImage;
 import com.terraformersmc.modmenu.ModMenu;
 import net.fabricmc.loader.api.ModContainer;
-import net.minecraft.client.texture.NativeImage;
-import net.minecraft.client.texture.NativeImageBackedTexture;
-import net.minecraft.util.Identifier;
+import net.minecraft.client.renderer.texture.DynamicTexture;
+import net.minecraft.resources.ResourceLocation;
 import org.apache.commons.lang3.Validate;
+import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -18,59 +19,57 @@ import java.util.Map;
 import java.util.Objects;
 
 public class FabricIconHandler implements Closeable {
-	private static final Logger LOGGER = LoggerFactory.getLogger("Mod Menu | FabricIconHandler");
+    private static final Logger LOGGER = LoggerFactory.getLogger("Mod Menu | FabricIconHandler");
 
-	private final Map<Path, NativeImageBackedTexture> modIconCache = new HashMap<>();
+    private final Map<Path, DynamicTexture> modIconCache = new HashMap<>();
 
-	public NativeImageBackedTexture createIcon(ModContainer iconSource, String iconPath) {
-		try {
-			Path path = iconSource.getPath(iconPath);
-			NativeImageBackedTexture cachedIcon = getCachedModIcon(path);
-			if (cachedIcon != null) {
-				return cachedIcon;
-			}
+    public @Nullable DynamicTexture createIcon(ModContainer iconSource, String iconPath) {
+        try {
+            Path path = iconSource.getPath(iconPath);
+            DynamicTexture cachedIcon = getCachedModIcon(path);
 
-			cachedIcon = getCachedModIcon(path);
-			if (cachedIcon != null) {
-				return cachedIcon;
-			}
+            if (cachedIcon != null) {
+                return cachedIcon;
+            }
 
-			try (InputStream inputStream = Files.newInputStream(path)) {
-				NativeImage image = NativeImage.read(Objects.requireNonNull(inputStream));
-				Validate.validState(image.getHeight() == image.getWidth(), "Must be square icon");
-				NativeImageBackedTexture tex = new NativeImageBackedTexture(() -> Identifier.of(ModMenu.MOD_ID, path.toString()).toString(), image);
-				cacheModIcon(path, tex);
-				return tex;
-			}
-		} catch (IllegalStateException e) {
-			if (e.getMessage().equals("Must be square icon")) {
-				LOGGER.error("Mod icon must be a square for icon source {}: {}",
-					iconSource.getMetadata().getId(),
-					iconPath
-				);
-			}
+            try (InputStream inputStream = Files.newInputStream(path)) {
+                NativeImage image = NativeImage.read(Objects.requireNonNull(inputStream));
+                Validate.validState(image.getHeight() == image.getWidth(), "Must be square icon");
+                DynamicTexture tex = new DynamicTexture(() -> ResourceLocation.fromNamespaceAndPath(ModMenu.MOD_ID, iconPath).toString(), image);
+                cacheModIcon(path, tex);
 
-			return null;
-		} catch (Throwable t) {
-			if (!iconPath.equals("assets/" + iconSource.getMetadata().getId() + "/icon.png")) {
-				LOGGER.error("Invalid mod icon for icon source {}: {}", iconSource.getMetadata().getId(), iconPath);
-			}
-			return null;
-		}
-	}
+                return tex;
+            }
+        } catch (IllegalStateException e) {
+            if (e.getMessage().equals("Must be square icon")) {
+                LOGGER.error("Mod icon must be a square for icon source {}: {}",
+                        iconSource.getMetadata().getId(),
+                        iconPath
+                );
+            }
 
-	@Override
-	public void close() {
-		for (NativeImageBackedTexture tex : modIconCache.values()) {
-			tex.close();
-		}
-	}
+            return null;
+        } catch (Throwable t) {
+            if (!iconPath.equals("assets/" + iconSource.getMetadata().getId() + "/icon.png")) {
+                LOGGER.error("Invalid mod icon for icon source {}: {}", iconSource.getMetadata().getId(), iconPath);
+            }
 
-	NativeImageBackedTexture getCachedModIcon(Path path) {
-		return modIconCache.get(path);
-	}
+            return null;
+        }
+    }
 
-	void cacheModIcon(Path path, NativeImageBackedTexture tex) {
-		modIconCache.put(path, tex);
-	}
+    @Override
+    public void close() {
+        for (DynamicTexture tex : modIconCache.values()) {
+            tex.close();
+        }
+    }
+
+    @Nullable DynamicTexture getCachedModIcon(Path path) {
+        return modIconCache.get(path);
+    }
+
+    void cacheModIcon(Path path, DynamicTexture tex) {
+        modIconCache.put(path, tex);
+    }
 }
