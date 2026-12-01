@@ -1,6 +1,7 @@
 package com.terraformersmc.modmenu.event;
 
 import com.mojang.blaze3d.platform.InputConstants;
+import com.terraformersmc.modmenu.ModMenu;
 import com.terraformersmc.modmenu.api.ModMenuApi;
 import com.terraformersmc.modmenu.config.ModMenuConfig;
 import com.terraformersmc.modmenu.gui.ModsScreen;
@@ -10,6 +11,7 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.screen.v1.ScreenEvents;
 import net.fabricmc.fabric.api.client.screen.v1.Screens;
+import net.fabricmc.fabric.api.event.Event;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.AbstractWidget;
@@ -20,12 +22,14 @@ import net.minecraft.client.gui.screens.TitleScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentContents;
 import net.minecraft.network.chat.contents.TranslatableContents;
+import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
 
 import java.util.Arrays;
 import java.util.List;
 
 public class ModMenuEventHandler {
+    private static final Identifier MOD_MENU_PHASE = Identifier.fromNamespaceAndPath(ModMenu.MOD_ID, "phase");
     private static @Nullable KeyMapping MENU_KEY_MAPPING;
 
     public static void register() {
@@ -36,7 +40,8 @@ public class ModMenuEventHandler {
                 KeyMapping.Category.MISC
         ));
         ClientTickEvents.END_CLIENT_TICK.register(ModMenuEventHandler::onClientEndTick);
-        ScreenEvents.AFTER_INIT.register(ModMenuEventHandler::afterScreenInit);
+        ScreenEvents.AFTER_INIT.addPhaseOrdering(MOD_MENU_PHASE, Event.DEFAULT_PHASE);
+        ScreenEvents.AFTER_INIT.register(MOD_MENU_PHASE, ModMenuEventHandler::afterScreenInit);
     }
 
     public static void afterScreenInit(Minecraft client, Screen screen, int scaledWidth, int scaledHeight) {
