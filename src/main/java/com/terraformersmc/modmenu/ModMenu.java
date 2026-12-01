@@ -243,10 +243,11 @@ public class ModMenu implements ClientModInitializer {
     }
 
     public static Component createModsButtonText(boolean title) {
-        return createModsButtonText(title, false);
+        return Objects.requireNonNull(createModsButtonText(title, false));
     }
 
-    public static Component createModsButtonText(boolean title, boolean tooltip) {
+    @SuppressWarnings({"DataFlowIssue", "unused"})
+    public static @Nullable Component createModsButtonText(boolean title, boolean tooltip) {
         var titleStyle = ModMenuConfig.MODS_BUTTON_STYLE.getValue();
         var gameMenuStyle = ModMenuConfig.GAME_MENU_BUTTON_STYLE.getValue();
         var isShort = title ? titleStyle.shortModsText : gameMenuStyle.shortModsText;
