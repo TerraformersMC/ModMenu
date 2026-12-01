@@ -3,6 +3,7 @@ package com.terraformersmc.modmenu.mixin;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.sugar.Local;
+import com.terraformersmc.modmenu.ModMenu;
 import com.terraformersmc.modmenu.api.ModMenuApi;
 import com.terraformersmc.modmenu.config.ModMenuConfig;
 import com.terraformersmc.modmenu.gui.ModsScreen;
@@ -55,7 +56,7 @@ public abstract class MixinPauseScreen extends Screen {
                             MODS_SPRITE_FOCUSED
                     ),
                     _ -> Minecraft.getInstance().gui.setScreen(new ModsScreen(this)),
-                    ModMenuApi.createModsButtonText(),
+                    ModMenu.createModsButtonText(false, true),
                     null,
                     false
 
@@ -75,7 +76,7 @@ public abstract class MixinPauseScreen extends Screen {
                     0,
                     fullWidthButton,
                     20,
-                    ModMenuApi.createModsButtonText(),
+                    ModMenu.createModsButtonText(false),
                     this
             ), 2);
         }
