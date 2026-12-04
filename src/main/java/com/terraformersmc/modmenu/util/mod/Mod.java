@@ -154,12 +154,6 @@ public interface Mod {
                 0xFF530C17,
                 "deprecated"
         ),
-        PATCHWORK_FORGE(
-                "modmenu.badge.forge",
-                0xFF1f2d42,
-                0xFF101721,
-                null
-        ),
         MODPACK(
                 "modmenu.badge.modpack",
                 0xFF7a2b7c,

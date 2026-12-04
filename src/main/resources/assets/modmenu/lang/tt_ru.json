@@ -16,7 +16,6 @@
   
   "modmenu.search": "Модлар эзләү",
   "modmenu.searchTerms.library": "api апи апиай китапханә",
-  "modmenu.searchTerms.patchwork": "patchwork forge fml фордж форҗ форж патчворк фмл патчуорк",
   "modmenu.searchTerms.modpack": "җыелма модпак модҗыелма җыелмасы",
   "modmenu.searchTerms.deprecated": "искергән иске борынгы әүвәл",
   "modmenu.searchTerms.clientside": "клиент клиентлы",
@@ -36,7 +35,6 @@
   "modmenu.badge.library": "Китапханә",
   "modmenu.badge.clientsideOnly": "Клиент",
   "modmenu.badge.deprecated": "Искергән",
-  "modmenu.badge.forge": "Forge",
   "modmenu.badge.modpack": "Мод җыелмасы",
   "modmenu.badge.minecraft": "Minecraft",
   

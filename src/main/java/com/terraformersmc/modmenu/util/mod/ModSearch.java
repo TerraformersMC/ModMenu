@@ -41,7 +41,6 @@ public class ModSearch {
         String modSummary = mod.getSummary();
 
         String library = I18n.get("modmenu.searchTerms.library");
-        String patchwork = I18n.get("modmenu.searchTerms.patchwork");
         String modpack = I18n.get("modmenu.searchTerms.modpack");
         String deprecated = I18n.get("modmenu.searchTerms.deprecated");
         String clientside = I18n.get("modmenu.searchTerms.clientside");
@@ -65,8 +64,6 @@ public class ModSearch {
                 || modSummary.toLowerCase(Locale.ROOT).contains(query) // Search mod summary
                 || authorMatches(mod, query) // Search via author
                 || library.contains(query) && mod.getBadges().contains(Mod.Badge.LIBRARY) // Search for lib mods
-                || patchwork.contains(query) && mod.getBadges()
-                .contains(Mod.Badge.PATCHWORK_FORGE) // Search for patchwork mods
                 || modpack.contains(query) && mod.getBadges().contains(Mod.Badge.MODPACK) // Search for modpack mods
                 || deprecated.contains(query) && mod.getBadges()
                 .contains(Mod.Badge.DEPRECATED) // Search for deprecated mods
