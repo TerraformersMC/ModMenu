@@ -138,30 +138,35 @@ public interface Mod {
     enum Badge {
         LIBRARY(
                 "modmenu.badge.library",
+                "modmenu.searchTerms.library",
                 0xFF107454,
                 0xFF093929,
                 "library"
         ),
         CLIENT(
                 "modmenu.badge.clientsideOnly",
+                "modmenu.searchTerms.clientside",
                 0xFF2b4b7c,
                 0xFF0e2a55,
                 null
         ),
         DEPRECATED(
                 "modmenu.badge.deprecated",
+                "modmenu.searchTerms.deprecated",
                 0xFF841426,
                 0xFF530C17,
                 "deprecated"
         ),
         PATCHWORK_FORGE(
                 "modmenu.badge.forge",
+                "modmenu.searchTerms.patchwork",
                 0xFF1f2d42,
                 0xFF101721,
                 null
         ),
         MODPACK(
                 "modmenu.badge.modpack",
+                "modmenu.searchTerms.modpack",
                 0xFF7a2b7c,
                 0xFF510d54,
                 null
@@ -176,17 +181,27 @@ public interface Mod {
         private final Component text;
         private final int outlineColor, fillColor;
         private final @Nullable String key;
+        private final @Nullable String searchKey;
         private static final Map<String, Badge> KEY_MAP = new HashMap<>();
 
-        Badge(String translationKey, int outlineColor, int fillColor, @Nullable String key) {
+        Badge(String translationKey, @Nullable String searchKey, int outlineColor, int fillColor, @Nullable String key) {
             this.text = Component.translatable(translationKey);
+            this.searchKey = searchKey;
             this.outlineColor = outlineColor;
             this.fillColor = fillColor;
             this.key = key;
         }
 
+        Badge(String translationKey, int outlineColor, int fillColor, @Nullable String key) {
+            this(translationKey, null, outlineColor, fillColor, key);
+        }
+
         public Component getText() {
             return this.text;
+        }
+
+        public @Nullable String getSearchKey() {
+            return this.searchKey;
         }
 
         public int getOutlineColor() {
