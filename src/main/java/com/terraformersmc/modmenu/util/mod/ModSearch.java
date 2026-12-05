@@ -8,6 +8,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 import net.minecraft.client.resources.language.I18n;
@@ -40,10 +41,6 @@ public class ModSearch {
         String modDescription = mod.getDescription();
         String modSummary = mod.getSummary();
 
-        String library = I18n.get("modmenu.searchTerms.library");
-        String modpack = I18n.get("modmenu.searchTerms.modpack");
-        String deprecated = I18n.get("modmenu.searchTerms.deprecated");
-        String clientside = I18n.get("modmenu.searchTerms.clientside");
         String configurable = I18n.get("modmenu.searchTerms.configurable");
         String hasUpdate = I18n.get("modmenu.searchTerms.hasUpdate");
 
@@ -63,11 +60,11 @@ public class ModSearch {
         if (modDescription.toLowerCase(Locale.ROOT).contains(query) // Search default mod description
                 || modSummary.toLowerCase(Locale.ROOT).contains(query) // Search mod summary
                 || authorMatches(mod, query) // Search via author
-                || library.contains(query) && mod.getBadges().contains(Mod.Badge.LIBRARY) // Search for lib mods
-                || modpack.contains(query) && mod.getBadges().contains(Mod.Badge.MODPACK) // Search for modpack mods
-                || deprecated.contains(query) && mod.getBadges()
-                .contains(Mod.Badge.DEPRECATED) // Search for deprecated mods
-                || clientside.contains(query) && mod.getBadges().contains(Mod.Badge.CLIENT) // Search for clientside mods
+                || mod.getBadges().stream()
+                    .map(Mod.Badge::getSearchKey)
+                    .filter(Objects::nonNull)
+                    .map(I18n::get)
+                    .anyMatch(a -> a.contains(query)) // Search badges
                 || configurable.contains(query) && screen.getModHasConfigScreen(modId) // Search for mods that can be configured
                 || hasUpdate.contains(query) && mod.hasUpdate() // Search for mods that have updates
         ) {
