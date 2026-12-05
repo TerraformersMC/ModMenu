@@ -16,7 +16,6 @@
 
   "modmenu.search": "Модтарды іздеу",
   "modmenu.searchTerms.library": "api апи кітапхана қосымша",
-  "modmenu.searchTerms.patchwork": "patchwork forge fml фордж",
   "modmenu.searchTerms.modpack": "модпак модтар жинағы жинақ жиын",
   "modmenu.searchTerms.deprecated": "жарамсыз мерзімі өткен ескірген ескі",
   "modmenu.searchTerms.clientside": "клиент қолданушы ойын тарапы",
@@ -36,7 +35,6 @@
   "modmenu.badge.library": "Кітапхана",
   "modmenu.badge.clientsideOnly": "Клиент",
   "modmenu.badge.deprecated": "Ескірген",
-  "modmenu.badge.forge": "Forge",
   "modmenu.badge.modpack": "Мод жинағы",
   "modmenu.badge.minecraft": "Майнкрафт",
 

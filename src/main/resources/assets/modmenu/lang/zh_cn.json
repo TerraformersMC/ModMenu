@@ -16,7 +16,6 @@
 
   "modmenu.search": "搜索模组",
   "modmenu.searchTerms.library": "API 库",
-  "modmenu.searchTerms.patchwork": "forge fml 补丁",
   "modmenu.searchTerms.modpack": "模组整合包",
   "modmenu.searchTerms.deprecated": "已过时且被弃用的旧版本",
   "modmenu.searchTerms.clientside": "客户端 游戏端",
@@ -36,7 +35,6 @@
   "modmenu.badge.library": "前置",
   "modmenu.badge.clientsideOnly": "客户端",
   "modmenu.badge.deprecated": "已过时",
-  "modmenu.badge.forge": "Forge",
   "modmenu.badge.modpack": "整合包",
   "modmenu.badge.minecraft": "Minecraft",
 
