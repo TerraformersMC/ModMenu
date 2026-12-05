@@ -85,7 +85,7 @@ public abstract class MixinTitleScreen {
                         MODS_SPRITE_FOCUSED
                 ),
                 _ -> Minecraft.getInstance().gui.setScreen(new ModsScreen(screen)),
-                ModMenuApi.createModsButtonText(),
+                ModMenu.createModsButtonText(true, true),
                 _ -> ModMenuApi.createModsButtonText().copy(),
                 false
         ));
