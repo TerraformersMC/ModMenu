@@ -116,6 +116,7 @@
   "option.modmenu.show_libraries": "前置模组",
   "option.modmenu.show_libraries.true": "显示",
   "option.modmenu.show_libraries.false": "隐藏",
+  "option.modmenu.show_libraries.with_config": "仅显示可配置",
   "option.modmenu.hide_config_buttons": "配置按钮",
   "option.modmenu.hide_config_buttons.true": "隐藏",
   "option.modmenu.hide_config_buttons.false": "显示",
