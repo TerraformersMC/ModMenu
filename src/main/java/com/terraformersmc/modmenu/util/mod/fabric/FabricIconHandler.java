@@ -39,7 +39,7 @@ public class FabricIconHandler implements Closeable {
             try (InputStream inputStream = Files.newInputStream(path)) {
                 NativeImage image = NativeImage.read(Objects.requireNonNull(inputStream));
                 Validate.validState(image.getHeight() == image.getWidth(), "Must be square icon");
-                Identifier location = Identifier.fromNamespaceAndPath(ModMenu.MOD_ID, iconPath);
+                Identifier location = Identifier.fromNamespaceAndPath(ModMenu.MOD_ID, iconSource.getMetadata().getId() + "/" + iconPath);
                 TextureResources textureResources = TextureResources.from2dImage(() -> "Mod icon " + location, image);
                 textureManager.registerProvider(location, new ExternalTextureProvider(textureResources));
                 cacheModIcon(path, location);
