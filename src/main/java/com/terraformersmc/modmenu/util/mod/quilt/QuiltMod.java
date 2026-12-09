@@ -67,8 +67,8 @@ public class QuiltMod extends FabricMod {
     }
 
     @Override
-    public SortedMap<String, Set<String>> getCredits() {
-        SortedMap<String, Set<String>> credits = new TreeMap<>();
+    public Map<String, Set<String>> getCredits() {
+        Map<String, Set<String>> credits = new LinkedHashMap<>();
 
         var contributors = this.getContributors();
 
