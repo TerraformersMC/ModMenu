@@ -243,16 +243,18 @@ public class ModMenu implements ClientModInitializer {
     }
 
     public static Component createModsButtonText(boolean title) {
+        return Objects.requireNonNull(createModsButtonText(title, false));
+    }
+
+    public static @Nullable Component createModsButtonText(boolean title, boolean tooltip) {
         var titleStyle = ModMenuConfig.MODS_BUTTON_STYLE.getValue();
         var gameMenuStyle = ModMenuConfig.GAME_MENU_BUTTON_STYLE.getValue();
         var isIcon = title ?
                 titleStyle == ModMenuConfig.TitleMenuButtonStyle.ICON :
                 gameMenuStyle == ModMenuConfig.GameMenuButtonStyle.ICON;
-        var isShort = title ?
-                titleStyle == ModMenuConfig.TitleMenuButtonStyle.SHRINK :
-                gameMenuStyle == ModMenuConfig.GameMenuButtonStyle.REPLACE;
+        var isShort = title ? titleStyle.shortModsText : gameMenuStyle.shortModsText;
         MutableComponent modsText = ModMenuScreenTexts.TITLE.copy();
-        if (ModMenuConfig.MOD_COUNT_LOCATION.getValue().isOnModsButton() && !isIcon) {
+        if (ModMenuConfig.MOD_COUNT_LOCATION.getValue().isOnModsButton()) {
             String count = ModMenu.getDisplayedModCount();
             if (isShort) {
                 modsText.append(Component.literal(" ")).append(Component.translatable("modmenu.loaded.short", count));
@@ -264,7 +266,10 @@ public class ModMenu implements ClientModInitializer {
                 }
                 modsText.append(Component.literal(" ")).append(Component.translatable(key, count));
             }
+        } else if (isIcon && tooltip) {
+            return null;
         }
+
         return modsText;
     }
 }

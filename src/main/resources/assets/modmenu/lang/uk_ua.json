@@ -16,7 +16,6 @@
 
   "modmenu.search": "Пошук модів",
   "modmenu.searchTerms.library": "api бібліотека library",
-  "modmenu.searchTerms.patchwork": "роботапатча forge fml patch",
   "modmenu.searchTerms.modpack": "пакетмодів пакет збірка модпак modpack pack",
   "modmenu.searchTerms.deprecated": "застарілий віджилий старий old deprecated",
   "modmenu.searchTerms.clientside": "сторонаклієнта сторонагри клієт client",
@@ -36,7 +35,6 @@
   "modmenu.badge.library": "Бібліотека",
   "modmenu.badge.clientsideOnly": "Клієнт",
   "modmenu.badge.deprecated": "Застарілий",
-  "modmenu.badge.forge": "Forge",
   "modmenu.badge.modpack": "Пакет модів",
   "modmenu.badge.minecraft": "Minecraft",
 

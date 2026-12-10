@@ -16,7 +16,6 @@
   
   "modmenu.search": "Maghanap ng mga mod",
   "modmenu.searchTerms.library": "api library libreriya aklatan",
-  "modmenu.searchTerms.patchwork": "patchwork forge fml",
   "modmenu.searchTerms.modpack": "modpack pack pakete",
   "modmenu.searchTerms.deprecated": "deprecated outdated old lipas laos luma obsoleto",
   "modmenu.searchTerms.clientside": "clientside gameside kliyente",
@@ -36,7 +35,6 @@
   "modmenu.badge.library": "Aklatan",
   "modmenu.badge.clientsideOnly": "Kliyente",
   "modmenu.badge.deprecated": "Obsoleto",
-  "modmenu.badge.forge": "Forge",
   "modmenu.badge.modpack": "Modpack",
   "modmenu.badge.minecraft": "Minecraft",
   

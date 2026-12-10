@@ -1,6 +1,6 @@
 package com.terraformersmc.modmenu.mixin;
 
-import com.terraformersmc.modmenu.api.ModMenuApi;
+import com.terraformersmc.modmenu.ModMenu;
 import com.terraformersmc.modmenu.config.ModMenuConfig;
 import com.terraformersmc.modmenu.event.ModMenuEventHandler;
 import com.terraformersmc.modmenu.gui.ModsScreen;
@@ -70,7 +70,7 @@ public abstract class MixinPauseScreen extends Screen {
                                 widget.getY(),
                                 isShortFeedback ? widget.getWidth() : fullWidthButton,
                                 widget.getHeight(),
-                                ModMenuApi.createModsButtonText(),
+                                ModMenu.createModsButtonText(false),
                                 this
                         ));
                         buttons.stream()
@@ -97,7 +97,7 @@ public abstract class MixinPauseScreen extends Screen {
                             buttonsY + spacing,
                             fullWidthButton,
                             20,
-                            ModMenuApi.createModsButtonText(),
+                            ModMenu.createModsButtonText(false),
                             this
                     ));
                 } else if (style == ModMenuConfig.GameMenuButtonStyle.ICON) {
@@ -106,7 +106,7 @@ public abstract class MixinPauseScreen extends Screen {
                             vanillaButtonsY,
                             20,
                             20,
-                            ModMenuApi.createModsButtonText(),
+                            ModMenu.createModsButtonText(false),
                             20,
                             20,
                             new WidgetSprites(
@@ -115,7 +115,7 @@ public abstract class MixinPauseScreen extends Screen {
                                     MODS_SPRITE_FOCUSED
                             ),
                             _ -> Minecraft.getInstance().setScreen(new ModsScreen(this)),
-                            ModMenuApi.createModsButtonText(),
+                            ModMenu.createModsButtonText(false, true),
                             null
                     ));
                 }

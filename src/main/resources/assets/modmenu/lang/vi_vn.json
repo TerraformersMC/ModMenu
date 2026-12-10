@@ -16,7 +16,6 @@
   
   "modmenu.search": "Tìm kiếm mod",
   "modmenu.searchTerms.library": "api library thuvien",
-  "modmenu.searchTerms.patchwork": "patchwork forge fml va vá banva",
   "modmenu.searchTerms.modpack": "modpack pack goi gói",
   "modmenu.searchTerms.deprecated": "deprecated outdated old cu cũ loithoi ngung ngừng ngunghotro",
   "modmenu.searchTerms.clientside": "clientside gameside client",
@@ -36,7 +35,6 @@
   "modmenu.badge.library": "Thư viện",
   "modmenu.badge.clientsideOnly": "Client",
   "modmenu.badge.deprecated": "Ngừng hỗ trợ",
-  "modmenu.badge.forge": "Forge",
   "modmenu.badge.modpack": "Modpack",
   "modmenu.badge.minecraft": "Minecraft",
   

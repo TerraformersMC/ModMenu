@@ -16,7 +16,6 @@
 
   "modmenu.search": "Buscar mods",
   "modmenu.searchTerms.library": "api biblioteca",
-  "modmenu.searchTerms.patchwork": "patchwork forge fml",
   "modmenu.searchTerms.modpack": "modpack paquete",
   "modmenu.searchTerms.deprecated": "obsoleto viejo anticuado",
   "modmenu.searchTerms.clientside": "solo cliente lado del juego",
@@ -36,7 +35,6 @@
   "modmenu.badge.library": "Biblioteca",
   "modmenu.badge.clientsideOnly": "Cliente",
   "modmenu.badge.deprecated": "Obsoleto",
-  "modmenu.badge.forge": "Forge",
   "modmenu.badge.modpack": "Modpack",
   "modmenu.badge.minecraft": "Minecraft",
 
