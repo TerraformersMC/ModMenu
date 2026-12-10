@@ -16,7 +16,6 @@
 
   "modmenu.search": "Modlarni qidiriş",
   "modmenu.searchTerms.library": "api library kutubxona",
-  "modmenu.searchTerms.patchwork": "patchwork forge fml forj",
   "modmenu.searchTerms.modpack": "modpack pack töplam",
   "modmenu.searchTerms.deprecated": "deprecated outdated old eskirgan eski",
   "modmenu.searchTerms.clientside": "clientside gameside kliyent mijoz",
@@ -36,7 +35,6 @@
   "modmenu.badge.library": "Kutubxona",
   "modmenu.badge.clientsideOnly": "Kliyent",
   "modmenu.badge.deprecated": "Eskirgan",
-  "modmenu.badge.forge": "Forge",
   "modmenu.badge.modpack": "Modlar töplami",
   "modmenu.badge.minecraft": "Minecraft",
 
