@@ -132,6 +132,10 @@ public class FabricMod implements Mod {
             badges.add(Badge.DEPRECATED);
         }
 
+        if (metadata.containsCustomValue("patchwork:patcherMeta")) {
+            badges.add(Badge.PATCHWORK_FORGE);
+        }
+
         if (modpackMods.contains(getId()) && !"builtin".equals(this.metadata.getType())) {
             badges.add(Badge.MODPACK);
         }

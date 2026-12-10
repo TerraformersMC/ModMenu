@@ -16,6 +16,7 @@
 
   "modmenu.search": "모드 검색",
   "modmenu.searchTerms.library": "api library 라이브러리",
+  "modmenu.searchTerms.patchwork": "patchwork forge fml 포지",
   "modmenu.searchTerms.modpack": "modpack pack 모드팩 팩",
   "modmenu.searchTerms.deprecated": "deprecated 지원 종료 구버전 오래된",
   "modmenu.searchTerms.clientside": "clientside gameside 클라이언트 클라이언트용 게임 게임용",
@@ -35,6 +36,7 @@
   "modmenu.badge.library": "라이브러리",
   "modmenu.badge.clientsideOnly": "클라이언트",
   "modmenu.badge.deprecated": "지원 종료",
+  "modmenu.badge.forge": "Forge",
   "modmenu.badge.modpack": "모드팩",
   "modmenu.badge.minecraft": "Minecraft",
 

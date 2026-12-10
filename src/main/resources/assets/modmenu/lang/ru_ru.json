@@ -16,6 +16,7 @@
   
   "modmenu.search": "Поиск модов",
   "modmenu.searchTerms.library": "апи библиотека",
+  "modmenu.searchTerms.patchwork": "patchwork forge fml фордж",
   "modmenu.searchTerms.modpack": "набор сборка модпак",
   "modmenu.searchTerms.deprecated": "устаревший доисторический старый",
   "modmenu.searchTerms.clientside": "клиент клиентский клиентские",
@@ -35,6 +36,7 @@
   "modmenu.badge.library": "Библиотека",
   "modmenu.badge.clientsideOnly": "Клиент",
   "modmenu.badge.deprecated": "Устарел",
+  "modmenu.badge.forge": "Forge",
   "modmenu.badge.modpack": "Сборка модов",
   "modmenu.badge.minecraft": "Minecraft",
   
