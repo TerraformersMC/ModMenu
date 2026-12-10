@@ -8,6 +8,8 @@ Mod Menu also supports some more advanced features, such as translatable mod nam
 ### Supported Platforms
 Mod Menu is currently available for Fabric or Quilt on Minecraft: Java Edition 1.14 or newer.
 
+For the location, default values, and accepted values of `config/modmenu.json`, see the [configuration file documentation](docs/configuration.md).
+
 ## Developers
 Mod Menu includes a number of APIs for developers to improve how their mod appears in Mod Menu. These come in the form of language keys, JSON metadata, and even a Java API.
 
