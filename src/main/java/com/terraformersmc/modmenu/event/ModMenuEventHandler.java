@@ -131,7 +131,7 @@ public class ModMenuEventHandler {
                                     MODS_SPRITE_FOCUSED
                             ),
                             button -> Minecraft.getInstance().setScreen(new ModsScreen(screen)),
-                            ModMenuApi.createModsButtonText(),
+                            ModMenu.createModsButtonText(true, true),
                             null
                     ));
                 }

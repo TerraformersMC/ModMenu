@@ -131,13 +131,27 @@ public class ModMenuConfig {
     }
 
     public enum TitleMenuButtonStyle {
-        CLASSIC,
-        REPLACE_REALMS,
-        SHRINK,
-        ICON
+        CLASSIC(false),
+        REPLACE_REALMS(false),
+        SHRINK(true),
+        ICON(true);
+
+        public final boolean shortModsText;
+
+        TitleMenuButtonStyle(boolean shortModsText) {
+            this.shortModsText = shortModsText;
+        }
     }
 
     public enum GameMenuButtonStyle {
-        @SerializedName(value = "replace", alternate = {"replace_bugs"}) REPLACE, @SerializedName(value = "insert", alternate = {"below_bugs"}) INSERT, ICON
+        @SerializedName(value = "replace", alternate = {"replace_bugs"}) REPLACE(false),
+        @SerializedName(value = "insert", alternate = {"below_bugs"}) INSERT(false),
+        ICON(true);
+
+        public final boolean shortModsText;
+
+        GameMenuButtonStyle(boolean shortModsText) {
+            this.shortModsText = shortModsText;
+        }
     }
 }
