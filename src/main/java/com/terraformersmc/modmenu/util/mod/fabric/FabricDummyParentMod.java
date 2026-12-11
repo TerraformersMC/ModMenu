@@ -104,8 +104,8 @@ public class FabricDummyParentMod implements Mod {
     }
 
     @Override
-    public SortedMap<String, Set<String>> getCredits() {
-        return new TreeMap<>();
+    public Map<String, Set<String>> getCredits() {
+        return Map.of();
     }
 
     @Override

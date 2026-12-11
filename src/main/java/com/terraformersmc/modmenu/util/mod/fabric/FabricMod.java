@@ -257,16 +257,21 @@ public class FabricMod implements Mod {
     }
 
     @Override
-    public SortedMap<String, Set<String>> getCredits() {
-        SortedMap<String, Set<String>> credits = new TreeMap<>();
+    public Map<String, Set<String>> getCredits() {
+        Map<String, Set<String>> credits = new LinkedHashMap<>();
 
         var authors = this.getAuthors();
-        var contributors = this.getContributors();
         for (var author : authors) {
-            contributors.put(author, List.of("Author"));
+            credits.computeIfAbsent("Author", key -> new LinkedHashSet<>());
+            credits.get("Author").add(author);
         }
 
-        for (var contributor : contributors.entrySet()) {
+        for (var contributor : this.getContributors().entrySet()) {
+            // Authors are already credited above, preserving their listed order
+            if (authors.contains(contributor.getKey())) {
+                continue;
+            }
+
             for (var role : contributor.getValue()) {
                 credits.computeIfAbsent(role, key -> new LinkedHashSet<>());
                 credits.get(role).add(contributor.getKey());
