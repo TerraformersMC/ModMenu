@@ -6,11 +6,10 @@ import com.terraformersmc.modmenu.api.UpdateInfo;
 import com.terraformersmc.modmenu.config.ModMenuConfig;
 import com.terraformersmc.modmenu.util.mod.Mod;
 import net.fabricmc.loader.api.FabricLoader;
-import net.fabricmc.loader.api.ModContainer;
 import net.fabricmc.loader.api.metadata.ContactInformation;
-import net.minecraft.resources.Identifier;
 import org.jspecify.annotations.Nullable;
 
+import java.nio.file.Path;
 import java.util.*;
 
 public class FabricDummyParentMod implements Mod {
@@ -41,7 +40,7 @@ public class FabricDummyParentMod implements Mod {
     }
 
     @Override
-    public Identifier getIcon(FabricIconHandler iconHandler, int i) {
+    public Path getIcon(int width) {
         String iconSourceId = host.getId();
         FabricMod.ModMenuData.DummyParentData parentData = host.getModMenuData().getDummyParentData();
         String iconPath = null;
@@ -49,7 +48,7 @@ public class FabricDummyParentMod implements Mod {
             iconPath = parentData.getIcon().orElse(null);
         }
         if ("inherit".equals(iconPath)) {
-            return host.getIcon(iconHandler, i);
+            return host.getIcon(width);
         }
         if (iconPath == null) {
             iconSourceId = ModMenu.MOD_ID;
@@ -59,14 +58,12 @@ public class FabricDummyParentMod implements Mod {
                 iconPath = "assets/" + ModMenu.MOD_ID + "/unknown_parent.png";
             }
         }
-        final String finalIconSourceId = iconSourceId;
-        ModContainer iconSource = FabricLoader.getInstance()
+
+        String finalIconSourceId = iconSourceId;
+        return FabricLoader.getInstance()
                 .getModContainer(iconSourceId)
-                .orElseThrow(() -> new RuntimeException("Cannot get ModContainer for Fabric mod with id " + finalIconSourceId));
-        return Objects.requireNonNull(
-                iconHandler.createIcon(iconSource, iconPath),
-                "Mod icon for " + getId() + " is null somehow (should be filled with default in this case)"
-        );
+                .orElseThrow(() -> new RuntimeException("Cannot get ModContainer for Fabric mod with id " + finalIconSourceId))
+                .getPath(iconPath);
     }
 
     @Override

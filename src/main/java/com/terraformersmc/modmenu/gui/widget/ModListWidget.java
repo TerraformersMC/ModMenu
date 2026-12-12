@@ -9,7 +9,6 @@ import com.terraformersmc.modmenu.gui.widget.entries.ModListEntry;
 import com.terraformersmc.modmenu.gui.widget.entries.ParentEntry;
 import com.terraformersmc.modmenu.util.mod.Mod;
 import com.terraformersmc.modmenu.util.mod.ModSearch;
-import com.terraformersmc.modmenu.util.mod.fabric.FabricIconHandler;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 
 import java.util.*;
@@ -23,13 +22,12 @@ import net.minecraft.util.CommonColors;
 import net.minecraft.util.Mth;
 import org.jspecify.annotations.Nullable;
 
-public class ModListWidget extends ObjectSelectionList<ModListEntry> implements AutoCloseable {
+public class ModListWidget extends ObjectSelectionList<ModListEntry> {
     public static final boolean DEBUG = Boolean.getBoolean("modmenu.debug");
     private final ModsScreen parent;
     private @Nullable List<Mod> mods = null;
     private final Set<Mod> addedMods = new HashSet<>();
     private @Nullable String selectedModId = null;
-    private final FabricIconHandler iconHandler = new FabricIconHandler();
     private @Nullable Double restoreScrollY = null;
 
     public ModListWidget(
@@ -367,14 +365,5 @@ public class ModListWidget extends ObjectSelectionList<ModListEntry> implements 
         }
 
         return count;
-    }
-
-    @Override
-    public void close() {
-        iconHandler.close();
-    }
-
-    public FabricIconHandler getFabricIconHandler() {
-        return iconHandler;
     }
 }

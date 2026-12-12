@@ -12,6 +12,7 @@ import com.terraformersmc.modmenu.api.UpdateChecker;
 import com.terraformersmc.modmenu.config.ModMenuConfig;
 import com.terraformersmc.modmenu.config.ModMenuConfigManager;
 import com.terraformersmc.modmenu.event.ModMenuEventHandler;
+import com.terraformersmc.modmenu.renderer.ModIconSource;
 import com.terraformersmc.modmenu.util.EnumToLowerCaseJsonConverter;
 import com.terraformersmc.modmenu.util.ModMenuScreenTexts;
 import com.terraformersmc.modmenu.util.NullScreenFactory;
@@ -21,10 +22,13 @@ import com.terraformersmc.modmenu.util.mod.fabric.FabricDummyParentMod;
 import com.terraformersmc.modmenu.util.mod.fabric.FabricMod;
 import com.terraformersmc.modmenu.util.mod.quilt.QuiltMod;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.rendering.v1.AtlasRegistry;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
 import net.fabricmc.loader.api.metadata.ModMetadata;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.core.Registry;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -185,6 +189,9 @@ public class ModMenu implements ClientModInitializer {
 
         MODS.putAll(dummyParents);
         ModMenuEventHandler.register();
+
+        AtlasRegistry.register(ModIconSource.MOD_ICONS_ATLAS_CONFIG);
+        Registry.register(BuiltInClientRegistries.SPRITE_SOURCE_TYPE, ModIconSource.MOD_ICONS, ModIconSource.CODEC);
     }
 
     public static void clearModCountCache() {

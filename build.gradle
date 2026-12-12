@@ -14,6 +14,10 @@ dependencies {
     implementation include(fabricApi.module("fabric-screen-api-v1", project.fabric_version))
     implementation include(fabricApi.module("fabric-key-mapping-api-v1", project.fabric_version))
     implementation include(fabricApi.module("fabric-lifecycle-events-v1", project.fabric_version))
+    implementation include(fabricApi.module("fabric-rendering-v1", project.fabric_version))
+    implementation include(fabricApi.module("fabric-registry-sync-v0", project.fabric_version))
+    implementation include(fabricApi.module("fabric-networking-api-v1", project.fabric_version))
+    implementation include(fabricApi.module("fabric-transitive-access-wideners-v1", project.fabric_version))
 
     compileOnly include("eu.pb4:placeholder-api:${project.text_placeholder_api_version}")
 

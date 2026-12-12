@@ -406,7 +406,7 @@ public class ModsScreen extends Screen {
                 DrawingUtil.drawRandomVersionBackground(mod, drawContext, x, RIGHT_PANE_Y, 32, 32);
             }
 
-            drawContext.blit(GuiPipeline.TEXTURED, this.selected.getIconTexture(), x, RIGHT_PANE_Y, 0.0F, 0.0F, 32, 32, 32, 32, 0xFFFFFFFF);
+            drawContext.blitSprite(GuiPipeline.TEXTURED, this.selected.getIconTexture(), x, RIGHT_PANE_Y,32, 32, 0xFFFFFFFF);
             int lineSpacing = font.lineHeight + 1;
             int imageOffset = 36;
             Component name = Component.literal(mod.getTranslatedName());
@@ -530,8 +530,6 @@ public class ModsScreen extends Screen {
 
     @Override
     public void onClose() {
-        assert this.modList != null;
-        this.modList.close();
         this.minecraft.gui.setScreen(this.previousScreen);
     }
 

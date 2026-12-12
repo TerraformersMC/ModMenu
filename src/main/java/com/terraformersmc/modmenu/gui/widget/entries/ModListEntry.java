@@ -5,6 +5,7 @@ import com.terraformersmc.modmenu.ModMenu;
 import com.terraformersmc.modmenu.config.ModMenuConfig;
 import com.terraformersmc.modmenu.gui.widget.ModListWidget;
 import com.terraformersmc.modmenu.gui.widget.UpdateAvailableBadge;
+import com.terraformersmc.modmenu.renderer.ModIconSource;
 import com.terraformersmc.modmenu.util.DrawingUtil;
 import com.terraformersmc.modmenu.util.mod.Mod;
 import com.terraformersmc.modmenu.util.mod.ModBadgeRenderer;
@@ -14,6 +15,8 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.ObjectSelectionList;
 import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.resources.model.sprite.SpriteId;
 import net.minecraft.locale.Language;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.FormattedText;
@@ -31,7 +34,7 @@ public class ModListEntry extends ObjectSelectionList.Entry<ModListEntry> {
     protected final Minecraft client;
     public final Mod mod;
     protected final ModListWidget list;
-    protected @Nullable Identifier iconLocation;
+    protected @Nullable TextureAtlasSprite iconLocation;
     protected static final int FULL_ICON_SIZE = 32;
     protected static final int COMPACT_ICON_SIZE = 19;
     protected long sinceLastClick;
@@ -63,15 +66,11 @@ public class ModListEntry extends ObjectSelectionList.Entry<ModListEntry> {
             DrawingUtil.drawRandomVersionBackground(mod, drawContext, x, y, iconSize, iconSize);
         }
 
-        drawContext.blit(
+        drawContext.blitSprite(
                 GuiPipeline.TEXTURED,
-                this.getIconTexture(),
+                getIconTexture(),
                 x,
                 y,
-                0.0F,
-                0.0F,
-                iconSize,
-                iconSize,
                 iconSize,
                 iconSize,
                 ARGB.white(1.0F)
@@ -195,9 +194,9 @@ public class ModListEntry extends ObjectSelectionList.Entry<ModListEntry> {
         return mod;
     }
 
-    public Identifier getIconTexture() {
+    public TextureAtlasSprite getIconTexture() {
         if (this.iconLocation == null) {
-            this.iconLocation = mod.getIcon(list.getFabricIconHandler(), 64 * this.client.options.guiScale().get());
+            this.iconLocation = client.getAtlasManager().get(new SpriteId(ModIconSource.MOD_ICONS_ATLAS_CONFIG.textureId(), Identifier.fromNamespaceAndPath("modmenu", getMod().getId())));
         }
 
         return this.iconLocation;
