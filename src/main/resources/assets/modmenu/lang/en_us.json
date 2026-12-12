@@ -79,6 +79,8 @@
   "modmenu.liberapay": "Liberapay",
   "modmenu.mastodon": "Mastodon",
   "modmenu.modrinth": "Modrinth",
+  "modmenu.modrinth.v2_deprecated.title": "Modrinth API v2 is deprecated",
+  "modmenu.modrinth.v2_deprecated.description": "Mod Menu may show incomplete update information until it is updated.",
   "modmenu.opencollective": "Open Collective",
   "modmenu.patreon": "Patreon",
   "modmenu.paypal": "PayPal",
