@@ -359,7 +359,12 @@ public class FabricMod implements Mod {
         this.updateInfo = updateInfo;
         String parent = getParent();
         if (parent != null && updateInfo != null && updateInfo.isUpdateAvailable()) {
-            ModMenu.MODS.get(parent).setChildHasUpdate();
+            Mod parentMod = ModMenu.MODS.get(parent);
+            if (parentMod != null) {
+                parentMod.setChildHasUpdate();
+            } else {
+                LOGGER.warn("Mod {} declares parent {} which is not loaded, so its update will not be shown on the parent", getId(), parent);
+            }
         }
     }
 
