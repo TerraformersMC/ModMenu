@@ -4,7 +4,7 @@
   "modmenu.title": "Mod",
   "modmenu.nameTranslation.modmenu": "Mod Menu",
   "modmenu.descriptionTranslation.modmenu": "Bổ sung một menu vào trò chơi để bạn xem các bản mod đã cài đặt.",
-  
+
   "modmenu.loaded": "(Đã tải %s)",
   "modmenu.loaded.short": "(%s)",
   "modmenu.loaded.69.secret": "(Đã tải %s...tuyệt zờii)",
@@ -13,7 +13,7 @@
   "modmenu.mods.1": " (%s mod)",
   "modmenu.mods.69.secret": " (%s mod...tuyệt zờii)",
   "modmenu.mods.420.secret": " (%s mod...cháy luônn)",
-  
+
   "modmenu.search": "Tìm kiếm mod",
   "modmenu.searchTerms.library": "api library thuvien",
   "modmenu.searchTerms.modpack": "modpack pack goi gói",
@@ -21,7 +21,7 @@
   "modmenu.searchTerms.clientside": "clientside gameside client",
   "modmenu.searchTerms.configurable": "configurations configs configures configurable options settings caidat tuychinh config",
   "modmenu.searchTerms.hasUpdate": "updates version capnhat ban bản banmoi phienban cocapnhat cobanmoi",
-  
+
   "modmenu.toggleFilterOptions": "Xem tùy chọn bộ lọc",
   "modmenu.showingMods.n": "Đang hiện %s mod",
   "modmenu.showingMods.1": "Đang hiện %s mod",
@@ -31,19 +31,19 @@
   "modmenu.showingModsLibraries.n.1": "Đang hiện %s mod và %s thư viện",
   "modmenu.showingModsLibraries.1.n": "Đang hiện %s mod và %s thư viện",
   "modmenu.showingModsLibraries.1.1": "Đang hiện %s mod và %s thư viện",
-  
+
   "modmenu.badge.library": "Thư viện",
   "modmenu.badge.clientsideOnly": "Client",
   "modmenu.badge.deprecated": "Ngừng hỗ trợ",
   "modmenu.badge.modpack": "Modpack",
   "modmenu.badge.minecraft": "Minecraft",
-  
+
   "modmenu.dropInfo.line1": "Kéo thả tệp vào",
   "modmenu.dropInfo.line2": "cửa sổ này để thêm mod",
   "modmenu.dropConfirm": "Bạn có muốn sao chép mod sau vào thư mục \"mods\" không?",
   "modmenu.dropSuccessful.line1": "Sao chép thành công",
   "modmenu.dropSuccessful.line2": "Khởi động lại trò chơi để chạy mod",
-  
+
   "modmenu.modIdToolTip": "ID mod: %s",
   "modmenu.authorPrefix": "Từ %s",
   "modmenu.config": "Sửa cấu hình",
@@ -51,7 +51,7 @@
   "modmenu.configure.error": "Xảy ra lỗi khi tải màn hình tùy chỉnh của mod '%s'\nVui lòng báo cáo lỗi đến '%s' - không báo cho Mod Menu",
   "modmenu.website": "Trang web",
   "modmenu.issues": "Báo lỗi",
-  
+
   "modmenu.credits": "Ghi công:",
   "modmenu.viewCredits": "Xem phần ghi công",
   "modmenu.license": "Giấy phép:",
@@ -64,7 +64,7 @@
   "modmenu.updateText.nonNumerical": "%s trên %s",
   "modmenu.install_version": "Cài đặt bản %s",
   "modmenu.downloadLink": "Tải xuống",
-  
+
   "modmenu.buymeacoffee": "Buy Me a Coffee",
   "modmenu.coindrop": "Coindrop",
   "modmenu.crowdin": "Crowdin",
@@ -86,7 +86,7 @@
   "modmenu.twitter": "X (Twitter)",
   "modmenu.wiki": "Wiki",
   "modmenu.youtube": "YouTube",
-  
+
   "modmenu.credits.role.author": "Tác giả",
   "modmenu.credits.role.contributor": "Cộng tác viên",
   "modmenu.credits.role.translator": "Dịch thuật",
@@ -94,16 +94,16 @@
   "modmenu.credits.role.playtester": "Tester",
   "modmenu.credits.role.illustrator": "Thiết kế",
   "modmenu.credits.role.owner": "Chủ sở hữu",
-  
+
   "modmenu.modsFolder": "Mở thư mục mod",
   "modmenu.configsFolder": "Mở thư mục cấu hình",
-  
+
   "modmenu.nameTranslation.minecraft": "Minecraft",
   "modmenu.descriptionTranslation.minecraft": "Trò chơi hiện tại.",
   "modmenu.nameTranslation.java": "Java",
   "modmenu.descriptionTranslation.java": "Java runtime environment.",
   "modmenu.javaDistributionName": "Đang chạy: %s",
-  
+
   "modmenu.options": "Tùy chọn Mod Menu",
   "option.modmenu.sorting": "Sắp xếp",
   "option.modmenu.sorting.ascending": "A-Z",

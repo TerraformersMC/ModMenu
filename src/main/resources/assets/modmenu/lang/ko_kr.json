@@ -4,7 +4,7 @@
   "modmenu.title": "모드",
   "modmenu.nameTranslation.modmenu": "Mod Menu",
   "modmenu.descriptionTranslation.modmenu": "설치된 모드를 볼 수 있는 메뉴를 추가합니다.",
-  
+
   "modmenu.loaded": "(%s개 로드됨)",
   "modmenu.loaded.short": "(%s)",
   "modmenu.loaded.69.secret": "(%s개 로드됨...이야)",
@@ -21,7 +21,7 @@
   "modmenu.searchTerms.clientside": "clientside gameside 클라이언트 클라이언트용 게임 게임용",
   "modmenu.searchTerms.configurable": "configurations configs configures configurable options settings 구성 설정",
   "modmenu.searchTerms.hasUpdate": "updates version 업데이트 버전",
-  
+
   "modmenu.toggleFilterOptions": "필터 옵션 전환",
   "modmenu.showingMods.n": "모드 %s개 표시",
   "modmenu.showingMods.1": "모드 %s개 표시",
@@ -154,7 +154,7 @@
   "option.modmenu.mods_button_style.icon": "아이콘",
   "option.modmenu.game_menu_button_style": "게임 메뉴",
   "option.modmenu.game_menu_button_style.insert": "끼워넣음",
-	"option.modmenu.game_menu_button_style.icon": "아이콘",
+  "option.modmenu.game_menu_button_style.icon": "아이콘",
   "option.modmenu.random_java_colors": "Java 색",
   "option.modmenu.random_java_colors.true": "배포사에 맞게",
   "option.modmenu.random_java_colors.false": "항상 빨갛게",

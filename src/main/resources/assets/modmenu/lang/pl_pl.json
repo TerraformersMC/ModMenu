@@ -4,7 +4,7 @@
   "modmenu.title": "Mody",
   "modmenu.nameTranslation.modmenu": "Mod Menu",
   "modmenu.descriptionTranslation.modmenu": "Dodaje menu modów umożliwiające wyświetlenie listy z zainstalowanymi modami.",
-  
+
   "modmenu.loaded": "(%s załadowanych)",
   "modmenu.loaded.short": "(%s)",
   "modmenu.loaded.69.secret": "(%s załadowanych... nieźle)",
@@ -13,7 +13,7 @@
   "modmenu.mods.1": " (%s mod)",
   "modmenu.mods.69.secret": " (%s modów...nieźle)",
   "modmenu.mods.420.secret": " (%s modów... jedziesz na zielonym?)",
-  
+
   "modmenu.search": "Szukaj modów",
   "modmenu.searchTerms.library": "api biblioteka biblioteki library",
   "modmenu.searchTerms.modpack": "modpack paczka",
@@ -21,7 +21,7 @@
   "modmenu.searchTerms.clientside": "klient klienta clientside",
   "modmenu.searchTerms.configurable": "konfiguracja konfiguracje konfigurowalny ustawienia config",
   "modmenu.searchTerms.hasUpdate": "aktualizacja aktualizacje wersja updates",
-  
+
   "modmenu.toggleFilterOptions": "Zmień ustawienia filtrów",
   "modmenu.showingMods.n": "Pokazuję %s modyfikacji",
   "modmenu.showingMods.1": "Pokazuję %s modyfikację",
@@ -31,7 +31,7 @@
   "modmenu.showingModsLibraries.n.1": "Pokazuję %s modyfikacji oraz %s bibliotekę",
   "modmenu.showingModsLibraries.1.n": "Pokazuję %s modyfikację oraz %s bibliotek",
   "modmenu.showingModsLibraries.1.1": "Pokazuję %s modyfikację oraz %s bibliotekę",
-  
+
   "modmenu.badge.library": "Biblioteka",
   "modmenu.badge.clientsideOnly": "Klient",
   "modmenu.badge.deprecated": "Przestarzały",
@@ -40,13 +40,13 @@
 
   "modmenu.modrinth.v2_removed.title": "Sprawdzanie aktualizacji nie powiodło się",
   "modmenu.modrinth.v2_removed.description": "Sprawdzanie aktualizacji nie powiodło się, ponieważ wersja v2 API Modrinth nie jest już dostępna.",
-  
+
   "modmenu.dropInfo.line1": "Przeciągnij i upuść mody",
   "modmenu.dropInfo.line2": "w to okno, aby je dodać",
   "modmenu.dropConfirm": "Czy chcesz skopiować wybrane mody do folderu z modami?",
   "modmenu.dropSuccessful.line1": "Mody zostały pomyślnie skopiowane",
   "modmenu.dropSuccessful.line2": "Zrestartuj grę, aby załadować mody",
-  
+
   "modmenu.modIdToolTip": "ID moda: %s",
   "modmenu.authorPrefix": "Stworzone przez %s",
   "modmenu.config": "Edytuj konfigurację",
@@ -54,7 +54,7 @@
   "modmenu.configure.error": "Nie udało się załadować ekranu konfiguracyjnego dla '%s'\nZgłoś to do '%s', a nie do Mod Menu",
   "modmenu.website": "Strona",
   "modmenu.issues": "Błędy",
-  
+
   "modmenu.credits": "Twórcy:",
   "modmenu.viewCredits": "Pokaż napisy końcowe",
   "modmenu.license": "Licencja:",
@@ -90,7 +90,7 @@
   "modmenu.twitter": "X (Twitter)",
   "modmenu.wiki": "Dokumentacja",
   "modmenu.youtube": "YouTube",
-  
+
   "modmenu.credits.role.author": "Autorzy",
   "modmenu.credits.role.contributor": "Kontrybutorzy",
   "modmenu.credits.role.translator": "Tłumacze",
@@ -98,16 +98,16 @@
   "modmenu.credits.role.playtester": "Testerzy",
   "modmenu.credits.role.illustrator": "Ilustratorzy",
   "modmenu.credits.role.owner": "Właściciele",
-  
+
   "modmenu.modsFolder": "Otwórz folder z modami",
   "modmenu.configsFolder": "Otwórz folder z plikami konfiguracyjnymi",
-  
+
   "modmenu.nameTranslation.minecraft": "Minecraft",
   "modmenu.descriptionTranslation.minecraft": "Gra podstawowa.",
   "modmenu.nameTranslation.java": "Java",
   "modmenu.descriptionTranslation.java": "Środowisko wykonawcze Java.",
   "modmenu.javaDistributionName": "Uruchomione: %s",
-  
+
   "modmenu.options": "Opcje Mod Menu",
   "option.modmenu.sorting": "Sortuj",
   "option.modmenu.sorting.ascending": "A-Z",

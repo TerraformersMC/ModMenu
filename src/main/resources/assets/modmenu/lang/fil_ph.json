@@ -4,7 +4,7 @@
   "modmenu.title": "Mga Mod",
   "modmenu.nameTranslation.modmenu": "Mod Menu",
   "modmenu.descriptionTranslation.modmenu": "Nagdadagdag ng mod menu upang makita ang listahan ng mga mod na na-install mo.",
-  
+
   "modmenu.loaded": "(%s Na-load)",
   "modmenu.loaded.short": "(%s)",
   "modmenu.loaded.69.secret": "(%s Na-load...ganda)",
@@ -13,7 +13,7 @@
   "modmenu.mods.1": " (%s Mod)",
   "modmenu.mods.69.secret": " (%s Mod...ganda)",
   "modmenu.mods.420.secret": " (%s Mod...sindihan mo 'yan)",
-  
+
   "modmenu.search": "Maghanap ng mga mod",
   "modmenu.searchTerms.library": "api library libreriya aklatan",
   "modmenu.searchTerms.modpack": "modpack pack pakete",
@@ -21,7 +21,7 @@
   "modmenu.searchTerms.clientside": "clientside gameside kliyente",
   "modmenu.searchTerms.configurable": "configurations configs configures configurable options settings pag-ayos pag-aayos pagsasaayos kumpigurasyon opsiyon pagpipilian pagtakda pagtatakda",
   "modmenu.searchTerms.hasUpdate": "updates version isapanahon pagsasapanahon bersiyon",
-  
+
   "modmenu.toggleFilterOptions": "I-toggle ang Opsiyon sa Pagsasala",
   "modmenu.showingMods.n": "Ipinapakita ang %s mod",
   "modmenu.showingMods.1": "Ipinapakita ang %s mod",
@@ -31,19 +31,19 @@
   "modmenu.showingModsLibraries.n.1": "Ipinapakita ang %s mod at %s aklatan",
   "modmenu.showingModsLibraries.1.n": "Ipinapakita ang %s mod at %s aklatan",
   "modmenu.showingModsLibraries.1.1": "Ipinapakita ang %s mod at %s aklatan",
-  
+
   "modmenu.badge.library": "Aklatan",
   "modmenu.badge.clientsideOnly": "Kliyente",
   "modmenu.badge.deprecated": "Obsoleto",
   "modmenu.badge.modpack": "Modpack",
   "modmenu.badge.minecraft": "Minecraft",
-  
+
   "modmenu.dropInfo.line1": "Ihatak at ihulog ang mga file sa window",
   "modmenu.dropInfo.line2": "na ito upang magdagdag ng mga mod",
   "modmenu.dropConfirm": "Gusto mo bang kopyahin ang mga sumusunod na mga mod sa direktoryo ng mod?",
   "modmenu.dropSuccessful.line1": "Matagumpay na nakopya ang mga mod",
   "modmenu.dropSuccessful.line2": "I-restart ang laro upang i-load ang mga mod",
-  
+
   "modmenu.modIdToolTip": "Mod ID: %s",
   "modmenu.authorPrefix": "Ni/Ng %s",
   "modmenu.config": "Baguhin ang Kumpigurasyon",
@@ -51,7 +51,7 @@
   "modmenu.configure.error": "Nabigong ma-load ang screen ng kumpigurasyon para sa '%s'\nMangyaring iulat sa '%s', hindi sa Mod Menu",
   "modmenu.website": "Website",
   "modmenu.issues": "Mga Isyu",
-  
+
   "modmenu.credits": "Kredito:",
   "modmenu.viewCredits": "Tingnan ang Kredito",
   "modmenu.license": "Lisensiya:",
@@ -87,7 +87,7 @@
   "modmenu.wiki": "Wiki",
   "modmenu.twitter": "X (Twitter)",
   "modmenu.youtube": "YouTube",
-  
+
   "modmenu.credits.role.author": "Mga May-akda",
   "modmenu.credits.role.contributor": "Mga Tagapag-ambag",
   "modmenu.credits.role.translator": "Mga Tagasalin",
@@ -95,16 +95,16 @@
   "modmenu.credits.role.playtester": "Mga Tagasubok",
   "modmenu.credits.role.illustrator": "Mga Ilustrador",
   "modmenu.credits.role.owner": "Mga May-Ari",
-  
+
   "modmenu.modsFolder": "Buksan ang Mods Folder",
   "modmenu.configsFolder": "Buksan ang Config Folder",
-  
+
   "modmenu.nameTranslation.minecraft": "Minecraft",
   "modmenu.descriptionTranslation.minecraft": "Ang basehan ng laro.",
   "modmenu.nameTranslation.java": "Java",
   "modmenu.descriptionTranslation.java": "Ang Java runtime environment.",
   "modmenu.javaDistributionName": "Pinapatakbo: %s",
-  
+
   "modmenu.options": "Opsiyon ng Mod Menu",
   "option.modmenu.sorting": "Bukurin",
   "option.modmenu.sorting.ascending": "A-Z",

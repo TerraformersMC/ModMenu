@@ -4,7 +4,7 @@
   "modmenu.title": "Модлар",
   "modmenu.nameTranslation.modmenu": "Mod Menu",
   "modmenu.descriptionTranslation.modmenu": "Утыртылган модлар исемлеген карау өчен мод менюсын өсти.",
-  
+
   "modmenu.loaded": "(%s йөкләнгән)",
   "modmenu.loaded.short": "(%s)",
   "modmenu.loaded.69.secret": "(%s йөкләнгән... шәп)",
@@ -13,7 +13,7 @@
   "modmenu.mods.1": " (%s мод)",
   "modmenu.mods.69.secret": " (%s мод... шәп)",
   "modmenu.mods.420.secret": " (%s мод... баш әйләнә башлады...)",
-  
+
   "modmenu.search": "Модлар эзләү",
   "modmenu.searchTerms.library": "api апи апиай китапханә",
   "modmenu.searchTerms.modpack": "җыелма модпак модҗыелма җыелмасы",
@@ -21,7 +21,7 @@
   "modmenu.searchTerms.clientside": "клиент клиентлы",
   "modmenu.searchTerms.configurable": "көйләүләр көйләнелә торган көйләнмә көйләү көйләнеш",
   "modmenu.searchTerms.hasUpdate": "яңартулар версия яңарту",
-  
+
   "modmenu.toggleFilterOptions": "Фильтрлар",
   "modmenu.showingMods.n": "%s мод күрсәтелә",
   "modmenu.showingMods.1": "%s мод күрсәтелә",
@@ -31,19 +31,19 @@
   "modmenu.showingModsLibraries.n.1": "%s мод һәм %s китапханә күрсәтелә",
   "modmenu.showingModsLibraries.1.n": "%s мод һәм %s китапханә күрсәтелә",
   "modmenu.showingModsLibraries.1.1": "%s мод һәм %s китапханә күрсәтелә",
-  
+
   "modmenu.badge.library": "Китапханә",
   "modmenu.badge.clientsideOnly": "Клиент",
   "modmenu.badge.deprecated": "Искергән",
   "modmenu.badge.modpack": "Мод җыелмасы",
   "modmenu.badge.minecraft": "Minecraft",
-  
+
   "modmenu.dropInfo.line1": "Модларны өстәү өчен файлларны",
   "modmenu.dropInfo.line2": "бу тәрәзәгә күчерегез",
   "modmenu.dropConfirm": "Бу модларны мод папкасына күчереп алырга телисезме?",
   "modmenu.dropSuccessful.line1": "Модлар күчереп алынды",
   "modmenu.dropSuccessful.line2": "Модлар эшләү өчен уенны яңадан кушыгыз",
-  
+
   "modmenu.modIdToolTip": "Модның ID: %s",
   "modmenu.authorPrefix": "Автор(лар): %s",
   "modmenu.config": "Көйләүләрне үзгәртү",
@@ -51,7 +51,7 @@
   "modmenu.configure.error": "«%s» көйләүләрен йөкләп булмады\nMod Menu түгел, ә «%s» автор(лар)ына хәбәр итегез",
   "modmenu.website": "Сайт",
   "modmenu.issues": "Мәсьәләләр",
-  
+
   "modmenu.credits": "Автор(лар):",
   "modmenu.viewCredits": "Автор(лар) күрсәтү",
   "modmenu.license": "Лицензия:",
@@ -87,7 +87,7 @@
   "modmenu.twitter": "X (Twitter)",
   "modmenu.wiki": "Вики",
   "modmenu.youtube": "YouTube",
-  
+
   "modmenu.credits.role.author": "Авторлар",
   "modmenu.credits.role.contributor": "Катнашучылар",
   "modmenu.credits.role.translator": "Тәрҗемәчеләр",
@@ -95,16 +95,16 @@
   "modmenu.credits.role.playtester": "Уен тикшерүчеләре",
   "modmenu.credits.role.illustrator": "Иллюстраторлар",
   "modmenu.credits.role.owner": "Хуҗалар",
-  
+
   "modmenu.modsFolder": "Модлар папкасы",
   "modmenu.configsFolder": "Көйләүләр папкасы",
-  
+
   "modmenu.nameTranslation.minecraft": "Minecraft",
   "modmenu.descriptionTranslation.minecraft": "Төп уен.",
   "modmenu.nameTranslation.java": "Java",
   "modmenu.descriptionTranslation.java": "Java үтәү мохите.",
   "modmenu.javaDistributionName": "Кабызылган: %s",
-  
+
   "modmenu.options": "Мод исемлегенең көйләүләре",
   "option.modmenu.sorting": "Тәртипләү",
   "option.modmenu.sorting.ascending": "A-Z",

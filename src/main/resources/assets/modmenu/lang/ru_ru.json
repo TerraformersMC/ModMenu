@@ -4,7 +4,7 @@
   "modmenu.title": "Моды",
   "modmenu.nameTranslation.modmenu": "Mod Menu",
   "modmenu.descriptionTranslation.modmenu": "Удобное меню для просмотра списка установленных модов.",
-  
+
   "modmenu.loaded": "(загружено: %s)",
   "modmenu.loaded.short": "(%s)",
   "modmenu.loaded.69.secret": "(загружено: %s... идеально)",
@@ -13,7 +13,7 @@
   "modmenu.mods.1": " (%s мод)",
   "modmenu.mods.69.secret": "(%s модов... идеально)",
   "modmenu.mods.420.secret": " (%s модов... огоньку?)",
-  
+
   "modmenu.search": "Поиск модов",
   "modmenu.searchTerms.library": "апи библиотека",
   "modmenu.searchTerms.modpack": "набор сборка модпак",
@@ -21,7 +21,7 @@
   "modmenu.searchTerms.clientside": "клиент клиентский клиентские",
   "modmenu.searchTerms.configurable": "настройки настраиваемый настраиваемые опции",
   "modmenu.searchTerms.hasUpdate": "обновления версия",
-  
+
   "modmenu.toggleFilterOptions": "Фильтры",
   "modmenu.showingMods.n": "Показано %s модов",
   "modmenu.showingMods.1": "Показан %s мод",
@@ -31,19 +31,19 @@
   "modmenu.showingModsLibraries.n.1": "Показано %s модов и %s библиотека",
   "modmenu.showingModsLibraries.1.n": "Показан %s мод и %s библиотек",
   "modmenu.showingModsLibraries.1.1": "Показан %s мод и %s библиотека",
-  
+
   "modmenu.badge.library": "Библиотека",
   "modmenu.badge.clientsideOnly": "Клиент",
   "modmenu.badge.deprecated": "Устарел",
   "modmenu.badge.modpack": "Сборка модов",
   "modmenu.badge.minecraft": "Minecraft",
-  
+
   "modmenu.dropInfo.line1": "Перетащите файлы в это окно,",
   "modmenu.dropInfo.line2": "чтобы добавить моды в игру",
   "modmenu.dropConfirm": "Скопировать эти моды в папку модов?",
   "modmenu.dropSuccessful.line1": "Моды успешно скопированы",
   "modmenu.dropSuccessful.line2": "Чтобы моды заработали, перезапустите игру",
-  
+
   "modmenu.modIdToolTip": "ID мода: %s",
   "modmenu.authorPrefix": "Авторы: %s",
   "modmenu.config": "Изменить настройки",
@@ -51,7 +51,7 @@
   "modmenu.configure.error": "Не удалось загрузить настройки «%s»\nСообщайте автору «%s», не Mod Menu",
   "modmenu.website": "Сайт",
   "modmenu.issues": "Проблемы",
-  
+
   "modmenu.credits": "Создатели:",
   "modmenu.viewCredits": "Показать авторов",
   "modmenu.license": "Лицензия:",
@@ -64,7 +64,7 @@
   "modmenu.updateText.nonNumerical": "%s на %s",
   "modmenu.install_version": "Установить версию %s",
   "modmenu.downloadLink": "Загрузить",
-  
+
   "modmenu.buymeacoffee": "Buy Me a Coffee",
   "modmenu.coindrop": "Coindrop",
   "modmenu.crowdin": "Crowdin",
@@ -86,7 +86,7 @@
   "modmenu.twitter": "Твиттер",
   "modmenu.wiki": "Вики",
   "modmenu.youtube": "YouTube",
-  
+
   "modmenu.credits.role.author": "Авторы",
   "modmenu.credits.role.contributor": "Участники",
   "modmenu.credits.role.translator": "Переводчики",
@@ -94,16 +94,16 @@
   "modmenu.credits.role.playtester": "Тестировщики",
   "modmenu.credits.role.illustrator": "Иллюстраторы",
   "modmenu.credits.role.owner": "Владельцы",
-  
+
   "modmenu.modsFolder": "Папка с модами",
   "modmenu.configsFolder": "Папка с настройками",
-  
+
   "modmenu.nameTranslation.minecraft": "Minecraft",
   "modmenu.descriptionTranslation.minecraft": "Основная игра.",
   "modmenu.nameTranslation.java": "Java",
   "modmenu.descriptionTranslation.java": "Исполняющая система Java.",
   "modmenu.javaDistributionName": "Запущено: %s",
-  
+
   "modmenu.options": "Настройки списка модов",
   "option.modmenu.sorting": "Сортировка",
   "option.modmenu.sorting.ascending": "A-Z",

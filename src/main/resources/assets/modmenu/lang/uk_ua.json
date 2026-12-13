@@ -40,7 +40,7 @@
 
   "modmenu.modrinth.v2_removed.title": "Не вдалося перевірити наявність оновлень",
   "modmenu.modrinth.v2_removed.description": "не вдалося перевірити наявність оновлень, оскільки API Modrinth v2 недоступне.",
-	
+
   "modmenu.dropInfo.line1": "Перетягніть файли у це",
   "modmenu.dropInfo.line2": "вікно, щоб додати моди",
   "modmenu.dropConfirm": "Хочете додати наступні моди до Minecraft?",
