@@ -63,9 +63,18 @@ public class FabricDummyParentMod implements Mod {
         ModContainer iconSource = FabricLoader.getInstance()
                 .getModContainer(iconSourceId)
                 .orElseThrow(() -> new RuntimeException("Cannot get ModContainer for Fabric mod with id " + finalIconSourceId));
+
+        DynamicTexture icon = iconHandler.createIcon(iconSource, iconPath);
+        if (icon != null) {
+            return icon;
+        }
+
+        ModContainer fallbackIconSource = FabricLoader.getInstance()
+                .getModContainer(ModMenu.MOD_ID)
+                .orElseThrow(() -> new RuntimeException("Cannot get ModContainer for Fabric mod with id " + ModMenu.MOD_ID));
         return Objects.requireNonNull(
-                iconHandler.createIcon(iconSource, iconPath),
-                "Mod icon for " + getId() + " is null somehow (should be filled with default in this case)"
+                iconHandler.createIcon(fallbackIconSource, "assets/" + ModMenu.MOD_ID + "/unknown_parent.png"),
+                "Default parent icon is null somehow"
         );
     }
 
