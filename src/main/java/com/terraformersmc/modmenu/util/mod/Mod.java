@@ -88,7 +88,7 @@ public interface Mod {
     /**
      * @return a mapping of roles to each contributor with that role.
      */
-    SortedMap<String, Set<String>> getCredits();
+    Map<String, Set<String>> getCredits();
 
     Set<Badge> getBadges();
 
