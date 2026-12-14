@@ -157,6 +157,8 @@ public class ModMenu implements ClientModInitializer {
                     if (mod instanceof FabricMod) {
                         parent = new FabricDummyParentMod((FabricMod) mod, parentId);
                         dummyParents.put(parentId, parent);
+                    } else {
+                        LOGGER.warn("Mod {} declares parent {} which is not loaded; treating it as a root mod", mod.getId(), parentId);
                     }
                 }
 
