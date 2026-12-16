@@ -11,6 +11,7 @@ import com.terraformersmc.modmenu.util.mod.ModBadgeRenderer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.ObjectSelectionList;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
@@ -182,8 +183,10 @@ public class ModListEntry extends ObjectSelectionList.Entry<ModListEntry> {
         if (ModMenuConfig.QUICK_CONFIGURE.getValue() && this.list.getParent().getModHasConfigScreen(this.mod.getId())) {
             int iconSize = ModMenuConfig.COMPACT_LIST.getValue() ? COMPACT_ICON_SIZE : FULL_ICON_SIZE;
             if (click.x() - list.getRowLeft() <= iconSize) {
+                AbstractWidget.playButtonClickSound(client.getSoundManager());
                 this.openConfig();
             } else if (Util.getMillis() - this.sinceLastClick < 250) {
+                AbstractWidget.playButtonClickSound(client.getSoundManager());
                 this.openConfig();
             }
         }
@@ -196,6 +199,7 @@ public class ModListEntry extends ObjectSelectionList.Entry<ModListEntry> {
     public boolean keyPressed(KeyEvent input) {
         if (input.isSelection()) {
             if (ModMenuConfig.QUICK_CONFIGURE.getValue() && this.list.getParent().getModHasConfigScreen(this.mod.getId())) {
+                AbstractWidget.playButtonClickSound(client.getSoundManager());
                 this.openConfig();
                 return true;
             }
