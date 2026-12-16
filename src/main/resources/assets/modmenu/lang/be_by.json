@@ -4,7 +4,7 @@
   "modmenu.title": "Моды",
   "modmenu.nameTranslation.modmenu": "Mod Menu",
   "modmenu.descriptionTranslation.modmenu": "Дадае меню для прагляду спіса модаў, якія ў вас усталяваны.",
-  
+
   "modmenu.loaded": "(%s загружана)",
   "modmenu.loaded.short": "(%s)",
   "modmenu.loaded.69.secret": "(%s загружана...найс)",
@@ -13,7 +13,7 @@
   "modmenu.mods.1": " (%s мод)",
   "modmenu.mods.69.secret": " (%s модаў...найс)",
   "modmenu.mods.420.secret": " (%s модаў...дымна)",
-  
+
   "modmenu.search": "Пошук модаў",
   "modmenu.searchTerms.library": "API бібліятэка апі апи библиятэка",
   "modmenu.searchTerms.modpack": "зборка пак модпак",
@@ -21,7 +21,7 @@
   "modmenu.searchTerms.clientside": "кліент клiент клиент гульня",
   "modmenu.searchTerms.configurable": "Налады наладжваемы опцыі опцыi опцыи",
   "modmenu.searchTerms.hasUpdate": "абнаўленні абнауленні абнауленнi абнауленни абнаўленьні версія вэрсія версия версiя",
-  
+
   "modmenu.toggleFilterOptions": "Уключыць фільтр",
   "modmenu.showingMods.n": "Паказана %s модаў",
   "modmenu.showingMods.1": "Паказаны %s мод",
@@ -31,7 +31,7 @@
   "modmenu.showingModsLibraries.n.1": "Паказана %s модаў і %s бібліятэка",
   "modmenu.showingModsLibraries.1.n": "Паказана %s мод і %s бібліятэк",
   "modmenu.showingModsLibraries.1.1": "Паказана %s мод і %s бібліятэка",
-  
+
   "modmenu.badge.library": "Бібліятэка",
   "modmenu.badge.clientsideOnly": "Кліент",
   "modmenu.badge.deprecated": "Састарэлы",
@@ -40,13 +40,13 @@
 
   "modmenu.modrinth.v2_removed.title": "Не ўдалося праверыць абнаўленні",
   "modmenu.modrinth.v2_removed.description": "Немагчыма праверыць абнаўленні, бо API Modrinth версіі 2 больш не даступны.",
-  
+
   "modmenu.dropInfo.line1": "Перацягніце файлы ў",
   "modmenu.dropInfo.line2": "гэта акно, каб дадаць моды",
   "modmenu.dropConfirm": "Ці вы хочаце скапіяваць наступныя моды ў вашу папку mods?",
   "modmenu.dropSuccessful.line1": "Моды паспяхова скапіяваны",
   "modmenu.dropSuccessful.line2": "Перазапусціце гульню, каб загрузіць моды",
-  
+
   "modmenu.modIdToolTip": "ID мода: %s",
   "modmenu.authorPrefix": "ад %s",
   "modmenu.config": "Змяніць налады",
@@ -54,7 +54,7 @@
   "modmenu.configure.error": "Немагчыма загрузіць экран налад для '%s'\nПаведаміце '%s', не Mod Menu",
   "modmenu.website": "Сайт",
   "modmenu.issues": "Пажаданні",
-  
+
   "modmenu.credits": "Стваральнікі:",
   "modmenu.viewCredits": "Праглядзець цітры",
   "modmenu.license": "Ліцэнзія:",
@@ -90,7 +90,7 @@
   "modmenu.twitter": "X (былы Twitter)",
   "modmenu.wiki": "Wiki",
   "modmenu.youtube": "YouTube",
-  
+
   "modmenu.credits.role.author": "Аўтары",
   "modmenu.credits.role.contributor": "Укладальнікі",
   "modmenu.credits.role.translator": "Перакладчыкі",
@@ -98,16 +98,16 @@
   "modmenu.credits.role.playtester": "Тэсціроўшчыкі",
   "modmenu.credits.role.illustrator": "Ілюстратары",
   "modmenu.credits.role.owner": "Уладальнікі",
-  
+
   "modmenu.modsFolder": "Адкрыць папку модаў",
   "modmenu.configsFolder": "Адкрыць папку налад",
-  
+
   "modmenu.nameTranslation.minecraft": "Minecraft",
   "modmenu.descriptionTranslation.minecraft": "Базавая гульня.",
   "modmenu.nameTranslation.java": "Java",
   "modmenu.descriptionTranslation.java": "Бягучае асяроддзе Java.",
   "modmenu.javaDistributionName": "Бягучая: %s",
-  
+
   "modmenu.options": "Налады Mod Menu",
   "option.modmenu.sorting": "Сартаванне",
   "option.modmenu.sorting.ascending": "A-Z",

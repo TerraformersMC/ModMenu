@@ -256,50 +256,14 @@ public class ModListWidget extends ObjectSelectionList<ModListEntry> implements 
     }
 
     @Override
-    protected void extractListItems(GuiGraphicsExtractor drawContext) {
-        int mouseX = drawContext.mouseX();
-        int mouseY = drawContext.mouseY();
-        int entryLeft = this.getRowLeft();
-        int entryWidth = this.getRowWidth();
-        int entryHeight = this.defaultEntryHeight - 4;
-        int entryCount = this.getItemCount();
-        int x = this.getX();
-        int y = this.getY();
-        int yOffset = 2;
-        for (int index = 0; index < entryCount; ++index) {
-            int entryTop = this.getRowTop(index) + 2;
-            int entryBottom = this.getRowBottom(index);
-            if (entryBottom >= y && entryTop <= this.getBottom()) {
-                ModListEntry entry = this.getEntry(index);
-                if (entry == null) continue;
-                if (this.isSelectedEntry(index)) {
-                    int entryContentLeft = entryLeft + entry.getXOffset() - 2;
-                    int entryContentWidth = entryWidth - entry.getXOffset() + 4;
-                    this.drawSelectionHighlight(
-                            drawContext,
-                            entryContentLeft,
-                            entryTop + yOffset,
-                            entryContentWidth,
-                            entryHeight,
-                            this.isFocused() ? CommonColors.WHITE : CommonColors.GRAY, CommonColors.BLACK
-                    );
-                }
+    protected void extractSelection(GuiGraphicsExtractor graphics, ModListEntry entry, int outlineColor) {
+        int x = this.getRowLeft() + entry.getXOffset() - 2;
+        int y = entry.getY() + 2;
+        int width = this.getRowWidth() - entry.getXOffset() + 4;
+        int height = this.defaultEntryHeight - 4;
 
-                entry.setYOffset(yOffset);
-                entry.extractContent(
-                        drawContext,
-                        this.isMouseOver(mouseX, mouseY) && Objects.equals(this.getEntryAtPos(mouseX, mouseY), entry)
-                );
-            }
-        }
-    }
-
-    /**
-     * Version of {@link #drawSelectionHighlight(GuiGraphicsExtractor, int, int, int, int, int, int)} with unconstrained positioning and sizing.
-     */
-    protected void drawSelectionHighlight(GuiGraphicsExtractor context, int x, int y, int width, int height, int borderColor, int fillColor) {
-        context.fill(x, y - 2, x + width, y + height + 2, borderColor);
-        context.fill(x + 1, y - 1, x + width - 1, y + height + 1, fillColor);
+        graphics.fill(x, y - 2, x + width, y + height + 2, outlineColor);
+        graphics.fill(x + 1, y - 1, x + width - 1, y + height + 1, CommonColors.BLACK);
     }
 
     public void ensureVisible(ModListEntry entry) {

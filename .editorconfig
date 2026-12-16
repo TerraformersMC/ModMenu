@@ -327,7 +327,7 @@ ij_xml_space_inside_empty_tag = false
 ij_xml_text_wrap = normal
 
 [{*.har,*.json,*.jsonc,*.png.mcmeta,mcmod.info,pack.mcmeta}]
-indent_style = tab
+indent_size = 2
 ij_smart_tabs = true
 ij_json_array_wrapping = split_into_lines
 ij_json_keep_blank_lines_in_code = 0
@@ -405,3 +405,6 @@ ij_yaml_sequence_on_new_line = false
 ij_yaml_space_before_colon = false
 ij_yaml_spaces_within_braces = true
 ij_yaml_spaces_within_brackets = true
+
+[*.gradle]
+indent_style = tab

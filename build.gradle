@@ -7,15 +7,15 @@ apply from: 'https://raw.githubusercontent.com/TerraformersMC/GradleScripts/3.2/
 dependencies {
 	minecraft "com.mojang:minecraft:$project.minecraft_version"
 
-    implementation "net.fabricmc:fabric-loader:$project.loader_version"
+	implementation "net.fabricmc:fabric-loader:$project.loader_version"
 
 	implementation include(fabricApi.module("fabric-api-base", project.fabric_version))
-    implementation include(fabricApi.module("fabric-resource-loader-v1", project.fabric_version))
-    implementation include(fabricApi.module("fabric-screen-api-v1", project.fabric_version))
-    implementation include(fabricApi.module("fabric-key-mapping-api-v1", project.fabric_version))
-    implementation include(fabricApi.module("fabric-lifecycle-events-v1", project.fabric_version))
+	implementation include(fabricApi.module("fabric-resource-loader-v1", project.fabric_version))
+	implementation include(fabricApi.module("fabric-screen-api-v1", project.fabric_version))
+	implementation include(fabricApi.module("fabric-key-mapping-api-v1", project.fabric_version))
+	implementation include(fabricApi.module("fabric-lifecycle-events-v1", project.fabric_version))
 
-    compileOnly include("eu.pb4:placeholder-api:${project.text_placeholder_api_version}")
+	compileOnly include("eu.pb4:placeholder-api:${project.text_placeholder_api_version}")
 
 	compileOnly "org.quiltmc:quilt-loader:$project.quilt_loader_version"
 }
