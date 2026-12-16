@@ -63,6 +63,8 @@
   "modmenu.experimental": "(Mod Menu update checker is experimental!)",
   "modmenu.childHasUpdate": "A child of this mod has an update available.",
   "modmenu.updateText": "v%s on %s",
+  "modmenu.modrinth.v2_deprecated.title": "Mod Menu update check failed",
+  "modmenu.modrinth.v2_deprecated.description": "Modrinth's API v2 is deprecated, so this version of Mod Menu can't check for updates. Update Mod Menu to fix this.",
   "modmenu.install_version": "Install version %s",
   "modmenu.downloadLink": "Download",
   
