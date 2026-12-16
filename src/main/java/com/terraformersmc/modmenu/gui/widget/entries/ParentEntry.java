@@ -23,7 +23,6 @@ public class ParentEntry extends ModListEntry {
     private static final Identifier PARENT_MOD_TEXTURE = Identifier.fromNamespaceAndPath(ModMenu.MOD_ID, "textures/gui/parent_mod.png");
     protected List<Mod> children;
     protected ModListWidget list;
-    protected boolean hoveringIcon = false;
 
     public ParentEntry(Mod parent, List<Mod> children, ModListWidget list) {
         super(parent, list);
@@ -102,7 +101,7 @@ public class ParentEntry extends ModListEntry {
                 false
         );
 
-        this.hoveringIcon = mouseX >= x - 1 && mouseX <= x - 1 + iconSize && mouseY >= y - 1 && mouseY <= y - 1 + iconSize;
+        boolean hoveringIcon = mouseX - x < iconSize;
         if (isMouseOver(mouseX, mouseY)) {
             drawContext.fill(x, y, x + iconSize, y + iconSize, 0xA0909090);
             int xOffset = list.getParent().showModChildren.contains(getMod().getId()) ? iconSize : 0;
