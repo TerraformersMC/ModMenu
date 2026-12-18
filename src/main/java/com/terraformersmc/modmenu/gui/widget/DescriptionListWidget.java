@@ -415,16 +415,10 @@ public class DescriptionListWidget extends AbstractSelectionList<DescriptionList
         @Override
         public boolean mouseClicked(MouseButtonEvent click, boolean doubleClick) {
             if (isMouseOver(click.x(), click.y())) {
-                minecraft.gui.setScreen(new MinecraftCredits());
+                minecraft.gui.setScreen(new CreditsAndAttributionScreen(parent));
             }
 
             return super.mouseClicked(click, doubleClick);
-        }
-
-        class MinecraftCredits extends CreditsAndAttributionScreen {
-            public MinecraftCredits() {
-                super(parent);
-            }
         }
     }
 
