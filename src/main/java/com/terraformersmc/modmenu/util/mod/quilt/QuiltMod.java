@@ -82,9 +82,9 @@ public class QuiltMod extends FabricMod {
         return credits;
     }
 
-
-    public @Nullable String getSha512Hash() throws IOException {
-        var fabricResult = super.getSha512Hash();
+    @Override
+    public @Nullable Path getModFile() {
+        var fabricResult = super.getModFile();
         if (fabricResult == null) {
             UpdateCheckerUtil.LOGGER.debug("Checking {}", getId());
             if (container.getSourceType().equals(ModContainer.BasicSourceType.NORMAL_QUILT) || container.getSourceType()
@@ -98,15 +98,16 @@ public class QuiltMod extends FabricMod {
                         var path = jars.get(0);
 
                         if (Files.exists(path)) {
-                            UpdateCheckerUtil.LOGGER.debug("Found {} hash", getId());
-                            return com.google.common.io.Files.asByteSource(path.toFile())
-                                    .hash(Hashing.sha512())
-                                    .toString();
+                            return path;
                         }
                     }
                 }
             }
         }
         return fabricResult;
+    }
+
+    public @Nullable String getSha512Hash() throws IOException {
+        return super.getSha512Hash();
     }
 }
