@@ -21,6 +21,7 @@ import org.slf4j.LoggerFactory;
 
 import java.io.IOException;
 import java.nio.file.Path;
+import java.nio.file.attribute.FileTime;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -367,21 +368,47 @@ public class FabricMod implements Mod {
         return modMenuData;
     }
 
-    public @Nullable String getSha512Hash() throws IOException {
+    @Override
+    public @Nullable FileTime getLastModified() {
+        try {
+            Path modFile = getModFile();
+
+            if (modFile != null) {
+                return java.nio.file.Files.getLastModifiedTime(modFile);
+            } else {
+                return null;
+            }
+        } catch (IOException e) {
+            return null;
+        }
+    }
+
+    @Override
+    public @Nullable Path getModFile() {
         if (container.getContainingMod().isEmpty() && container.getOrigin().getKind() == ModOrigin.Kind.PATH) {
             List<Path> paths = container.getOrigin().getPaths();
             var fileOptional = paths.stream()
                     .filter(path -> path.toString().toLowerCase(Locale.ROOT).endsWith(".jar"))
                     .findFirst();
             if (fileOptional.isPresent()) {
-                var file = fileOptional.get().toFile();
-                if (file.isFile()) {
-                    return Files.asByteSource(file).hash(Hashing.sha512()).toString();
+                var file = fileOptional.get();
+                if (java.nio.file.Files.isRegularFile(file)) {
+                    return file;
                 }
             }
         }
-
         return null;
+    }
+
+    @Override
+    public @Nullable String getSha512Hash() throws IOException {
+        Path modFile = getModFile();
+
+        if (modFile != null) {
+            return Files.asByteSource(modFile.toFile()).hash(Hashing.sha512()).toString();
+        } else {
+            return null;
+        }
     }
 
     @Override

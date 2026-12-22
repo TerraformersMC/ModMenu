@@ -11,6 +11,8 @@ import net.fabricmc.loader.api.metadata.ContactInformation;
 import net.minecraft.locale.Language;
 
 import java.io.IOException;
+import java.nio.file.Path;
+import java.nio.file.attribute.FileTime;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -116,6 +118,10 @@ public interface Mod {
 
     void setUpdateInfo(@Nullable UpdateInfo updateInfo);
 
+    default @Nullable FileTime getLastModified() {
+        return null;
+    }
+
     default boolean hasUpdate() {
         UpdateInfo updateInfo = this.getUpdateInfo();
         if (updateInfo == null) {
@@ -123,6 +129,10 @@ public interface Mod {
         } else {
             return updateInfo.isUpdateAvailable() && updateInfo.getUpdateChannel().compareTo(ModMenuConfig.UPDATE_CHANNEL.getValue()) >= 0;
         }
+    }
+
+    default @Nullable Path getModFile() {
+        return null;
     }
 
     default @Nullable String getSha512Hash() throws IOException {
