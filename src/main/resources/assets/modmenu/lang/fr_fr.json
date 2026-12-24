@@ -38,6 +38,9 @@
   "modmenu.badge.modpack": "Modpack",
   "modmenu.badge.minecraft": "Minecraft",
 
+  "modmenu.modrinth.v2_removed.title": "Échec de la vérification des mises à jour",
+  "modmenu.modrinth.v2_removed.description": "Impossible de vérifier les mises à jour car l'API v2 de Modrinth n'est plus disponible.",
+  
   "modmenu.dropInfo.line1": "Glissez-déposez des fichiers dans",
   "modmenu.dropInfo.line2": "cette fenêtre pour ajouter des mods",
   "modmenu.dropConfirm": "Voulez-vous copier les mods suivants dans le dossier des mods ?",
@@ -113,6 +116,7 @@
   "option.modmenu.show_libraries": "Bibliothèques",
   "option.modmenu.show_libraries.true": "Affichées",
   "option.modmenu.show_libraries.false": "Masquées",
+  "option.modmenu.show_libraries.with_config": "Avec configuration",
   "option.modmenu.hide_config_buttons": "Boutons de configuration",
   "option.modmenu.hide_config_buttons.true": "Masqués",
   "option.modmenu.hide_config_buttons.false": "Affichés",
