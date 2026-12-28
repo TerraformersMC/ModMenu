@@ -131,10 +131,6 @@ public interface Mod {
         }
     }
 
-    default @Nullable Path getModFile() {
-        return null;
-    }
-
     default @Nullable String getSha512Hash() throws IOException {
         return null;
     }

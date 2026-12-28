@@ -383,7 +383,6 @@ public class FabricMod implements Mod {
         }
     }
 
-    @Override
     public @Nullable Path getModFile() {
         if (container.getContainingMod().isEmpty() && container.getOrigin().getKind() == ModOrigin.Kind.PATH) {
             List<Path> paths = container.getOrigin().getPaths();
