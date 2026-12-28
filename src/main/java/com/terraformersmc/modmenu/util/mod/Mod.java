@@ -17,6 +17,7 @@ import java.util.stream.Collectors;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextColor;
 import org.jspecify.annotations.Nullable;
 
 public interface Mod {
@@ -141,6 +142,7 @@ public interface Mod {
                 "modmenu.searchTerms.library",
                 0xFF107454,
                 0xFF093929,
+                0xFF4ce6b5,
                 "library"
         ),
         CLIENT(
@@ -148,6 +150,7 @@ public interface Mod {
                 "modmenu.searchTerms.clientside",
                 0xFF2b4b7c,
                 0xFF0e2a55,
+                0xFF3484fe,
                 null
         ),
         DEPRECATED(
@@ -155,6 +158,7 @@ public interface Mod {
                 "modmenu.searchTerms.deprecated",
                 0xFF841426,
                 0xFF530C17,
+                0xFFe44e66,
                 "deprecated"
         ),
         MODPACK(
@@ -162,35 +166,43 @@ public interface Mod {
                 "modmenu.searchTerms.modpack",
                 0xFF7a2b7c,
                 0xFF510d54,
+                0xFF7a93b8,
                 null
         ),
         MINECRAFT(
                 "modmenu.badge.minecraft",
                 0xFF6f6c6a,
                 0xFF31302f,
+                0xFFc868ca,
                 null
         );
 
         private final Component text;
         private final int outlineColor, fillColor;
+        private final TextColor searchColor;
         private final @Nullable String key;
         private final @Nullable String searchKey;
         private static final Map<String, Badge> KEY_MAP = new HashMap<>();
 
-        Badge(String translationKey, @Nullable String searchKey, int outlineColor, int fillColor, @Nullable String key) {
+        Badge(String translationKey, @Nullable String searchKey, int outlineColor, int fillColor, int searchColor, @Nullable String key) {
             this.text = Component.translatable(translationKey);
             this.searchKey = searchKey;
             this.outlineColor = outlineColor;
             this.fillColor = fillColor;
+            this.searchColor = TextColor.fromRgb(searchColor);
             this.key = key;
         }
 
-        Badge(String translationKey, int outlineColor, int fillColor, @Nullable String key) {
-            this(translationKey, null, outlineColor, fillColor, key);
+        Badge(String translationKey, int outlineColor, int fillColor, int searchColor, @Nullable String key) {
+            this(translationKey, null, outlineColor, fillColor, searchColor, key);
         }
 
         public Component getText() {
             return this.text;
+        }
+
+        public TextColor getSearchColor() {
+            return this.searchColor;
         }
 
         public @Nullable String getSearchKey() {

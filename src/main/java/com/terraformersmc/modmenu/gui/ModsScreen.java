@@ -13,6 +13,7 @@ import com.terraformersmc.modmenu.util.ModMenuScreenTexts;
 import com.terraformersmc.modmenu.util.TranslationUtil;
 import com.terraformersmc.modmenu.util.mod.Mod;
 import com.terraformersmc.modmenu.util.mod.ModBadgeRenderer;
+import com.terraformersmc.modmenu.util.mod.search.ModSearch;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
 import net.fabricmc.loader.api.metadata.ModOrigin;
@@ -76,6 +77,7 @@ public class ModsScreen extends Screen {
     public final Set<String> showModChildren = new HashSet<>();
 
     private @Nullable EditBox searchBox;
+    private @Nullable ModSearch search;
     private @Nullable SpriteIconButton filtersButton;
     private @Nullable AbstractWidget sortingButton;
     private @Nullable AbstractWidget librariesButton;
@@ -127,10 +129,7 @@ public class ModsScreen extends Screen {
                 this.searchBox,
                 ModMenuScreenTexts.SEARCH
         );
-        this.searchBox.setResponder(text -> {
-            assert this.modList != null;
-            this.modList.filter(text, false);
-        });
+        this.search = new ModSearch(this, this.modList, this.searchBox);
 
         // Filters button
         Component sortingText = ModMenuConfig.SORTING.getButtonText();
@@ -167,7 +166,7 @@ public class ModsScreen extends Screen {
             ModMenuConfig.SORTING.cycleValue(this.minecraft.hasShiftDown() ? -1 : 1);
             ModMenuConfigManager.save();
             assert modList != null;
-            modList.reloadFilters();
+            modList.refreshEntries();
             button.setMessage(ModMenuConfig.SORTING.getButtonText());
         }).pos(this.filtersX, 45).size(sortingWidth, 20).build();
 
@@ -179,7 +178,7 @@ public class ModsScreen extends Screen {
             ModMenuConfig.SHOW_LIBRARIES.setValue(values[(values.length + value + (minecraft.hasShiftDown() ? -1 : 1) ) % values.length]);
             ModMenuConfigManager.save();
             assert modList != null;
-            modList.reloadFilters();
+            modList.refreshEntries();
             button.setMessage(ModMenuConfig.SHOW_LIBRARIES.getButtonText());
         }).pos(this.filtersX + sortingWidth + 2, 45).size(librariesWidth, 20).build();
 
@@ -586,9 +585,9 @@ public class ModsScreen extends Screen {
         this.scrollPercent = scrollPercent;
     }
 
-    public String getSearchInput() {
-        assert this.searchBox != null;
-        return this.searchBox.getValue();
+    public ModSearch getSearch() {
+        assert this.search != null;
+        return this.search;
     }
 
     private boolean updateFiltersX(boolean onInit) {
