@@ -11,7 +11,6 @@ import net.fabricmc.loader.api.metadata.ContactInformation;
 import net.minecraft.locale.Language;
 
 import java.io.IOException;
-import java.nio.file.Path;
 import java.nio.file.attribute.FileTime;
 import java.util.*;
 import java.util.stream.Collectors;

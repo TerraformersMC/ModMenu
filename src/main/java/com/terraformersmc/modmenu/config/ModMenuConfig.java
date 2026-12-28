@@ -10,14 +10,12 @@ import com.terraformersmc.modmenu.util.mod.Mod;
 
 import java.lang.reflect.Field;
 import java.lang.reflect.Modifier;
-import java.nio.file.attribute.FileTime;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.HashSet;
 import java.util.Locale;
 
 import net.minecraft.client.OptionInstance;
-import org.jspecify.annotations.Nullable;
 
 public class ModMenuConfig {
     public static final EnumConfigOption<Sorting> SORTING = new EnumConfigOption<>("sorting", Sorting.ASCENDING);
