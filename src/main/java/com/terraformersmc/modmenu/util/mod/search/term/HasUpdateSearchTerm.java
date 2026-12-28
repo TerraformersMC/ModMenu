@@ -5,19 +5,19 @@ import com.terraformersmc.modmenu.util.mod.Mod;
 import net.minecraft.network.chat.TextColor;
 
 public class HasUpdateSearchTerm extends SearchTerm {
-	private static final TextColor COLOR = TextColor.fromRgb(0xaad865);
+    private static final TextColor COLOR = TextColor.fromRgb(0xaad865);
 
-	public HasUpdateSearchTerm(TermData data) {
-		super(data);
-	}
+    public HasUpdateSearchTerm(TermData data) {
+        super(data);
+    }
 
-	@Override
-	public boolean matches(Mod mod) {
-		return mod.hasUpdate();
-	}
+    @Override
+    public boolean matches(Mod mod) {
+        return mod.hasUpdate();
+    }
 
-	@Override
-	public TextColor getColor() {
-		return COLOR;
-	}
+    @Override
+    public TextColor getColor() {
+        return COLOR;
+    }
 }

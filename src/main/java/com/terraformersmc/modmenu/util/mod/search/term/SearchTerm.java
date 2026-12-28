@@ -8,22 +8,22 @@ import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
 
 public abstract class SearchTerm {
-	private final TermData data;
+    private final TermData data;
 
-	public SearchTerm(TermData data) {
-		this.data = data;
-	}
+    public SearchTerm(TermData data) {
+        this.data = data;
+    }
 
-	public TermData getData() {
-		return this.data;
-	}
+    public TermData getData() {
+        return this.data;
+    }
 
-	public abstract boolean matches(Mod mod);
+    public abstract boolean matches(Mod mod);
 
-	@Nullable
-	public abstract TextColor getColor();
+    @Nullable
+    public abstract TextColor getColor();
 
-	public final Style getStyle() {
-		return Style.EMPTY.withColor(this.getColor());
-	}
+    public final Style getStyle() {
+        return Style.EMPTY.withColor(this.getColor());
+    }
 }

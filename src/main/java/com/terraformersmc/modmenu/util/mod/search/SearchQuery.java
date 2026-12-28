@@ -19,113 +19,113 @@ import net.minecraft.network.chat.Style;
 import net.minecraft.util.FormattedCharSequence;
 
 public class SearchQuery {
-	private static final Pattern TERM_SEPARATOR = Pattern.compile("(\\s+|$)");
+    private static final Pattern TERM_SEPARATOR = Pattern.compile("(\\s+|$)");
 
-	private final List<SearchTerm> terms;
+    private final List<SearchTerm> terms;
 
-	protected SearchQuery(List<SearchTerm> terms) {
-		this.terms = terms;
-	}
+    protected SearchQuery(List<SearchTerm> terms) {
+        this.terms = terms;
+    }
 
-	protected FormattedCharSequence provideRenderText(int start, int length) {
-		List<FormattedCharSequence> texts = new ArrayList<>();
-		int end = start + length;
+    protected FormattedCharSequence provideRenderText(int start, int length) {
+        List<FormattedCharSequence> texts = new ArrayList<>();
+        int end = start + length;
 
-		for (SearchTerm term : this.terms) {
-			TermData data = term.getData();
-			String string = data.getContentWithWhitespace();
-	
-			int termStart = data.getStart();
-			int termEnd = termStart + string.length();
+        for (SearchTerm term : this.terms) {
+            TermData data = term.getData();
+            String string = data.contentWithWhitespace();
 
-			if (termEnd < start || termStart > end) {
-				continue;
-			} else if (termEnd > end) {
-				string = string.substring(0, end - termStart);
-			} else if (start > termStart) {
-				string = string.substring(start - termStart);
-			}
+            int termStart = data.start();
+            int termEnd = termStart + string.length();
 
-			Style style = term.getStyle();
-			texts.add(FormattedCharSequence.forward(string, style));
+            if (termEnd < start || termStart > end) {
+                continue;
+            } else if (termEnd > end) {
+                string = string.substring(0, end - termStart);
+            } else if (start > termStart) {
+                string = string.substring(start - termStart);
+            }
 
-			start += string.length();
-		}
+            Style style = term.getStyle();
+            texts.add(FormattedCharSequence.forward(string, style));
 
-		return FormattedCharSequence.composite(texts);
-	}
+            start += string.length();
+        }
 
-	protected boolean matches(Mod mod) {
-		for (SearchTerm term : this.terms) {
-			if (!term.matches(mod)) {
-				return false;
-			}
-		}
+        return FormattedCharSequence.composite(texts);
+    }
 
-		return true;
-	}
+    protected boolean matches(Mod mod) {
+        for (SearchTerm term : this.terms) {
+            if (!term.matches(mod)) {
+                return false;
+            }
+        }
 
-	@Override
-	public String toString() {
-		return "SearchQuery{terms=" + this.terms + "}";
-	}
+        return true;
+    }
 
-	protected static SearchQuery parse(String string, ModsScreen screen) {
-		List<SearchTerm> terms = new ArrayList<>();
+    @Override
+    public String toString() {
+        return "SearchQuery{terms=" + this.terms + "}";
+    }
 
-		Matcher matcher = TERM_SEPARATOR.matcher(string);
-		int start = 0;
+    protected static SearchQuery parse(String string, ModsScreen screen) {
+        List<SearchTerm> terms = new ArrayList<>();
 
-		while (matcher.find()) {
-			TermData data = TermData.of(matcher, string, start);
-			start = matcher.end();
+        Matcher matcher = TERM_SEPARATOR.matcher(string);
+        int start = 0;
 
-			SearchTerm term = SearchQuery.parseTerm(data, screen);
-			terms.add(term);
-		}
+        while (matcher.find()) {
+            TermData data = TermData.of(matcher, string, start);
+            start = matcher.end();
 
-		return new SearchQuery(terms);
-	}
+            SearchTerm term = SearchQuery.parseTerm(data, screen);
+            terms.add(term);
+        }
 
-	protected static SearchTerm parseTerm(TermData data, ModsScreen screen) {
-		String content = data.getContent();
+        return new SearchQuery(terms);
+    }
 
-		if (content.startsWith("@")) {
-			String keyword = content.substring(1);
+    protected static SearchTerm parseTerm(TermData data, ModsScreen screen) {
+        String content = data.content();
 
-			BadgeSearchTerm term = getBadgeFromKeyword(keyword, data);
-			if (term != null) {
-				return term;
-			} else if (SearchQuery.isKeyword(keyword, "modmenu.searchTerms.configurable")) {
-				return new ConfigurableSearchTerm(data, screen);
-			} else if (SearchQuery.isKeyword(keyword, "modmenu.searchTerms.hasUpdate")) {
-				return new HasUpdateSearchTerm(data);
-			}
-		}
+        if (content.startsWith("@")) {
+            String keyword = content.substring(1);
 
-		return new ContentSearchTerm(data);
-	}
+            BadgeSearchTerm term = getBadgeFromKeyword(keyword, data);
+            if (term != null) {
+                return term;
+            } else if (SearchQuery.isKeyword(keyword, "modmenu.searchTerms.configurable")) {
+                return new ConfigurableSearchTerm(data, screen);
+            } else if (SearchQuery.isKeyword(keyword, "modmenu.searchTerms.hasUpdate")) {
+                return new HasUpdateSearchTerm(data);
+            }
+        }
 
-	protected static BadgeSearchTerm getBadgeFromKeyword(String keyword, TermData data) {
-		for (Mod.Badge badge : Mod.Badge.values()) {
-			if (isKeyword(keyword, badge.getSearchKey())) {
-				return new BadgeSearchTerm(data, badge);
-			}
-		}
-		return null;
-	}
+        return new ContentSearchTerm(data);
+    }
 
-	protected static boolean isKeyword(String keyword, String translationKey) {
-		if (translationKey == null) return false;
+    protected static BadgeSearchTerm getBadgeFromKeyword(String keyword, TermData data) {
+        for (Mod.Badge badge : Mod.Badge.values()) {
+            if (isKeyword(keyword, badge.getSearchKey())) {
+                return new BadgeSearchTerm(data, badge);
+            }
+        }
+        return null;
+    }
 
-		String translated = I18n.get(translationKey);
+    protected static boolean isKeyword(String keyword, String translationKey) {
+        if (translationKey == null) return false;
 
-		for (String option : translated.split(" ")) {
-			if (keyword.equals(option)) {
-				return true;
-			}
-		}
+        String translated = I18n.get(translationKey);
 
-		return false;
-	}
+        for (String option : translated.split(" ")) {
+            if (keyword.equals(option)) {
+                return true;
+            }
+        }
+
+        return false;
+    }
 }
