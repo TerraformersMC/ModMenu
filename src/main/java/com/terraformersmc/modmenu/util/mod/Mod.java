@@ -11,6 +11,7 @@ import net.fabricmc.loader.api.metadata.ContactInformation;
 import net.minecraft.locale.Language;
 
 import java.io.IOException;
+import java.nio.file.attribute.FileTime;
 import java.util.*;
 import java.util.stream.Collectors;
 
@@ -115,6 +116,10 @@ public interface Mod {
     @Nullable UpdateInfo getUpdateInfo();
 
     void setUpdateInfo(@Nullable UpdateInfo updateInfo);
+
+    default @Nullable FileTime getLastModified() {
+        return null;
+    }
 
     default boolean hasUpdate() {
         UpdateInfo updateInfo = this.getUpdateInfo();

@@ -77,7 +77,8 @@ public class ModMenuConfig {
     public enum Sorting {
         ASCENDING(Comparator.comparing(mod -> mod.getTranslatedName().toLowerCase(Locale.ROOT))),
         DESCENDING(ASCENDING.getComparator().reversed()),
-        HAS_UPDATE(Comparator.comparing((Mod mod) -> (mod.hasUpdate() || mod.getChildHasUpdate())).reversed());
+        HAS_UPDATE(Comparator.comparing((Mod mod) -> (mod.hasUpdate() || mod.getChildHasUpdate())).reversed()),
+        RECENT(Comparator.comparing(Mod::getLastModified, Comparator.nullsLast(Comparator.reverseOrder())).thenComparing(ASCENDING.getComparator()));
 
         private final Comparator<Mod> comparator;
 
