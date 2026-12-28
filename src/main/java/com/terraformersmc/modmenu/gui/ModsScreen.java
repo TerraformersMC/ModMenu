@@ -2,6 +2,7 @@ package com.terraformersmc.modmenu.gui;
 
 import com.google.common.base.Joiner;
 import com.mojang.blaze3d.Blaze3D;
+import com.mojang.brigadier.suggestion.Suggestion;
 import com.terraformersmc.modmenu.ModMenu;
 import com.terraformersmc.modmenu.config.ModMenuConfig;
 import com.terraformersmc.modmenu.config.ModMenuConfigManager;
@@ -14,6 +15,7 @@ import com.terraformersmc.modmenu.util.TranslationUtil;
 import com.terraformersmc.modmenu.util.mod.Mod;
 import com.terraformersmc.modmenu.util.mod.ModBadgeRenderer;
 import com.terraformersmc.modmenu.util.mod.search.ModSearch;
+import com.terraformersmc.modmenu.util.mod.search.brigadier.Sandbox;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
 import net.fabricmc.loader.api.metadata.ModOrigin;
@@ -474,6 +476,13 @@ public class ModsScreen extends Screen {
                         0xFFAAAAAA
                 );
             }
+        }
+
+        int x = 5;
+        int y = searchBox.getY() + searchBox.getHeight() + 3;
+        for (Suggestion suggestion : Sandbox.DISPATCHER.getCompletionSuggestions(Sandbox.DISPATCHER.parse(searchBox.getValue(), new Object())).join().getList()) {
+            drawContext.text(font, suggestion.getText(), x, y, 0xFFFFFFFF);
+            y += font.lineHeight;
         }
     }
 
