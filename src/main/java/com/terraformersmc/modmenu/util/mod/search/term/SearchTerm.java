@@ -1,11 +1,10 @@
 package com.terraformersmc.modmenu.util.mod.search.term;
 
-import org.jetbrains.annotations.Nullable;
-
 import com.terraformersmc.modmenu.util.mod.Mod;
 
 import net.minecraft.network.chat.Style;
 import net.minecraft.network.chat.TextColor;
+import org.jspecify.annotations.Nullable;
 
 public abstract class SearchTerm {
     private final TermData data;
@@ -20,8 +19,7 @@ public abstract class SearchTerm {
 
     public abstract boolean matches(Mod mod);
 
-    @Nullable
-    public abstract TextColor getColor();
+    public abstract @Nullable TextColor getColor();
 
     public final Style getStyle() {
         return Style.EMPTY.withColor(this.getColor());

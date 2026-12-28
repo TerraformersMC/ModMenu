@@ -5,6 +5,7 @@ import java.util.Locale;
 import com.terraformersmc.modmenu.util.mod.Mod;
 
 import net.minecraft.network.chat.TextColor;
+import org.jspecify.annotations.Nullable;
 
 public class ContentSearchTerm extends SearchTerm {
     private final String content;
@@ -33,7 +34,7 @@ public class ContentSearchTerm extends SearchTerm {
     }
 
     @Override
-    public TextColor getColor() {
+    public @Nullable TextColor getColor() {
         return null;
     }
 

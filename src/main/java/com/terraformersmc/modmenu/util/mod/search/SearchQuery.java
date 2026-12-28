@@ -17,6 +17,7 @@ import com.terraformersmc.modmenu.util.mod.search.term.TermData;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Style;
 import net.minecraft.util.FormattedCharSequence;
+import org.jspecify.annotations.Nullable;
 
 public class SearchQuery {
     private static final Pattern TERM_SEPARATOR = Pattern.compile("(\\s+|$)");
@@ -106,7 +107,7 @@ public class SearchQuery {
         return new ContentSearchTerm(data);
     }
 
-    protected static BadgeSearchTerm getBadgeFromKeyword(String keyword, TermData data) {
+    protected static @Nullable BadgeSearchTerm getBadgeFromKeyword(String keyword, TermData data) {
         for (Mod.Badge badge : Mod.Badge.values()) {
             if (isKeyword(keyword, badge.getSearchKey())) {
                 return new BadgeSearchTerm(data, badge);
@@ -115,7 +116,7 @@ public class SearchQuery {
         return null;
     }
 
-    protected static boolean isKeyword(String keyword, String translationKey) {
+    protected static boolean isKeyword(String keyword, @Nullable String translationKey) {
         if (translationKey == null) return false;
 
         String translated = I18n.get(translationKey);

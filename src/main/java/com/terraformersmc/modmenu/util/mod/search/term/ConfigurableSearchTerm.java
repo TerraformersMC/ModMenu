@@ -4,6 +4,7 @@ import com.terraformersmc.modmenu.gui.ModsScreen;
 import com.terraformersmc.modmenu.util.mod.Mod;
 
 import net.minecraft.network.chat.TextColor;
+import org.jspecify.annotations.Nullable;
 
 public class ConfigurableSearchTerm extends SearchTerm {
     private static final TextColor COLOR = TextColor.fromRgb(0x65bbd8);
@@ -21,7 +22,7 @@ public class ConfigurableSearchTerm extends SearchTerm {
     }
 
     @Override
-    public TextColor getColor() {
+    public @Nullable TextColor getColor() {
         return COLOR;
     }
 }
