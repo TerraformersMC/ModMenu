@@ -25,7 +25,7 @@ public class ModSearch {
         this.query = SearchQuery.parse("", this.screen);
 
         searchBox.setResponder(this::updateSearch);
-        searchBox.addFormatter(this::provideRenderText);
+        searchBox.addFormatter(this::formatText);
     }
 
     private void updateSearch(String string) {
@@ -33,8 +33,8 @@ public class ModSearch {
         this.modList.refreshEntries(false);
     }
 
-    private FormattedCharSequence provideRenderText(String original, int firstCharacterIndex) {
-        return this.query.provideRenderText(firstCharacterIndex, original.length());
+    private FormattedCharSequence formatText(String original, int firstCharacterIndex) {
+        return this.query.formatText(firstCharacterIndex, original.length());
     }
 
     private boolean matches(Mod mod) {

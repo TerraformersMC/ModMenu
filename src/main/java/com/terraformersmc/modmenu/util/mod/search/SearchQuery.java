@@ -28,7 +28,7 @@ public class SearchQuery {
         this.terms = terms;
     }
 
-    protected FormattedCharSequence provideRenderText(int start, int length) {
+    protected FormattedCharSequence formatText(int start, int length) {
         List<FormattedCharSequence> texts = new ArrayList<>();
         int end = start + length;
 
