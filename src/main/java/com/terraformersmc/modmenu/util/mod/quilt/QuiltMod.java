@@ -106,8 +106,4 @@ public class QuiltMod extends FabricMod {
         }
         return fabricResult;
     }
-
-    public @Nullable String getSha512Hash() throws IOException {
-        return super.getSha512Hash();
-    }
 }
