@@ -1,10 +1,12 @@
 package com.terraformersmc.modmenu.util.mod.search.term;
 
 import java.util.Locale;
+import java.util.Random;
 
 import com.terraformersmc.modmenu.util.mod.Mod;
 
 import net.minecraft.network.chat.TextColor;
+import net.minecraft.util.Mth;
 import org.jspecify.annotations.Nullable;
 
 public class ContentSearchTerm extends SearchTerm {
@@ -35,7 +37,8 @@ public class ContentSearchTerm extends SearchTerm {
 
     @Override
     public @Nullable TextColor getColor() {
-        return null;
+        Random random = new Random(content.hashCode());
+        return TextColor.fromRgb(Mth.hsvToRgb(random.nextFloat(1f), random.nextFloat(0.7f, 0.8f), 0.9f));
     }
 
     private static boolean authorMatches(Mod mod, String query) {
