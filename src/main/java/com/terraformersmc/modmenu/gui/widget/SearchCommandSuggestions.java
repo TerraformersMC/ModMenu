@@ -1,4 +1,4 @@
-package com.terraformersmc.modmenu.util.mod.search.brigadier;
+package com.terraformersmc.modmenu.gui.widget;
 
 import com.terraformersmc.modmenu.gui.ModsScreen;
 import net.minecraft.client.Minecraft;
