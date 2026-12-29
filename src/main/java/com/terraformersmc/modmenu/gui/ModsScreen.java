@@ -132,6 +132,8 @@ public class ModsScreen extends Screen {
                 this.searchBox,
                 ModMenuScreenTexts.SEARCH
         );
+        searchBox.setHint(Component.literal("@"));
+
         this.search = new ModSearch();
         searchBox.setResponder(val -> {
             boolean empty = val.isEmpty();
