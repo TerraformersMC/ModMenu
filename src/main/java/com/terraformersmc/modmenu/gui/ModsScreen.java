@@ -137,6 +137,7 @@ public class ModsScreen extends Screen {
                 this.searchBox,
                 ModMenuScreenTexts.SEARCH
         );
+        searchBox.setMaxLength(256);
         searchBox.setHint(Component.literal("@"));
 
 
