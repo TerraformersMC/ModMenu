@@ -43,7 +43,7 @@ public class SearchCommand {
             @Override
             public Command<ModsScreen> getCommand() {
                 return _ -> {
-                    return 0; // done to give autocomplete a hint, this is never called
+                    throw new AssertionError(); // done to give autocomplete a hint, this is never called
                 };
             }
         });

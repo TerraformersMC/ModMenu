@@ -53,11 +53,16 @@ public class MixinCommandSuggestions {
     @Definition(id = "getSmartUsage", method = "Lcom/mojang/brigadier/CommandDispatcher;getSmartUsage(Lcom/mojang/brigadier/tree/CommandNode;Ljava/lang/Object;)Ljava/util/Map;")
     @Expression("@(this.minecraft.player.connection.getCommands().getSmartUsage(?, ?))")
     @WrapOperation(method = "*", at = @At("MIXINEXTRAS:EXPRESSION"))
-    private Map<CommandNode<ModsScreen>, String> fillNodeUsage(CommandDispatcher<ModsScreen> instance, CommandNode<ModsScreen> node, Object source, Operation<Map<CommandNode<ModsScreen>, String>> original, @Local(argsOnly = true) final SuggestionContext<ModsScreen> suggestionContext) {
+    private Map<CommandNode<ModsScreen>, String> fillNodeUsage(
+            CommandDispatcher<ModsScreen> instance,
+            CommandNode<ModsScreen> node,
+            Object source,
+            Operation<Map<CommandNode<ModsScreen>, String>> original,
+            @Local(argsOnly = true) final SuggestionContext<ModsScreen> suggestionContext
+    ) {
         if (!isSearchCommandSuggestions()) return original.call(instance, node, source);
 
-        return ((ModsScreen) screen).dispatcher
-                .getSmartUsage(suggestionContext.parent, ((ModsScreen) screen));
+        return ((ModsScreen) screen).dispatcher.getSmartUsage(suggestionContext.parent, ((ModsScreen) screen));
     }
 
     // This appears to be a lot but this is just cancelling a long chain so we don't get {@code NullPointerException}s
@@ -67,7 +72,10 @@ public class MixinCommandSuggestions {
     @Definition(id = "getCommands", method = "Lnet/minecraft/client/multiplayer/ClientPacketListener;getCommands()Lcom/mojang/brigadier/CommandDispatcher;")
     @Expression("this.minecraft.player.connection.getCommands()")
     @WrapOperation(method = "*", at = @At("MIXINEXTRAS:EXPRESSION"))
-    private @Nullable CommandDispatcher<ClientSuggestionProvider> nullOutGetCommands(ClientPacketListener instance, Operation<CommandDispatcher<ClientSuggestionProvider>> original) {
+    private @Nullable CommandDispatcher<ClientSuggestionProvider> nullOutGetCommands(
+            ClientPacketListener instance,
+            Operation<CommandDispatcher<ClientSuggestionProvider>> original
+    ) {
         if (!isSearchCommandSuggestions()) return original.call(instance);
         return null;
     }
@@ -77,7 +85,10 @@ public class MixinCommandSuggestions {
     @Definition(id = "connection", field = "Lnet/minecraft/client/player/LocalPlayer;connection:Lnet/minecraft/client/multiplayer/ClientPacketListener;")
     @Expression("this.minecraft.player.connection")
     @WrapOperation(method = "*", at = @At("MIXINEXTRAS:EXPRESSION"))
-    private @Nullable ClientPacketListener nullOutConnection(LocalPlayer instance, Operation<ClientPacketListener> original) {
+    private @Nullable ClientPacketListener nullOutConnection(
+            LocalPlayer instance,
+            Operation<ClientPacketListener> original
+    ) {
         if (!isSearchCommandSuggestions()) return original.call(instance);
         return null;
     }
@@ -97,7 +108,10 @@ public class MixinCommandSuggestions {
     @Definition(id = "getSuggestionsProvider", method = "Lnet/minecraft/client/multiplayer/ClientPacketListener;getSuggestionsProvider()Lnet/minecraft/client/multiplayer/ClientSuggestionProvider;")
     @Expression("this.minecraft.player.connection.getSuggestionsProvider()")
     @WrapOperation(method = "*", at = @At("MIXINEXTRAS:EXPRESSION"))
-    private @Nullable ClientSuggestionProvider nullOutGetSuggestionsProvider(ClientPacketListener instance, Operation<ClientSuggestionProvider> original) {
+    private @Nullable ClientSuggestionProvider nullOutGetSuggestionsProvider(
+            ClientPacketListener instance,
+            Operation<ClientSuggestionProvider> original
+    ) {
         if (!isSearchCommandSuggestions()) return original.call(instance);
         return null;
     }
@@ -137,7 +151,11 @@ public class MixinCommandSuggestions {
     @Definition(id = "isCommand", local = @Local(type = boolean.class, name = "isCommand"))
     @Expression("isCommand = ?")
     @Inject(method = "updateCommandInfo", at = @At(value = "MIXINEXTRAS:EXPRESSION", shift = At.Shift.AFTER))
-    private void setIsCommand(CallbackInfo ci, @Local(name = "command") String command, @Local(name = "isCommand") LocalBooleanRef isCommand) {
+    private void setIsCommand(
+            CallbackInfo ci,
+            @Local(name = "command") String command,
+            @Local(name = "isCommand") LocalBooleanRef isCommand
+    ) {
         if (!isSearchCommandSuggestions()) return;
         isCommand.set(isCommand.get() && !command.isBlank());
     }
@@ -148,7 +166,10 @@ public class MixinCommandSuggestions {
     @Definition(id = "getCommands", method = "Lnet/minecraft/client/multiplayer/ClientPacketListener;getCommands()Lcom/mojang/brigadier/CommandDispatcher;")
     @Expression("this.minecraft.player.connection.getCommands()")
     @WrapOperation(method = "updateCommandInfo", at = @At("MIXINEXTRAS:EXPRESSION"))
-    private CommandDispatcher<ModsScreen> updateCommandInfo(ClientPacketListener instance, Operation<CommandDispatcher<ModsScreen>> original) {
+    private CommandDispatcher<ModsScreen> updateCommandInfo(
+            ClientPacketListener instance,
+            Operation<CommandDispatcher<ModsScreen>> original
+    ) {
         if (!isSearchCommandSuggestions()) return original.call(instance);
         return ((ModsScreen) this.screen).dispatcher;
     }
@@ -157,17 +178,27 @@ public class MixinCommandSuggestions {
     @Definition(id = "parse", method = "Lcom/mojang/brigadier/CommandDispatcher;parse(Lcom/mojang/brigadier/StringReader;Ljava/lang/Object;)Lcom/mojang/brigadier/ParseResults;")
     @Expression("commands.parse(?, ?)")
     @WrapOperation(method = "updateCommandInfo", at = @At("MIXINEXTRAS:EXPRESSION"))
-    private <S> ParseResults<S> updateCommandInfo2(CommandDispatcher<S> instance, StringReader command, S source, Operation<ParseResults<S>> original) {
+    private <S> ParseResults<S> updateCommandInfo(
+            CommandDispatcher<S> instance,
+            StringReader command,
+            S source,
+            Operation<ParseResults<S>> original
+    ) {
         if (!isSearchCommandSuggestions()) return original.call(instance, command, source);
         return original.call(instance, command, screen);
     }
-//parts.add(FormattedCharSequence.forward(text.substring(start, end), ARGUMENT_STYLES.get(nextColor)));
+
     @Definition(id = "ARGUMENT_STYLES", field = "Lnet/minecraft/client/gui/components/CommandSuggestions;ARGUMENT_STYLES:Ljava/util/List;")
     @Definition(id = "get", method = "Ljava/util/List;get(I)Ljava/lang/Object;")
     @Definition(id = "nextColor", local = @Local(type = int.class, name = "nextColor"))
     @Expression("@(ARGUMENT_STYLES.get(nextColor))")
     @WrapOperation(method = "formatText", at = @At("MIXINEXTRAS:EXPRESSION"))
-    private static <E> E injectCustomColors(List<E> instance, int i, Operation<E> original, @Local(name = "argument") ParsedArgument<ClientSuggestionProvider, ?> argument) {
+    private static <E> E injectCustomColors(
+            List<E> instance,
+            int i,
+            Operation<E> original,
+            @Local(name = "argument") ParsedArgument<ClientSuggestionProvider, ?> argument
+    ) {
         if (argument.getResult() instanceof SearchArgumentType.Search search) {
             return (E) Style.EMPTY.withColor(search.getColor());
         }
