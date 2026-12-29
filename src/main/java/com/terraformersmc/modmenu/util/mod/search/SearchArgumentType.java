@@ -56,18 +56,13 @@ public class SearchArgumentType implements ArgumentType<SearchArgumentType.Searc
             StringReader reader = new StringReader(builder.getInput());
             reader.setCursor(builder.getStart());
             if (reader.getRemainingLength() == 0 || reader.peek() != '@') return builder.buildFuture();
-            reader.read(); // yeet
+            reader.read();
             var str = reader.getRemaining();
             if (str.startsWith("'")) reader = new StringReader(str + "'");
             else if (str.startsWith("\"")) reader = new StringReader(str + "\"");
 
             String parse = StringArgumentType.string().parse(reader);
-//            try {
-//                parse = StringArgumentType.string().parse(reader);
-//            } catch (CommandSyntaxException e) {
-//                return builder.buildFuture(); // ???
-//            }
-//                System.out.println("needs to match " + parse);
+
             for (TagSearchType value : collectAllTags()) {
                 if (value.search().contains(parse)) {
                     builder.suggest("@" + value.search());
@@ -84,7 +79,7 @@ public class SearchArgumentType implements ArgumentType<SearchArgumentType.Searc
     @Override
     public Search parse(StringReader reader) throws CommandSyntaxException {
         if (reader.peek() == '@') {
-            reader.read(); // yeet
+            reader.read();
             List<TagSearchType> tagSearchTypes = collectAllTags();
             String name = StringArgumentType.string().parse(reader);
             if (tagSearchTypes.stream().noneMatch(a -> a.search().equals(name))) {
