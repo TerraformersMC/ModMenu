@@ -9,9 +9,7 @@ import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import com.terraformersmc.modmenu.gui.ModsScreen;
 import com.terraformersmc.modmenu.util.mod.Mod;
-import com.terraformersmc.modmenu.util.mod.search.term.ContentSearchTerm;
 import net.minecraft.client.resources.language.I18n;
-import net.minecraft.commands.arguments.item.ItemArgument;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
 import org.jspecify.annotations.Nullable;
@@ -20,22 +18,17 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 import java.util.function.BiPredicate;
-import java.util.function.Predicate;
 
 public class SearchArgumentType implements ArgumentType<SearchArgumentType.Search> {
     public static SearchArgumentType search() {
         return new SearchArgumentType();
     }
 
-
-    public static void listSuggestions() {
-
-    }
-
     record TagSearchType(String search, BiPredicate<ModsScreen, Mod> matches, @Nullable TextColor color) {}
 
     private static final TextColor CONFIGURABLE_COLOR = TextColor.fromRgb(0x65bbd8);
     private static final TextColor HAS_UPDATE_COLOR = TextColor.fromRgb(0xaad865);
+
     // there is no need to cache this
     private static List<TagSearchType> collectAllTags() {
         List<TagSearchType> searchKeys = new ArrayList<>();
@@ -59,7 +52,7 @@ public class SearchArgumentType implements ArgumentType<SearchArgumentType.Searc
     }
 
     public static SuggestionProvider<ModsScreen> listSuggestions(int i) {
-        return (context, builder) -> {
+        return (_, builder) -> {
             StringReader reader = new StringReader(builder.getInput());
             reader.setCursor(builder.getStart());
             if (reader.getRemainingLength() == 0 || reader.peek() != '@') return builder.buildFuture();
@@ -68,12 +61,12 @@ public class SearchArgumentType implements ArgumentType<SearchArgumentType.Searc
             if (str.startsWith("'")) reader = new StringReader(str + "'");
             else if (str.startsWith("\"")) reader = new StringReader(str + "\"");
 
-            String parse = null;
-            try {
-                parse = StringArgumentType.string().parse(reader);
-            } catch (CommandSyntaxException e) {
-                return builder.buildFuture(); // ???
-            }
+            String parse = StringArgumentType.string().parse(reader);
+//            try {
+//                parse = StringArgumentType.string().parse(reader);
+//            } catch (CommandSyntaxException e) {
+//                return builder.buildFuture(); // ???
+//            }
 //                System.out.println("needs to match " + parse);
             for (TagSearchType value : collectAllTags()) {
                 if (value.search().contains(parse)) {

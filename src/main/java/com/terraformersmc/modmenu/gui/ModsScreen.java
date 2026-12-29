@@ -77,7 +77,7 @@ public class ModsScreen extends Screen {
     private int filtersWidth;
     private int searchRowWidth;
     public final Set<String> showModChildren = new HashSet<>();
-    public final @Nullable CommandDispatcher<ModsScreen> dispatcher = Sandbox.createCommandDispatcher(this);
+    public final @Nullable CommandDispatcher<ModsScreen> dispatcher = Sandbox.createCommandDispatcher();
 
     private @Nullable EditBox searchBox;
     private @Nullable ModSearch search;
@@ -133,7 +133,7 @@ public class ModsScreen extends Screen {
                 this.searchBox,
                 ModMenuScreenTexts.SEARCH
         );
-        this.search = new ModSearch(this, this.modList, this.searchBox);
+        this.search = new ModSearch();
         searchBox.setResponder(val -> {
             boolean empty = val.isEmpty();
             this.commandSuggestions.setAllowSuggestions(!empty);
