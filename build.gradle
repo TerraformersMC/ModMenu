@@ -36,12 +36,3 @@ repositories {
 		url = 'https://maven.nucleoid.xyz/'
 	}
 }
-
-loom {
-	runs {
-		client {
-			// Add JVM arguments
-			jvmArguments.add("-Dmixin.debug.export=true")
-		}
-	}
-}
