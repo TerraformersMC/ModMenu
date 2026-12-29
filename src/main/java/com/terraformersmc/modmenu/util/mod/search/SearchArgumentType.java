@@ -20,7 +20,7 @@ import java.util.Locale;
 import java.util.function.BiPredicate;
 
 public class SearchArgumentType implements ArgumentType<SearchArgumentType.Search> {
-    public static final char TAG_CHARACTER = '@';
+    public static final char TAG_CHARACTER = '#';
     public static final String TAG_STRING = TAG_CHARACTER + ""; // This gets resolved to a constant at compile time
     public static SearchArgumentType search() {
         return new SearchArgumentType();
@@ -107,6 +107,11 @@ public class SearchArgumentType implements ArgumentType<SearchArgumentType.Searc
                 throw ERROR_UNKNOWN_ITEM.createWithContext(reader, TAG_CHARACTER + name);
             }
             return new TagSearch(name);
+        }
+        // Absorbs all whitespace at the end into a blank search otherwise it throws an exception
+        if (reader.getRemaining().isBlank()) {
+            reader.setCursor(reader.getTotalLength());
+            return new StringSearch("", false);
         }
         int cursor = reader.getCursor();
         try {
