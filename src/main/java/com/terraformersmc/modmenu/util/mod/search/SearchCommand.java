@@ -1,4 +1,4 @@
-package com.terraformersmc.modmenu.util.mod.search.brigadier;
+package com.terraformersmc.modmenu.util.mod.search;
 
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.CommandDispatcher;
@@ -7,7 +7,6 @@ import com.mojang.brigadier.tree.RootCommandNode;
 import com.terraformersmc.modmenu.ModMenu;
 import com.terraformersmc.modmenu.gui.ModsScreen;
 import com.terraformersmc.modmenu.util.mod.Mod;
-import com.terraformersmc.modmenu.util.mod.search.ModSearch;
 
 import java.util.ArrayList;
 import java.util.List;

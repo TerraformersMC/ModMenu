@@ -1,4 +1,4 @@
-package com.terraformersmc.modmenu.util.mod.search.brigadier;
+package com.terraformersmc.modmenu.util.mod.search;
 
 import com.mojang.brigadier.StringReader;
 import com.mojang.brigadier.arguments.ArgumentType;

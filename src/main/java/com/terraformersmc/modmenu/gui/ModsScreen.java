@@ -17,7 +17,7 @@ import com.terraformersmc.modmenu.util.TranslationUtil;
 import com.terraformersmc.modmenu.util.mod.Mod;
 import com.terraformersmc.modmenu.util.mod.ModBadgeRenderer;
 import com.terraformersmc.modmenu.util.mod.search.ModSearch;
-import com.terraformersmc.modmenu.util.mod.search.brigadier.SearchCommand;
+import com.terraformersmc.modmenu.util.mod.search.SearchCommand;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
 import net.fabricmc.loader.api.metadata.ModOrigin;

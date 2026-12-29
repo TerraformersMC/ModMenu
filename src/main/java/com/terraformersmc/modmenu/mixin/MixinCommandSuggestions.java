@@ -15,7 +15,7 @@ import com.mojang.brigadier.context.SuggestionContext;
 import com.mojang.brigadier.tree.CommandNode;
 import com.terraformersmc.modmenu.gui.ModsScreen;
 import com.terraformersmc.modmenu.gui.widget.SearchCommandSuggestions;
-import com.terraformersmc.modmenu.util.mod.search.brigadier.SearchArgumentType;
+import com.terraformersmc.modmenu.util.mod.search.SearchArgumentType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.CommandSuggestions;
 import net.minecraft.client.gui.components.EditBox;
