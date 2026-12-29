@@ -39,7 +39,7 @@ public class SearchCommand {
         return false;
     }
 
-    private static CommandDispatcher<ModsScreen> make() {
+    public static CommandDispatcher<ModsScreen> createCommandDispatcher() {
         CommandDispatcher<ModsScreen> dispatcher = new CommandDispatcher<>(new RootCommandNode<>() {
             @Override
             public Command<ModsScreen> getCommand() {
@@ -59,7 +59,6 @@ public class SearchCommand {
                         ModSearch search = a.getSource().getSearch();
                         List<SearchArgumentType.Search> searches = new ArrayList<>();
                 for (int j = 0; j <= finalI; j++) {
-
                     searches.add(SearchArgumentType.getSearch(a, "arg" + j));
                     System.out.println(SearchArgumentType.getSearch(a, "arg" + j));
                 }
@@ -71,9 +70,5 @@ public class SearchCommand {
         }
         dispatcher.getRoot().addChild(q.build());
         return dispatcher;
-    }
-
-    public static CommandDispatcher<ModsScreen> createCommandDispatcher() {
-        return make();
     }
 }
