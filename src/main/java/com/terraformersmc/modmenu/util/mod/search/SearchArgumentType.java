@@ -87,7 +87,27 @@ public class SearchArgumentType implements ArgumentType<SearchArgumentType.Searc
             }
             return new TagSearch(name);
         }
-        return new StringSearch(StringArgumentType.string().parse(reader));
+        int cursor = reader.getCursor();
+        try {
+            String parse = StringArgumentType.string().parse(reader);
+
+            if (reader.getRemainingLength() > 0 && !Character.isWhitespace(reader.peek())) { // For example "text with more text after the "quotes
+                // Throw an exception to execute the catch clause
+                throw CommandSyntaxException.BUILT_IN_EXCEPTIONS.readerExpectedSymbol().create(parse);
+            }
+
+            String rawString = reader.getString().substring(cursor, reader.getCursor());
+            return new StringSearch(parse, rawString.contains("'") || rawString.contains("\""));
+        } catch (CommandSyntaxException e) {
+            // Fall back to just parsing until the next space
+            reader.setCursor(cursor);
+            StringBuilder builder = new StringBuilder();
+            while (reader.getRemainingLength() > 0 && !Character.isWhitespace(reader.peek())) {
+                builder.append(reader.read());
+            }
+
+            return new StringSearch(builder.toString(), false);
+        }
     }
 
     public static Search getSearch(final CommandContext<?> context, final String name) {
@@ -103,7 +123,7 @@ public class SearchArgumentType implements ArgumentType<SearchArgumentType.Searc
         boolean matches(ModsScreen screen, Mod mod);
         @Nullable TextColor getColor();
     }
-    public record StringSearch(String content) implements Search {
+    public record StringSearch(String content, boolean isColored) implements Search {
         @Override
         public boolean matches(ModsScreen screen, Mod mod) {
             String content = this.content.toLowerCase(Locale.ROOT);

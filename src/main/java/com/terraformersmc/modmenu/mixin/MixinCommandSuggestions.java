@@ -200,6 +200,8 @@ public class MixinCommandSuggestions {
             @Local(name = "argument") ParsedArgument<ClientSuggestionProvider, ?> argument
     ) {
         if (argument.getResult() instanceof SearchArgumentType.Search search) {
+            if (search instanceof SearchArgumentType.StringSearch stringSearch && stringSearch.isColored()) return original.call(instance, i);
+
             return (E) Style.EMPTY.withColor(search.getColor());
         }
         return original.call(instance, i);
