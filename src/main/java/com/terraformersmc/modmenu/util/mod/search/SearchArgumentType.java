@@ -71,6 +71,7 @@ public class SearchArgumentType implements ArgumentType<SearchArgumentType.Searc
             String parse = StringArgumentType.string().parse(reader);
 
             for (TagSearchType value : collectAllTags()) {
+                // Non-English tags often use characters not allowed in unquoted strings, for those we surround them with quotes using their preferred quote if supplied, and escape any remaining illegal characters
                 if (value.search().contains(parse)) {
                     boolean useQuotes = false;
                     for (char c : value.search().toCharArray()) {
