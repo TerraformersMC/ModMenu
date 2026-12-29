@@ -28,8 +28,8 @@ public class SearchArgumentType implements ArgumentType<SearchArgumentType.Searc
 
     record TagSearchType(String search, BiPredicate<ModsScreen, Mod> matches, @Nullable TextColor color) {}
 
-    private static final TextColor CONFIGURABLE_COLOR = TextColor.fromRgb(0x65bbd8);
-    private static final TextColor HAS_UPDATE_COLOR = TextColor.fromRgb(0xaad865);
+    private static final TextColor CONFIGURABLE_COLOR = TextColor.GOLD;
+    private static final TextColor HAS_UPDATE_COLOR = TextColor.fromRgb(0xb29be5);
 
     // there is no need to cache this
     private static List<TagSearchType> collectAllTags() {
