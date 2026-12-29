@@ -145,7 +145,7 @@ public class ModsScreen extends Screen {
         this.commandSuggestions.updateCommandInfo();
         this.search = new ModSearch();
 
-        this.onSearchUpdate(searchBox.getValue());
+        this.onSearchUpdate(searchBox.getValue(), false);
 
         searchBox.setResponder(this::onSearchUpdate);
 
@@ -310,14 +310,21 @@ public class ModsScreen extends Screen {
     }
 
     private void onSearchUpdate(String val) {
+        onSearchUpdate(val, true);
+    }
+
+    private void onSearchUpdate(String val, boolean refreshEntries) {
+        boolean empty = val.isEmpty();
+        this.commandSuggestions.setAllowSuggestions(!empty);
+        this.commandSuggestions.updateCommandInfo();
         try {
-            boolean empty = val.isEmpty();
-            this.commandSuggestions.setAllowSuggestions(!empty);
-            this.commandSuggestions.updateCommandInfo();
             if (empty) {
                 getSearch().setMatches(_ -> true);
             } else {
                 this.dispatcher.execute(val, this);
+            }
+            if (refreshEntries) {
+                this.modList.refreshEntries(false);
             }
         } catch (CommandSyntaxException e) {
             e.printStackTrace();
