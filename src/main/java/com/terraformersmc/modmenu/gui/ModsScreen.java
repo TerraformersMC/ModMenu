@@ -757,7 +757,6 @@ public class ModsScreen extends Screen {
 
     @Override
     protected Component getUsageNarration() {
-        assert this.commandSuggestions != null;
-        return this.commandSuggestions.isVisible() ? this.commandSuggestions.getUsageNarration() : super.getUsageNarration();
+        return this.commandSuggestions != null && this.commandSuggestions.isVisible() ? this.commandSuggestions.getUsageNarration() : super.getUsageNarration();
     }
 }
