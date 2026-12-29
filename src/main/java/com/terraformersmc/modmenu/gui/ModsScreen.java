@@ -742,14 +742,4 @@ public class ModsScreen extends Screen {
     protected Component getUsageNarration() {
         return this.commandSuggestions.isVisible() ? this.commandSuggestions.getUsageNarration() : super.getUsageNarration();
     }
-
-    // 	@Override
-    //	public void resize(final int width, final int height) {
-    //		String oldText = this.commandEdit.getValue();
-    //		this.init(width, height);
-    //		this.commandEdit.setValue(oldText);
-    //		this.commandSuggestions.updateCommandInfo();
-    //	}
-
-
 }
