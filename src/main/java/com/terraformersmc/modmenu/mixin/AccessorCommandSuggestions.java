@@ -45,7 +45,7 @@ public interface AccessorCommandSuggestions {
     List<FormattedCharSequence> callFillNodeUsage(final SuggestionContext<ClientSuggestionProvider> suggestionContext, final Style usageFormat);
 
     @Invoker
-    void callUpdateUsageInfo(final @Nullable ParseResults<ClientSuggestionProvider> currentParse, final Suggestions suggestions);
+    void callUpdateUsageInfo(final @Nullable ParseResults<Object/*ClientSuggestionProvider*/> currentParse, final Suggestions suggestions);
 
     @Invoker
     static FormattedCharSequence callGetExceptionMessage(final CommandSyntaxException e) {
@@ -58,7 +58,7 @@ public interface AccessorCommandSuggestions {
     }
 
     @Invoker
-    static boolean callHasMessageArguments(final ParseResults<ClientSuggestionProvider> parseResults) {
+    static boolean callHasMessageArguments(final ParseResults<Object/*ClientSuggestionProvider*/> parseResults) {
         throw new UnsupportedOperationException();
     }
 
@@ -120,10 +120,10 @@ public interface AccessorCommandSuggestions {
     void setPendingSuggestions(CompletableFuture<Suggestions> pendingSuggestions);
 
     @Accessor
-    @Nullable ParseResults<ClientSuggestionProvider> getCurrentParse();
+    @Nullable ParseResults<Object/*ClientSuggestionProvider*/> getCurrentParse();
 
     @Accessor
-    void setCurrentParse(@Nullable ParseResults<ClientSuggestionProvider> currentParse);
+    void setCurrentParse(@Nullable ParseResults<Object/*ClientSuggestionProvider*/> currentParse);
 
     @Accessor
     int getCommandUsageWidth();

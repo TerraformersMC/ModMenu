@@ -67,7 +67,7 @@ public class Sandbox {
                 else if (str.startsWith("\"")) reader = new StringReader(str + "\"");
 
                 String parse = StringArgumentType.string().parse(reader);
-                System.out.println("needs to match " + parse);
+//                System.out.println("needs to match " + parse);
                 for (Mod.Badge value : Mod.Badge.values()) {
                     String searchKey = value.getSearchKey();
                     if (searchKey == null) continue;

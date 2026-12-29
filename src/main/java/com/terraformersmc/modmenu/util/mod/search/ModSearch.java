@@ -24,8 +24,8 @@ public class ModSearch {
 
         this.query = SearchQuery.parse("", this.screen);
 
-        searchBox.setResponder(this::updateSearch);
-        searchBox.addFormatter(this::formatText);
+        //searchBox.setResponder(this::updateSearch);
+//        searchBox.addFormatter(this::formatText);
     }
 
     private void updateSearch(String string) {

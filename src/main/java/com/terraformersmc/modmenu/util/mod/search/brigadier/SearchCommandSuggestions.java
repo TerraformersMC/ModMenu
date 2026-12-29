@@ -44,9 +44,9 @@ public class SearchCommandSuggestions extends CommandSuggestions {
         boolean isCommand = extension.isCommandsOnly() || startsWithSlash;
         int cursorPosition = extension.getInput().getCursorPosition();
         if (isCommand) {
-            CommandDispatcher<ClientSuggestionProvider> commands = extension.getMinecraft().player.connection.getCommands();
+            CommandDispatcher<Object> commands = Sandbox.DISPATCHER;
             if (extension.getCurrentParse() == null) {
-                extension.setCurrentParse(commands.parse(reader, extension.getMinecraft().player.connection.getSuggestionsProvider()));
+                extension.setCurrentParse(commands.parse(reader, new Object() /*extension.getMinecraft().player.connection.getSuggestionsProvider()*/));
                 extension.setCurrentParseIsCommand(true);
                 extension.setCurrentParseIsMessage(AccessorCommandSuggestions.callHasMessageArguments(extension.getCurrentParse()));
             }

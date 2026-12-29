@@ -16,23 +16,20 @@ import com.terraformersmc.modmenu.util.mod.Mod;
 import com.terraformersmc.modmenu.util.mod.ModBadgeRenderer;
 import com.terraformersmc.modmenu.util.mod.search.ModSearch;
 import com.terraformersmc.modmenu.util.mod.search.brigadier.Sandbox;
+import com.terraformersmc.modmenu.util.mod.search.brigadier.SearchCommandSuggestions;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
 import net.fabricmc.loader.api.metadata.ModOrigin;
 import net.minecraft.SharedConstants;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.AbstractWidget;
-import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.client.gui.components.SpriteIconButton;
-import net.minecraft.client.gui.components.WidgetSprites;
-import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.components.toasts.SystemToast;
 import net.minecraft.client.gui.screens.ConfirmLinkScreen;
 import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.locale.Language;
@@ -88,6 +85,7 @@ public class ModsScreen extends Screen {
     private @Nullable AbstractWidget websiteButton;
     private @Nullable AbstractWidget issuesButton;
     private @Nullable DescriptionListWidget descriptionListWidget;
+    private SearchCommandSuggestions commandSuggestions;
 
     public final Map<String, Boolean> modHasConfigScreen = new HashMap<>();
     public final Map<String, Throwable> modScreenErrors = new HashMap<>();
@@ -132,6 +130,7 @@ public class ModsScreen extends Screen {
                 ModMenuScreenTexts.SEARCH
         );
         this.search = new ModSearch(this, this.modList, this.searchBox);
+        searchBox.setResponder(val -> this.commandSuggestions.updateCommandInfo());
 
         // Filters button
         Component sortingText = ModMenuConfig.SORTING.getButtonText();
@@ -289,13 +288,27 @@ public class ModsScreen extends Screen {
         this.addRenderableWidget(modsFolderButton);
         this.addRenderableWidget(doneButton);
 
+        this.commandSuggestions = new SearchCommandSuggestions(this.minecraft, this, this.searchBox, this.font, true, true, 0, 7, false, 0xd0000000);
+        this.commandSuggestions.setAllowSuggestions(true);
+        this.commandSuggestions.updateCommandInfo();
+
         this.init = true;
         this.keepFilterOptionsShown = true;
     }
 
     @Override
     public boolean keyPressed(KeyEvent input) {
-        return super.keyPressed(input) || Objects.requireNonNull(this.searchBox).keyPressed(input);
+        return this.commandSuggestions.keyPressed(input) || super.keyPressed(input) || Objects.requireNonNull(this.searchBox).keyPressed(input);
+    }
+
+    @Override
+    public boolean mouseScrolled(final double x, final double y, final double scrollX, final double scrollY) {
+        return this.commandSuggestions.mouseScrolled(scrollY) || super.mouseScrolled(x, y, scrollX, scrollY);
+    }
+
+    @Override
+    public boolean mouseClicked(final MouseButtonEvent event, final boolean doubleClick) {
+        return this.commandSuggestions.mouseClicked(event) || super.mouseClicked(event, doubleClick);
     }
 
     @Override
@@ -480,10 +493,8 @@ public class ModsScreen extends Screen {
 
         int x = 5;
         int y = searchBox.getY() + searchBox.getHeight() + 3;
-        for (Suggestion suggestion : Sandbox.DISPATCHER.getCompletionSuggestions(Sandbox.DISPATCHER.parse(searchBox.getValue(), new Object())).join().getList()) {
-            drawContext.text(font, suggestion.getText(), x, y, 0xFFFFFFFF);
-            y += font.lineHeight;
-        }
+
+        this.commandSuggestions.extractRenderState(drawContext, mouseX, mouseY);
     }
 
     private Component computeModCountText(boolean includeLibs, boolean onInit) {
@@ -695,4 +706,19 @@ public class ModsScreen extends Screen {
             modScreenErrors.put(modId, e);
         }
     }
+
+    @Override
+    protected Component getUsageNarration() {
+        return this.commandSuggestions.isVisible() ? this.commandSuggestions.getUsageNarration() : super.getUsageNarration();
+    }
+
+    // 	@Override
+    //	public void resize(final int width, final int height) {
+    //		String oldText = this.commandEdit.getValue();
+    //		this.init(width, height);
+    //		this.commandEdit.setValue(oldText);
+    //		this.commandSuggestions.updateCommandInfo();
+    //	}
+
+
 }
