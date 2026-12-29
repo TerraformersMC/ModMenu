@@ -316,6 +316,8 @@ public class ModsScreen extends Screen {
     }
 
     private void onSearchUpdate(String val, boolean refreshEntries) {
+        assert this.commandSuggestions != null;
+
         boolean empty = val.isEmpty();
         this.commandSuggestions.setAllowSuggestions(!empty);
         this.commandSuggestions.updateCommandInfo();
@@ -328,23 +330,26 @@ public class ModsScreen extends Screen {
             if (refreshEntries) {
                 this.modList.refreshEntries(false);
             }
-        } catch (CommandSyntaxException e) {
+        } catch (CommandSyntaxException _) {
 
         }
     }
 
     @Override
     public boolean keyPressed(KeyEvent input) {
+        assert this.commandSuggestions != null;
         return this.commandSuggestions.keyPressed(input) || super.keyPressed(input) || Objects.requireNonNull(this.searchBox).keyPressed(input);
     }
 
     @Override
     public boolean mouseScrolled(final double x, final double y, final double scrollX, final double scrollY) {
+        assert this.commandSuggestions != null;
         return this.commandSuggestions.mouseScrolled(scrollY) || super.mouseScrolled(x, y, scrollX, scrollY);
     }
 
     @Override
     public boolean mouseClicked(final MouseButtonEvent event, final boolean doubleClick) {
+        assert this.commandSuggestions != null;
         return this.commandSuggestions.mouseClicked(event) || super.mouseClicked(event, doubleClick);
     }
 
@@ -528,7 +533,10 @@ public class ModsScreen extends Screen {
             }
         }
 
-        if (!this.searchBox.getValue().isEmpty() && searchBox.isFocused()) this.commandSuggestions.extractRenderState(drawContext, mouseX, mouseY);
+        if (!this.searchBox.getValue().isEmpty() && searchBox.isFocused()) {
+            assert this.commandSuggestions != null;
+            this.commandSuggestions.extractRenderState(drawContext, mouseX, mouseY);
+        }
     }
 
     private Component computeModCountText(boolean includeLibs, boolean onInit) {
@@ -749,6 +757,7 @@ public class ModsScreen extends Screen {
 
     @Override
     protected Component getUsageNarration() {
+        assert this.commandSuggestions != null;
         return this.commandSuggestions.isVisible() ? this.commandSuggestions.getUsageNarration() : super.getUsageNarration();
     }
 }
