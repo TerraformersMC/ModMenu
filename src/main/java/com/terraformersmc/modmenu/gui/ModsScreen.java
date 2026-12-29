@@ -327,7 +327,7 @@ public class ModsScreen extends Screen {
                 this.modList.refreshEntries(false);
             }
         } catch (CommandSyntaxException e) {
-            e.printStackTrace();
+
         }
     }
 
