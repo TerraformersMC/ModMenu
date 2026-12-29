@@ -2,6 +2,8 @@ package com.terraformersmc.modmenu.gui;
 
 import com.google.common.base.Joiner;
 import com.mojang.blaze3d.Blaze3D;
+import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mojang.brigadier.suggestion.Suggestion;
 import com.terraformersmc.modmenu.ModMenu;
 import com.terraformersmc.modmenu.config.ModMenuConfig;
@@ -21,6 +23,7 @@ import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
 import net.fabricmc.loader.api.metadata.ModOrigin;
 import net.minecraft.SharedConstants;
+import net.minecraft.client.gui.ComponentPath;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.components.toasts.SystemToast;
@@ -74,6 +77,7 @@ public class ModsScreen extends Screen {
     private int filtersWidth;
     private int searchRowWidth;
     public final Set<String> showModChildren = new HashSet<>();
+    public final @Nullable CommandDispatcher<ModsScreen> dispatcher = Sandbox.createCommandDispatcher(this);
 
     private @Nullable EditBox searchBox;
     private @Nullable ModSearch search;
@@ -85,7 +89,7 @@ public class ModsScreen extends Screen {
     private @Nullable AbstractWidget websiteButton;
     private @Nullable AbstractWidget issuesButton;
     private @Nullable DescriptionListWidget descriptionListWidget;
-    private SearchCommandSuggestions commandSuggestions;
+    private @Nullable SearchCommandSuggestions commandSuggestions;
 
     public final Map<String, Boolean> modHasConfigScreen = new HashMap<>();
     public final Map<String, Throwable> modScreenErrors = new HashMap<>();
@@ -130,7 +134,21 @@ public class ModsScreen extends Screen {
                 ModMenuScreenTexts.SEARCH
         );
         this.search = new ModSearch(this, this.modList, this.searchBox);
-        searchBox.setResponder(val -> this.commandSuggestions.updateCommandInfo());
+        searchBox.setResponder(val -> {
+            boolean empty = val.isEmpty();
+            this.commandSuggestions.setAllowSuggestions(!empty);
+            this.commandSuggestions.updateCommandInfo();
+            try {
+                if (empty) {
+                    getSearch().setMatches(_ -> true);
+                } else {
+                    this.dispatcher.execute(val, this);
+                }
+                this.modList.refreshEntries(false);
+            } catch (CommandSyntaxException e) {
+                e.printStackTrace();
+            }
+        });
 
         // Filters button
         Component sortingText = ModMenuConfig.SORTING.getButtonText();
@@ -289,7 +307,7 @@ public class ModsScreen extends Screen {
         this.addRenderableWidget(doneButton);
 
         this.commandSuggestions = new SearchCommandSuggestions(this.minecraft, this, this.searchBox, this.font, true, true, 0, 7, false, 0xd0000000);
-        this.commandSuggestions.setAllowSuggestions(true);
+        this.commandSuggestions.setAllowSuggestions(false);
         this.commandSuggestions.updateCommandInfo();
 
         this.init = true;
@@ -494,7 +512,7 @@ public class ModsScreen extends Screen {
         int x = 5;
         int y = searchBox.getY() + searchBox.getHeight() + 3;
 
-        this.commandSuggestions.extractRenderState(drawContext, mouseX, mouseY);
+        if (!this.searchBox.getValue().isEmpty() && searchBox.isFocused()) this.commandSuggestions.extractRenderState(drawContext, mouseX, mouseY);
     }
 
     private Component computeModCountText(boolean includeLibs, boolean onInit) {
@@ -543,6 +561,12 @@ public class ModsScreen extends Screen {
         } else {
             return new int[]{visible, total};
         }
+    }
+
+    @Override
+    protected void changeFocus(ComponentPath componentPath) {
+        super.changeFocus(componentPath);
+        if (commandSuggestions != null && searchBox != null) commandSuggestions.setAllowSuggestions(searchBox.isFocused() && !searchBox.getValue().isEmpty());
     }
 
     @Override

@@ -5,14 +5,15 @@ import java.util.Random;
 
 import com.terraformersmc.modmenu.util.mod.Mod;
 
+import com.terraformersmc.modmenu.util.mod.search.brigadier.SearchArgumentType;
 import net.minecraft.network.chat.TextColor;
 import net.minecraft.util.Mth;
 import org.jspecify.annotations.Nullable;
 
-public class ContentSearchTerm extends SearchTerm {
+public class ContentSearchTerm extends SearchTerm<SearchArgumentType.StringSearch> {
     private final String content;
 
-    public ContentSearchTerm(TermData data) {
+    public ContentSearchTerm(SearchArgumentType.StringSearch data) {
         super(data);
         this.content = data.content().toLowerCase(Locale.ROOT);
     }

@@ -7,6 +7,7 @@ import java.util.regex.Pattern;
 
 import com.terraformersmc.modmenu.gui.ModsScreen;
 import com.terraformersmc.modmenu.util.mod.Mod;
+import com.terraformersmc.modmenu.util.mod.search.brigadier.SearchArgumentType;
 import com.terraformersmc.modmenu.util.mod.search.term.BadgeSearchTerm;
 import com.terraformersmc.modmenu.util.mod.search.term.ConfigurableSearchTerm;
 import com.terraformersmc.modmenu.util.mod.search.term.ContentSearchTerm;
@@ -28,33 +29,33 @@ public class SearchQuery {
         this.terms = terms;
     }
 
-    protected FormattedCharSequence formatText(int start, int length) {
-        List<FormattedCharSequence> texts = new ArrayList<>();
-        int end = start + length;
-
-        for (SearchTerm term : this.terms) {
-            TermData data = term.getData();
-            String string = data.contentWithWhitespace();
-
-            int termStart = data.start();
-            int termEnd = termStart + string.length();
-
-            if (termEnd < start || termStart > end) {
-                continue;
-            } else if (termEnd > end) {
-                string = string.substring(0, end - termStart);
-            } else if (start > termStart) {
-                string = string.substring(start - termStart);
-            }
-
-            Style style = term.getStyle();
-            texts.add(FormattedCharSequence.forward(string, style));
-
-            start += string.length();
-        }
-
-        return FormattedCharSequence.composite(texts);
-    }
+//    protected FormattedCharSequence formatText(int start, int length) {
+//        List<FormattedCharSequence> texts = new ArrayList<>();
+//        int end = start + length;
+//
+//        for (SearchTerm term : this.terms) {
+//            TermData data = term.getData();
+//            String string = data.contentWithWhitespace();
+//
+//            int termStart = data.start();
+//            int termEnd = termStart + string.length();
+//
+//            if (termEnd < start || termStart > end) {
+//                continue;
+//            } else if (termEnd > end) {
+//                string = string.substring(0, end - termStart);
+//            } else if (start > termStart) {
+//                string = string.substring(start - termStart);
+//            }
+//
+//            Style style = term.getStyle();
+//            texts.add(FormattedCharSequence.forward(string, style));
+//
+//            start += string.length();
+//        }
+//
+//        return FormattedCharSequence.composite(texts);
+//    }
 
     protected boolean matches(Mod mod) {
         for (SearchTerm term : this.terms) {
@@ -71,45 +72,59 @@ public class SearchQuery {
         return "SearchQuery{terms=" + this.terms + "}";
     }
 
-    protected static SearchQuery parse(String string, ModsScreen screen) {
+    protected static SearchQuery parse(List<SearchArgumentType.Search> searches, ModsScreen screen) {
         List<SearchTerm> terms = new ArrayList<>();
 
-        Matcher matcher = TERM_SEPARATOR.matcher(string);
+
         int start = 0;
 
-        while (matcher.find()) {
-            TermData data = TermData.of(matcher, string, start);
-            start = matcher.end();
-
-            SearchTerm term = SearchQuery.parseTerm(data, screen);
+        for (SearchArgumentType.Search search : searches) {
+            SearchTerm term = SearchQuery.parseTerm(search, screen);
             terms.add(term);
         }
 
         return new SearchQuery(terms);
     }
 
-    protected static SearchTerm parseTerm(TermData data, ModsScreen screen) {
-        String content = data.content();
-
-        if (content.startsWith("@")) {
-            String keyword = content.substring(1);
-
-            BadgeSearchTerm term = getBadgeFromKeyword(keyword, data);
-            if (term != null) {
-                return term;
-            } else if (SearchQuery.isKeyword(keyword, "modmenu.searchTerms.configurable")) {
-                return new ConfigurableSearchTerm(data, screen);
-            } else if (SearchQuery.isKeyword(keyword, "modmenu.searchTerms.hasUpdate")) {
-                return new HasUpdateSearchTerm(data);
+    // TODO ideally this should be moved into SearchArgumentType
+    protected static SearchTerm parseTerm(SearchArgumentType.Search search, ModsScreen screen) {
+        return switch (search) {
+            case SearchArgumentType.TagSearch s -> {
+                BadgeSearchTerm term = getBadgeFromKeyword(s);
+                if (term != null) {
+                    yield term;
+                } else if (SearchQuery.isKeyword(s.tag(), "modmenu.searchTerms.configurable")) {
+                    yield new ConfigurableSearchTerm(s, screen);
+                } else if (SearchQuery.isKeyword(s.tag(), "modmenu.searchTerms.hasUpdate")) {
+                    yield new HasUpdateSearchTerm(s);
+                }
+                yield new ContentSearchTerm(new SearchArgumentType.StringSearch(s.tag())/*TODO error*/);
             }
-        }
-
-        return new ContentSearchTerm(data);
+            case SearchArgumentType.StringSearch s -> {
+                yield new ContentSearchTerm(s);
+            }
+        };
+//        String content = data.content();
+//
+//        if (content.startsWith("@")) {
+//            String keyword = content.substring(1);
+//
+//            BadgeSearchTerm term = getBadgeFromKeyword(keyword, data);
+//            if (term != null) {
+//                return term;
+//            } else if (SearchQuery.isKeyword(keyword, "modmenu.searchTerms.configurable")) {
+//                return new ConfigurableSearchTerm(data, screen);
+//            } else if (SearchQuery.isKeyword(keyword, "modmenu.searchTerms.hasUpdate")) {
+//                return new HasUpdateSearchTerm(data);
+//            }
+//        }
+//
+//        return new ContentSearchTerm(data);
     }
 
-    protected static @Nullable BadgeSearchTerm getBadgeFromKeyword(String keyword, TermData data) {
+    protected static @Nullable BadgeSearchTerm getBadgeFromKeyword(SearchArgumentType.TagSearch data) {
         for (Mod.Badge badge : Mod.Badge.values()) {
-            if (isKeyword(keyword, badge.getSearchKey())) {
+            if (isKeyword(data.tag(), badge.getSearchKey())) {
                 return new BadgeSearchTerm(data, badge);
             }
         }

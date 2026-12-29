@@ -15,7 +15,11 @@ import com.mojang.brigadier.context.ParsedCommandNode;
 import com.mojang.brigadier.suggestion.Suggestion;
 import com.mojang.brigadier.suggestion.Suggestions;
 import com.mojang.brigadier.tree.CommandNode;
+import com.mojang.brigadier.tree.RootCommandNode;
+import com.terraformersmc.modmenu.ModMenu;
+import com.terraformersmc.modmenu.gui.ModsScreen;
 import com.terraformersmc.modmenu.util.mod.Mod;
+import com.terraformersmc.modmenu.util.mod.search.ModSearch;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.network.chat.Component;
@@ -25,64 +29,82 @@ import java.io.IOException;
 import java.lang.reflect.Field;
 import java.nio.file.Files;
 import java.nio.file.Path;
-import java.util.Map;
-import java.util.Objects;
-import java.util.Scanner;
+import java.util.*;
 
 import static com.mojang.brigadier.builder.LiteralArgumentBuilder.literal;
 import static com.mojang.brigadier.builder.RequiredArgumentBuilder.argument;
 
 public class Sandbox {
-    void main() throws NoSuchFieldException, IllegalAccessException, IOException {
-//        CommandDispatcher<Object> dispatcher = new CommandDispatcher<>();
-//        //var search = literal("search");
-//        //search.then(argument("string", StringArgumentType.string()));
-//        //dispatcher.getRoot().
-//       // dispatcher.getRoot().addChild(argument("string", StringArgumentType.string()).build());
-//        make(dispatcher);
-//        //dispatcher.register(search);
-//        help(dispatcher, new Object());
-        run();
+//    void main() throws NoSuchFieldException, IllegalAccessException, IOException {
+////        CommandDispatcher<Object> dispatcher = new CommandDispatcher<>();
+////        //var search = literal("search");
+////        //search.then(argument("string", StringArgumentType.string()));
+////        //dispatcher.getRoot().
+////       // dispatcher.getRoot().addChild(argument("string", StringArgumentType.string()).build());
+////        make(dispatcher);
+////        //dispatcher.register(search);
+////        help(dispatcher, new Object());
+//        run();
+//    }
+
+private boolean searchMatches(ModsScreen screen, Mod mod, List<SearchArgumentType.Search> searches) {
+    for (SearchArgumentType.Search search : searches) {
+        if (!search.matches(screen, mod)) {
+            return false;
+        }
+    }
+    return true;
+}
+    private boolean matches(ModsScreen screen, Mod mod, List<SearchArgumentType.Search> searches) {
+        if (this.searchMatches(screen, mod, searches)) {
+            return true;
+        }
+        // return true;
+
+        // Allow parent to pass filter if a child passes
+        if (ModMenu.PARENT_MAP.keySet().contains(mod)) {
+            for (Mod child : ModMenu.PARENT_MAP.get(mod)) {
+                if (this.searchMatches(screen, child, searches)) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
-    private <T> void make(CommandDispatcher<T> dispatcher) throws IOException /*throws NoSuchFieldException, IllegalAccessException*/ {
-        Path path = Path.of("../src/main/resources/assets/modmenu/lang/en_us.json"); // THIS NEEDS TO BE GONE TODO TODO
-        JsonObject jsonObject = new Gson().fromJson(Files.readString(path), JsonObject.class);
+    private CommandDispatcher<ModsScreen> make() throws IOException /*throws NoSuchFieldException, IllegalAccessException*/ {
+        CommandDispatcher<ModsScreen> dispatcher = new CommandDispatcher<>(new RootCommandNode<>() {
+            @Override
+            public Command<ModsScreen> getCommand() {
+                return s -> {
+//                    ModSearch search = s.getSource().getSearch();
+//                    search.setMatches(_ -> true);
+                    return 0; // done just so erugh eirh reirie
+                };
+            }
+        });
 //        Field command = CommandNode.class.getDeclaredField("command");
 //        command.setAccessible(true);
 //        command.set(dispatcher.getRoot(), (Command<T>) a -> 0);
 //        dispatcher.getRoot().command = a -> 0;
         // argument("string", StringArgumentType.string())
         //RequiredArgumentBuilder<T, String> argument = RequiredArgumentBuilder.argument("string", StringArgumentType.string());
-        RequiredArgumentBuilder<T, SearchArgumentType.Search> q = null;
+        RequiredArgumentBuilder<ModsScreen, SearchArgumentType.Search> q = null;
         for (int i = 100; i >= 0; i--) {
             int finalI = i;
-            RequiredArgumentBuilder<T, SearchArgumentType.Search> argument1 = RequiredArgumentBuilder.<T, SearchArgumentType.Search>argument("arg" + i, SearchArgumentType.search()).suggests((context, builder) -> {
-                StringReader reader = new StringReader(builder.getInput());
-                reader.setCursor(builder.getStart());
-                if (reader.getRemainingLength() == 0 || reader.peek() != '@') return builder.buildFuture();
-                reader.read(); // yeet
-                var str = reader.getRemaining();
-                if (str.startsWith("'")) reader = new StringReader(str + "'");
-                else if (str.startsWith("\"")) reader = new StringReader(str + "\"");
-
-                String parse = StringArgumentType.string().parse(reader);
-//                System.out.println("needs to match " + parse);
-                for (Mod.Badge value : Mod.Badge.values()) {
-                    String searchKey = value.getSearchKey();
-                    if (searchKey == null) continue;
-                    String translated = jsonObject.getAsJsonPrimitive(searchKey).getAsString();
-                    for (String s : translated.split(" ")) {
-                        if (s.contains(parse)) {
-                            builder.suggest("@" + s);
-                        }
-                    }
-                }
-                return builder.buildFuture();
-            }).executes(a -> {
+            RequiredArgumentBuilder<ModsScreen, SearchArgumentType.Search> argument1 = RequiredArgumentBuilder.<ModsScreen, SearchArgumentType.Search>
+                    argument("arg" + i, SearchArgumentType.search())
+                    .suggests(SearchArgumentType.listSuggestions(i))
+                    .executes(a -> {
+                        ModSearch search = a.getSource().getSearch();
+                        List<SearchArgumentType.Search> searches = new ArrayList<>();
                 for (int j = 0; j <= finalI; j++) {
+
+                    searches.add(SearchArgumentType.getSearch(a, "arg" + j));
                     System.out.println(SearchArgumentType.getSearch(a, "arg" + j));
                 }
+                search.setMatches(mod -> matches(a.getSource(), mod, searches));
 //                System.out.println();
                 return 0;
             });
@@ -96,6 +118,7 @@ public class Sandbox {
 //            System.out.println(argumentArgument.getChildren());
 //        }
         dispatcher.getRoot().addChild(q.build());
+        return dispatcher;
     }
 
     <T> void help(CommandDispatcher<T> dispatcher, T src) {
@@ -109,14 +132,13 @@ public class Sandbox {
         }
     }
 
-    public static CommandDispatcher<Object> DISPATCHER = makey();
-    private static CommandDispatcher<Object> makey() {
-        CommandDispatcher<Object> dispatcher = new CommandDispatcher<>();
+//    public static CommandDispatcher<Object> DISPATCHER = makey();
+    public static CommandDispatcher<ModsScreen> createCommandDispatcher(ModsScreen screen) {
+
         Object source = new Object();
 
         try {
-            new Sandbox().make(dispatcher);
-            return dispatcher;
+            return new Sandbox().make();
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -124,97 +146,97 @@ public class Sandbox {
 
     // UNDER HERE IS THE SLOP THAT I'M USING TO TEST THIS WITHOUT STARTING MC
 
-    private void run() throws IOException {
-        CommandDispatcher<Object> dispatcher = new CommandDispatcher<>();
-        Object source = new Object();
-
-        make(dispatcher);
-
-        Scanner scanner = new Scanner(System.in);
-
-        System.out.println("Brigadier Sandbox");
-        System.out.println("Type a command to execute it.");
-        System.out.println(":complete <input> - Show autocomplete");
-        System.out.println(":help              - Show command usage");
-        System.out.println(":quit              - Exit");
-        System.out.println();
-
-        while (true) {
-            System.out.print("> ");
-
-            if (!scanner.hasNextLine()) {
-                break;
-            }
-
-            String input = scanner.nextLine();
-
-            if (input.equals(":quit")) {
-                break;
-            }
-
-            if (input.equals(":help")) {
-                help(dispatcher, source);
-                continue;
-            }
-
-            if (input.startsWith(":complete ")) {
-                String command = input.substring(10);
-                complete(dispatcher, source, command);
-                continue;
-            }
-
-            if (input.isBlank()) {
-                continue;
-            }
-
-            if (input.startsWith("/")) {
-                input = input.substring(1);
-            }
-
-            execute(dispatcher, source, input);
-        }
-    }
-
-    private <T> void execute(
-            CommandDispatcher<T> dispatcher,
-            T source,
-            String input
-    ) {
-        try {
-            ParseResults<T> result = dispatcher.parse(input, source);
-
-            System.out.println("Parsed nodes: "
-                    + result.getContext().getNodes().size());
-
-            int value = dispatcher.execute(result);
-
-            System.out.println("Result: " + value);
-
-        } catch (Exception e) {
-            System.out.println("Execution failed: " + e.getMessage());
-        }
-    }
-
-    private <T> void complete(
-            CommandDispatcher<T> dispatcher,
-            T source,
-            String input
-    ) {
-        ParseResults<T> result = dispatcher.parse(input, source);
-
-        Suggestions suggestions =
-                dispatcher.getCompletionSuggestions(result).join();
-
-        System.out.println("Input: " + input);
-        System.out.println("Suggestions: " + suggestions.getList().size());
-
-        for (Suggestion suggestion : suggestions.getList()) {
-            System.out.println("  " + suggestion.getText()
-                    + "  (range: " + suggestion.getRange() + ")");
-        }
-
-        if (suggestions.isEmpty()) {
-            System.out.println("  No suggestions.");
-        }
-    }
+//    private void run() throws IOException {
+//        CommandDispatcher<Object> dispatcher = new CommandDispatcher<>();
+//        Object source = new Object();
+//
+//        make(dispatcher);
+//
+//        Scanner scanner = new Scanner(System.in);
+//
+//        System.out.println("Brigadier Sandbox");
+//        System.out.println("Type a command to execute it.");
+//        System.out.println(":complete <input> - Show autocomplete");
+//        System.out.println(":help              - Show command usage");
+//        System.out.println(":quit              - Exit");
+//        System.out.println();
+//
+//        while (true) {
+//            System.out.print("> ");
+//
+//            if (!scanner.hasNextLine()) {
+//                break;
+//            }
+//
+//            String input = scanner.nextLine();
+//
+//            if (input.equals(":quit")) {
+//                break;
+//            }
+//
+//            if (input.equals(":help")) {
+//                help(dispatcher, source);
+//                continue;
+//            }
+//
+//            if (input.startsWith(":complete ")) {
+//                String command = input.substring(10);
+//                complete(dispatcher, source, command);
+//                continue;
+//            }
+//
+//            if (input.isBlank()) {
+//                continue;
+//            }
+//
+//            if (input.startsWith("/")) {
+//                input = input.substring(1);
+//            }
+//
+//            execute(dispatcher, source, input);
+//        }
+//    }
+//
+//    private <T> void execute(
+//            CommandDispatcher<T> dispatcher,
+//            T source,
+//            String input
+//    ) {
+//        try {
+//            ParseResults<T> result = dispatcher.parse(input, source);
+//
+//            System.out.println("Parsed nodes: "
+//                    + result.getContext().getNodes().size());
+//
+//            int value = dispatcher.execute(result);
+//
+//            System.out.println("Result: " + value);
+//
+//        } catch (Exception e) {
+//            System.out.println("Execution failed: " + e.getMessage());
+//        }
+//    }
+//
+//    private <T> void complete(
+//            CommandDispatcher<T> dispatcher,
+//            T source,
+//            String input
+//    ) {
+//        ParseResults<T> result = dispatcher.parse(input, source);
+//
+//        Suggestions suggestions =
+//                dispatcher.getCompletionSuggestions(result).join();
+//
+//        System.out.println("Input: " + input);
+//        System.out.println("Suggestions: " + suggestions.getList().size());
+//
+//        for (Suggestion suggestion : suggestions.getList()) {
+//            System.out.println("  " + suggestion.getText()
+//                    + "  (range: " + suggestion.getRange() + ")");
+//        }
+//
+//        if (suggestions.isEmpty()) {
+//            System.out.println("  No suggestions.");
+//        }
+//    }
 }
