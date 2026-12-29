@@ -20,7 +20,7 @@ import java.util.Locale;
 import java.util.function.BiPredicate;
 
 public class SearchArgumentType implements ArgumentType<SearchArgumentType.Search> {
-    public static final char TAG_CHARACTER = '#';
+    public static final char TAG_CHARACTER = '@';
     public static final String TAG_STRING = TAG_CHARACTER + ""; // This gets resolved to a constant at compile time
     public static SearchArgumentType search() {
         return new SearchArgumentType();
