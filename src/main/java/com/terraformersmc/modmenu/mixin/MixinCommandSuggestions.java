@@ -10,9 +10,11 @@ import com.llamalad7.mixinextras.sugar.ref.LocalBooleanRef;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.ParseResults;
 import com.mojang.brigadier.StringReader;
+import com.mojang.brigadier.context.ParsedArgument;
 import com.mojang.brigadier.context.SuggestionContext;
 import com.mojang.brigadier.tree.CommandNode;
 import com.terraformersmc.modmenu.gui.ModsScreen;
+import com.terraformersmc.modmenu.util.mod.search.brigadier.SearchArgumentType;
 import com.terraformersmc.modmenu.util.mod.search.brigadier.SearchCommandSuggestions;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.CommandSuggestions;
@@ -21,6 +23,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.multiplayer.ClientSuggestionProvider;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.network.chat.Style;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -30,6 +33,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+import java.util.List;
 import java.util.Map;
 
 @Mixin(CommandSuggestions.class)
@@ -157,6 +161,18 @@ public class MixinCommandSuggestions {
     <S> ParseResults<S> updateCommandInfo2(CommandDispatcher<S> instance, StringReader command, S source, Operation<ParseResults<S>> original) {
         if (!isSearchCommandSuggestions()) return original.call(instance, command, source);
         return original.call(instance, command, screen);
+    }
+//parts.add(FormattedCharSequence.forward(text.substring(start, end), ARGUMENT_STYLES.get(nextColor)));
+    @Definition(id = "ARGUMENT_STYLES", field = "Lnet/minecraft/client/gui/components/CommandSuggestions;ARGUMENT_STYLES:Ljava/util/List;")
+    @Definition(id = "get", method = "Ljava/util/List;get(I)Ljava/lang/Object;")
+    @Definition(id = "nextColor", local = @Local(type = int.class, name = "nextColor"))
+    @Expression("@(ARGUMENT_STYLES.get(nextColor))")
+    @WrapOperation(method = "formatText", at = @At("MIXINEXTRAS:EXPRESSION"))
+    private static <E> E injectCustomColors(List<E> instance, int i, Operation<E> original, @Local(name = "argument") ParsedArgument<ClientSuggestionProvider, ?> argument) {
+        if (argument.getResult() instanceof SearchArgumentType.Search search) {
+            return (E) Style.EMPTY.withColor(search.getColor());
+        }
+        return original.call(instance, i);
     }
     
     private @Unique boolean isSearchCommandSuggestions() {

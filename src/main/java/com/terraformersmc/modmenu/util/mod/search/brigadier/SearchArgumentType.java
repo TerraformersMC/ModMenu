@@ -13,6 +13,8 @@ import com.terraformersmc.modmenu.util.mod.search.term.ContentSearchTerm;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.commands.arguments.item.ItemArgument;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextColor;
+import org.jspecify.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -30,8 +32,10 @@ public class SearchArgumentType implements ArgumentType<SearchArgumentType.Searc
 
     }
 
-    record TagSearchType(String search, BiPredicate<ModsScreen, Mod> matches) {}
+    record TagSearchType(String search, BiPredicate<ModsScreen, Mod> matches, @Nullable TextColor color) {}
 
+    private static final TextColor CONFIGURABLE_COLOR = TextColor.fromRgb(0x65bbd8);
+    private static final TextColor HAS_UPDATE_COLOR = TextColor.fromRgb(0xaad865);
     // there is no need to cache this
     private static List<TagSearchType> collectAllTags() {
         List<TagSearchType> searchKeys = new ArrayList<>();
@@ -39,16 +43,16 @@ public class SearchArgumentType implements ArgumentType<SearchArgumentType.Searc
             String searchKey = badge.getSearchKey();
             if (searchKey == null) continue;
             for (String s : I18n.get(searchKey).split(" ")) {
-                searchKeys.add(new TagSearchType(s, (_, mod) -> mod.getBadges().contains(badge)));
+                searchKeys.add(new TagSearchType(s, (_, mod) -> mod.getBadges().contains(badge), badge.getSearchColor()));
             }
         }
 
         for (String s : I18n.get("modmenu.searchTerms.configurable").split(" ")) {
-            searchKeys.add(new TagSearchType(s, (screen, mod) -> screen.getModHasConfigScreen(mod.getId())));
+            searchKeys.add(new TagSearchType(s, (screen, mod) -> screen.getModHasConfigScreen(mod.getId()), CONFIGURABLE_COLOR));
         }
 
         for (String s : I18n.get("modmenu.searchTerms.hasUpdate").split(" ")) {
-            searchKeys.add(new TagSearchType(s, (_, mod) -> mod.hasUpdate()));
+            searchKeys.add(new TagSearchType(s, (_, mod) -> mod.hasUpdate(), HAS_UPDATE_COLOR));
         }
 
         return searchKeys;
@@ -109,6 +113,7 @@ public class SearchArgumentType implements ArgumentType<SearchArgumentType.Searc
 
     public sealed interface Search {
         boolean matches(ModsScreen screen, Mod mod);
+        @Nullable TextColor getColor();
     }
     public record StringSearch(String content) implements Search {
         @Override
@@ -135,11 +140,20 @@ public class SearchArgumentType implements ArgumentType<SearchArgumentType.Searc
                     .map(s -> s.toLowerCase(Locale.ROOT))
                     .anyMatch(s -> s.contains(query));
         }
+
+        @Override
+        public @Nullable TextColor getColor() {
+            return null;
+        }
     }
     public record TagSearch(String tag) implements Search {
         @Override
         public boolean matches(ModsScreen screen, Mod mod) {
             return collectAllTags().stream().filter(a -> a.search().equals(tag)).findAny().map(searchType -> searchType.matches().test(screen, mod)).orElse(false);
+        }
+
+        public @Nullable TextColor getColor() {
+            return collectAllTags().stream().filter(a -> a.search().equals(tag)).findAny().map(TagSearchType::color).orElse(null);
         }
     }
 }
