@@ -20,6 +20,8 @@ import java.util.Locale;
 import java.util.function.BiPredicate;
 
 public class SearchArgumentType implements ArgumentType<SearchArgumentType.Search> {
+    public static final char TAG_CHARACTER = '@';
+    public static final String TAG_STRING = TAG_CHARACTER + ""; // This gets resolved to a constant at compile time
     public static SearchArgumentType search() {
         return new SearchArgumentType();
     }
@@ -55,7 +57,7 @@ public class SearchArgumentType implements ArgumentType<SearchArgumentType.Searc
         return (_, builder) -> {
             StringReader reader = new StringReader(builder.getInput());
             reader.setCursor(builder.getStart());
-            if (reader.getRemainingLength() == 0 || reader.peek() != '@') return builder.buildFuture();
+            if (reader.getRemainingLength() == 0 || reader.peek() != TAG_CHARACTER) return builder.buildFuture();
             reader.read();
             var str = reader.getRemaining();
             if (str.startsWith("'")) reader = new StringReader(str + "'");
@@ -65,7 +67,7 @@ public class SearchArgumentType implements ArgumentType<SearchArgumentType.Searc
 
             for (TagSearchType value : collectAllTags()) {
                 if (value.search().contains(parse)) {
-                    builder.suggest("@" + value.search());
+                    builder.suggest(TAG_CHARACTER + value.search());
                 }
             }
             return builder.buildFuture();
@@ -78,12 +80,12 @@ public class SearchArgumentType implements ArgumentType<SearchArgumentType.Searc
 
     @Override
     public Search parse(StringReader reader) throws CommandSyntaxException {
-        if (reader.peek() == '@') {
+        if (reader.peek() == TAG_CHARACTER) {
             reader.read();
             List<TagSearchType> tagSearchTypes = collectAllTags();
             String name = StringArgumentType.string().parse(reader);
             if (tagSearchTypes.stream().noneMatch(a -> a.search().equals(name))) {
-                throw ERROR_UNKNOWN_ITEM.createWithContext(reader, "@"+ name);
+                throw ERROR_UNKNOWN_ITEM.createWithContext(reader, TAG_CHARACTER + name);
             }
             return new TagSearch(name);
         }

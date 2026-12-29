@@ -17,6 +17,7 @@ import com.terraformersmc.modmenu.util.TranslationUtil;
 import com.terraformersmc.modmenu.util.mod.Mod;
 import com.terraformersmc.modmenu.util.mod.ModBadgeRenderer;
 import com.terraformersmc.modmenu.util.mod.search.ModSearch;
+import com.terraformersmc.modmenu.util.mod.search.SearchArgumentType;
 import com.terraformersmc.modmenu.util.mod.search.SearchCommand;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
@@ -138,7 +139,7 @@ public class ModsScreen extends Screen {
                 ModMenuScreenTexts.SEARCH
         );
         searchBox.setMaxLength(256);
-        searchBox.setHint(Component.literal("@"));
+        searchBox.setHint(Component.literal(SearchArgumentType.TAG_STRING));
 
 
         this.commandSuggestions = new SearchCommandSuggestions(this.minecraft, this, this.searchBox, this.font, true, true, 0, 7, false, 0xd0000000);
