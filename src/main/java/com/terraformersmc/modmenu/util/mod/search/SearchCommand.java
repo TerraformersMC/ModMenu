@@ -5,6 +5,7 @@ import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.builder.RequiredArgumentBuilder;
 import com.mojang.brigadier.tree.RootCommandNode;
 import com.terraformersmc.modmenu.ModMenu;
+import com.terraformersmc.modmenu.config.ModMenuConfig;
 import com.terraformersmc.modmenu.gui.ModsScreen;
 import com.terraformersmc.modmenu.util.mod.Mod;
 
@@ -14,14 +15,21 @@ import java.util.List;
 public class SearchCommand {
 
     private static boolean searchMatches(ModsScreen screen, Mod mod, List<SearchArgumentType.Search> searches) {
-    for (SearchArgumentType.Search search : searches) {
-        if (!search.matches(screen, mod)) {
+        for (SearchArgumentType.Search search : searches) {
+            if (!search.matches(screen, mod)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
+    private static boolean matches(ModsScreen screen, Mod mod, List<SearchArgumentType.Search> searches) {
+        if (
+            mod.isHidden() ||
+            ModMenuConfig.SHOW_LIBRARIES.getValue().hideMod(mod, ModMenu.hasConfigScreen(mod.getId()))
+        ) {
             return false;
         }
-    }
-    return true;
-}
-    private static boolean matches(ModsScreen screen, Mod mod, List<SearchArgumentType.Search> searches) {
         if (searchMatches(screen, mod, searches)) {
             return true;
         }
@@ -29,6 +37,12 @@ public class SearchCommand {
         // Allow parent to pass filter if a child passes
         if (ModMenu.PARENT_MAP.keySet().contains(mod)) {
             for (Mod child : ModMenu.PARENT_MAP.get(mod)) {
+                if (
+                    child.isHidden() ||
+                    ModMenuConfig.SHOW_LIBRARIES.getValue().hideMod(child, ModMenu.hasConfigScreen(child.getId()))
+                ) {
+                    continue;
+                }
                 if (searchMatches(screen, child, searches)) {
                     return true;
                 }
