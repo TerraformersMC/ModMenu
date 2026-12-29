@@ -46,15 +46,6 @@ public class MixinCommandSuggestions {
     @Final
     private Screen screen;
 
-//    @WrapMethod(method = "fillNodeUsage")
-//    List<FormattedCharSequence> a(SuggestionContext<ClientSuggestionProvider> suggestionContext, Style usageFormat, Operation<List<FormattedCharSequence>> original) {
-//        try {
-//            return original.call(suggestionContext, usageFormat);
-//        } catch (Throwable t) {
-//            t.printStackTrace();
-//            throw t;
-//        }
-//    }
     @Definition(id = "minecraft", field = "Lnet/minecraft/client/gui/components/CommandSuggestions;minecraft:Lnet/minecraft/client/Minecraft;")
     @Definition(id = "player", field = "Lnet/minecraft/client/Minecraft;player:Lnet/minecraft/client/player/LocalPlayer;")
     @Definition(id = "connection", field = "Lnet/minecraft/client/player/LocalPlayer;connection:Lnet/minecraft/client/multiplayer/ClientPacketListener;")
@@ -130,15 +121,23 @@ public class MixinCommandSuggestions {
     @Definition(id = "clamp", method = "Lnet/minecraft/util/Mth;clamp(III)I")
     @Expression("clamp(?, ?, @(?))")
     @ModifyExpressionValue(method = "updateUsageInfo", at = @At("MIXINEXTRAS:EXPRESSION"))
-    int updateUsageInfo(int original) {
+    private int updateUsageInfo(int original) {
         if (!isSearchCommandSuggestions()) return original;
         return Integer.MAX_VALUE;
+    }
+
+    @Definition(id = "startsWithSlash", local = @Local(type = boolean.class, name = "startsWithSlash"))
+    @Expression("startsWithSlash = ?")
+    @Inject(method = "updateCommandInfo", at = @At(value = "MIXINEXTRAS:EXPRESSION", shift = At.Shift.AFTER))
+    private void startsWithSlash(CallbackInfo ci, @Local(name = "startsWithSlash") LocalBooleanRef startsWithSlash) {
+        if (!isSearchCommandSuggestions()) return;
+        startsWithSlash.set(false);
     }
 
     @Definition(id = "isCommand", local = @Local(type = boolean.class, name = "isCommand"))
     @Expression("isCommand = ?")
     @Inject(method = "updateCommandInfo", at = @At(value = "MIXINEXTRAS:EXPRESSION", shift = At.Shift.AFTER))
-    void setIsCommand(CallbackInfo ci, @Local(name = "command") String command, @Local(name = "isCommand") LocalBooleanRef isCommand) {
+    private void setIsCommand(CallbackInfo ci, @Local(name = "command") String command, @Local(name = "isCommand") LocalBooleanRef isCommand) {
         if (!isSearchCommandSuggestions()) return;
         isCommand.set(isCommand.get() && !command.isBlank());
     }
@@ -149,7 +148,7 @@ public class MixinCommandSuggestions {
     @Definition(id = "getCommands", method = "Lnet/minecraft/client/multiplayer/ClientPacketListener;getCommands()Lcom/mojang/brigadier/CommandDispatcher;")
     @Expression("this.minecraft.player.connection.getCommands()")
     @WrapOperation(method = "updateCommandInfo", at = @At("MIXINEXTRAS:EXPRESSION"))
-    CommandDispatcher<ModsScreen> updateCommandInfo(ClientPacketListener instance, Operation<CommandDispatcher<ModsScreen>> original) {
+    private CommandDispatcher<ModsScreen> updateCommandInfo(ClientPacketListener instance, Operation<CommandDispatcher<ModsScreen>> original) {
         if (!isSearchCommandSuggestions()) return original.call(instance);
         return ((ModsScreen) this.screen).dispatcher;
     }
@@ -158,7 +157,7 @@ public class MixinCommandSuggestions {
     @Definition(id = "parse", method = "Lcom/mojang/brigadier/CommandDispatcher;parse(Lcom/mojang/brigadier/StringReader;Ljava/lang/Object;)Lcom/mojang/brigadier/ParseResults;")
     @Expression("commands.parse(?, ?)")
     @WrapOperation(method = "updateCommandInfo", at = @At("MIXINEXTRAS:EXPRESSION"))
-    <S> ParseResults<S> updateCommandInfo2(CommandDispatcher<S> instance, StringReader command, S source, Operation<ParseResults<S>> original) {
+    private <S> ParseResults<S> updateCommandInfo2(CommandDispatcher<S> instance, StringReader command, S source, Operation<ParseResults<S>> original) {
         if (!isSearchCommandSuggestions()) return original.call(instance, command, source);
         return original.call(instance, command, screen);
     }
