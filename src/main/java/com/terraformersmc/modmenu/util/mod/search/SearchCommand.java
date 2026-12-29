@@ -73,7 +73,6 @@ public class SearchCommand {
                         List<SearchArgumentType.Search> searches = new ArrayList<>();
                 for (int j = 0; j <= finalI; j++) {
                     searches.add(SearchArgumentType.getSearch(a, "arg" + j));
-                    System.out.println(SearchArgumentType.getSearch(a, "arg" + j));
                 }
                 search.setMatches(mod -> matches(a.getSource(), mod, searches));
                 return 0;
