@@ -508,9 +508,6 @@ public class ModsScreen extends Screen {
             }
         }
 
-        int x = 5;
-        int y = searchBox.getY() + searchBox.getHeight() + 3;
-
         if (!this.searchBox.getValue().isEmpty() && searchBox.isFocused()) this.commandSuggestions.extractRenderState(drawContext, mouseX, mouseY);
     }
 
