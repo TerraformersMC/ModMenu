@@ -12,7 +12,7 @@ import com.terraformersmc.modmenu.util.mod.search.ModSearch;
 import java.util.ArrayList;
 import java.util.List;
 
-public class Sandbox {
+public class SearchCommand {
 
     private static boolean searchMatches(ModsScreen screen, Mod mod, List<SearchArgumentType.Search> searches) {
     for (SearchArgumentType.Search search : searches) {

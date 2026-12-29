@@ -4,7 +4,6 @@ import com.google.common.base.Joiner;
 import com.mojang.blaze3d.Blaze3D;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import com.mojang.brigadier.suggestion.Suggestion;
 import com.terraformersmc.modmenu.ModMenu;
 import com.terraformersmc.modmenu.config.ModMenuConfig;
 import com.terraformersmc.modmenu.config.ModMenuConfigManager;
@@ -17,7 +16,7 @@ import com.terraformersmc.modmenu.util.TranslationUtil;
 import com.terraformersmc.modmenu.util.mod.Mod;
 import com.terraformersmc.modmenu.util.mod.ModBadgeRenderer;
 import com.terraformersmc.modmenu.util.mod.search.ModSearch;
-import com.terraformersmc.modmenu.util.mod.search.brigadier.Sandbox;
+import com.terraformersmc.modmenu.util.mod.search.brigadier.SearchCommand;
 import com.terraformersmc.modmenu.util.mod.search.brigadier.SearchCommandSuggestions;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
@@ -77,7 +76,7 @@ public class ModsScreen extends Screen {
     private int filtersWidth;
     private int searchRowWidth;
     public final Set<String> showModChildren = new HashSet<>();
-    public final @Nullable CommandDispatcher<ModsScreen> dispatcher = Sandbox.createCommandDispatcher();
+    public final @Nullable CommandDispatcher<ModsScreen> dispatcher = SearchCommand.createCommandDispatcher();
 
     private @Nullable EditBox searchBox;
     private @Nullable ModSearch search;
