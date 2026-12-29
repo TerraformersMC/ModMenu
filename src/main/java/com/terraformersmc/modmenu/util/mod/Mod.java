@@ -166,7 +166,7 @@ public interface Mod {
                 "modmenu.searchTerms.modpack",
                 0xFF7a2b7c,
                 0xFF510d54,
-                0xFF7a93b8,
+                0xFF00ab6b,
                 null
         ),
         MINECRAFT(
