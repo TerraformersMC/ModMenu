@@ -172,13 +172,12 @@ public class ModListWidget extends ObjectSelectionList<ModListEntry> implements 
             mods = new ArrayList<>(mods);
         }
 
-        if (this.mods == null) {
-            this.mods = new ArrayList<>();
-            this.mods.addAll(mods);
-            this.mods.sort(ModMenuConfig.SORTING.getValue().getComparator());
-        }
 
-        List<Mod> matched = this.parent.getSearch().getResults(mods);
+        this.mods = new ArrayList<>();
+        this.mods.addAll(mods);
+        this.mods.sort(ModMenuConfig.SORTING.getValue().getComparator());
+
+        List<Mod> matched = this.parent.getSearch().getResults(this.mods);
 
         for (Mod mod : matched) {
             String modId = mod.getId();
