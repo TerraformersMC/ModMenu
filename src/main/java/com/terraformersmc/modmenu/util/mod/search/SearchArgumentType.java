@@ -60,14 +60,32 @@ public class SearchArgumentType implements ArgumentType<SearchArgumentType.Searc
             if (reader.getRemainingLength() == 0 || reader.peek() != TAG_CHARACTER) return builder.buildFuture();
             reader.read();
             var str = reader.getRemaining();
-            if (str.startsWith("'")) reader = new StringReader(str + "'");
-            else if (str.startsWith("\"")) reader = new StringReader(str + "\"");
+            char quote = '"';
+            if (str.startsWith("'")) {
+                quote = '\'';
+                reader = new StringReader(str + "'");
+            } else if (str.startsWith("\"")) {
+                reader = new StringReader(str + "\"");
+            }
 
             String parse = StringArgumentType.string().parse(reader);
 
             for (TagSearchType value : collectAllTags()) {
                 if (value.search().contains(parse)) {
-                    builder.suggest(TAG_CHARACTER + value.search());
+                    boolean useQuotes = false;
+                    for (char c : value.search().toCharArray()) {
+                        if (!StringReader.isAllowedInUnquotedString(c)) {
+                            useQuotes = true;
+                            break;
+                        }
+                    }
+                    String formattedSearch;
+                    if (useQuotes) {
+                        formattedSearch = quote + value.search().replace("\\", "\\\\").replace(quote + "", "\\" + quote) + quote;
+                    } else {
+                        formattedSearch = value.search();
+                    }
+                    builder.suggest(TAG_CHARACTER + formattedSearch);
                 }
             }
             return builder.buildFuture();
