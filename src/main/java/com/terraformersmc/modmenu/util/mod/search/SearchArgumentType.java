@@ -111,7 +111,7 @@ public class SearchArgumentType implements ArgumentType<SearchArgumentType.Searc
             String modTranslatedName = mod.getTranslatedName().toLowerCase(Locale.ROOT);
             String modId = mod.getId().toLowerCase(Locale.ROOT);
             String modDescription = mod.getDescription().toLowerCase(Locale.ROOT);
-            String modTranslatedDescription = mod.getDescription().toLowerCase(Locale.ROOT);
+            String modTranslatedDescription = mod.getTranslatedDescription().toLowerCase(Locale.ROOT);
             String modSummary = mod.getSummary().toLowerCase(Locale.ROOT);
 
             return modName.contains(content) // Search mod name
