@@ -24,7 +24,12 @@ import net.fabricmc.loader.api.metadata.ModOrigin;
 import net.minecraft.SharedConstants;
 import net.minecraft.client.gui.ComponentPath;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.components.*;
+import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.EditBox;
+import net.minecraft.client.gui.components.SpriteIconButton;
+import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.components.toasts.SystemToast;
 import net.minecraft.client.gui.screens.ConfirmLinkScreen;
 import net.minecraft.client.gui.screens.ConfirmScreen;
@@ -76,7 +81,7 @@ public class ModsScreen extends Screen {
     private int filtersWidth;
     private int searchRowWidth;
     public final Set<String> showModChildren = new HashSet<>();
-    public final @Nullable CommandDispatcher<ModsScreen> dispatcher = SearchCommand.createCommandDispatcher();
+    public final CommandDispatcher<ModsScreen> dispatcher = SearchCommand.createCommandDispatcher();
 
     private @Nullable EditBox searchBox;
     private @Nullable ModSearch search;
@@ -134,22 +139,15 @@ public class ModsScreen extends Screen {
         );
         searchBox.setHint(Component.literal("@"));
 
+
+        this.commandSuggestions = new SearchCommandSuggestions(this.minecraft, this, this.searchBox, this.font, true, true, 0, 7, false, 0xd0000000);
+        this.commandSuggestions.setAllowSuggestions(false);
+        this.commandSuggestions.updateCommandInfo();
         this.search = new ModSearch();
-        searchBox.setResponder(val -> {
-            boolean empty = val.isEmpty();
-            this.commandSuggestions.setAllowSuggestions(!empty);
-            this.commandSuggestions.updateCommandInfo();
-            try {
-                if (empty) {
-                    getSearch().setMatches(_ -> true);
-                } else {
-                    this.dispatcher.execute(val, this);
-                }
-                this.modList.refreshEntries(false);
-            } catch (CommandSyntaxException e) {
-                e.printStackTrace();
-            }
-        });
+
+        this.onSearchUpdate(searchBox.getValue());
+
+        searchBox.setResponder(this::onSearchUpdate);
 
         // Filters button
         Component sortingText = ModMenuConfig.SORTING.getButtonText();
@@ -307,12 +305,23 @@ public class ModsScreen extends Screen {
         this.addRenderableWidget(modsFolderButton);
         this.addRenderableWidget(doneButton);
 
-        this.commandSuggestions = new SearchCommandSuggestions(this.minecraft, this, this.searchBox, this.font, true, true, 0, 7, false, 0xd0000000);
-        this.commandSuggestions.setAllowSuggestions(false);
-        this.commandSuggestions.updateCommandInfo();
-
         this.init = true;
         this.keepFilterOptionsShown = true;
+    }
+
+    private void onSearchUpdate(String val) {
+        try {
+            boolean empty = val.isEmpty();
+            this.commandSuggestions.setAllowSuggestions(!empty);
+            this.commandSuggestions.updateCommandInfo();
+            if (empty) {
+                getSearch().setMatches(_ -> true);
+            } else {
+                this.dispatcher.execute(val, this);
+            }
+        } catch (CommandSyntaxException e) {
+            e.printStackTrace();
+        }
     }
 
     @Override
