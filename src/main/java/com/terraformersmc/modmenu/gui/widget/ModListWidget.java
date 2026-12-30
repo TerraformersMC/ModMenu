@@ -8,7 +8,6 @@ import com.terraformersmc.modmenu.gui.widget.entries.IndependentEntry;
 import com.terraformersmc.modmenu.gui.widget.entries.ModListEntry;
 import com.terraformersmc.modmenu.gui.widget.entries.ParentEntry;
 import com.terraformersmc.modmenu.util.mod.Mod;
-import com.terraformersmc.modmenu.util.mod.ModSearch;
 import com.terraformersmc.modmenu.util.mod.fabric.FabricIconHandler;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 
@@ -140,20 +139,13 @@ public class ModListWidget extends ObjectSelectionList<ModListEntry> implements 
     }
 
     public void finalizeInit() {
-        filter(parent.getSearchInput(), true, true);
+        refreshEntries(true);
         if (restoreScrollY != null) {
             setScrollAmount(restoreScrollY);
             restoreScrollY = null;
         }
     }
 
-    public void reloadFilters() {
-        filter(parent.getSearchInput(), true, false);
-    }
-
-    public void filter(String searchTerm, boolean refresh) {
-        filter(searchTerm, refresh, true);
-    }
 
     private boolean hasVisibleChildMods(Mod parent) {
         List<Mod> children = ModMenu.PARENT_MAP.get(parent);
@@ -161,7 +153,11 @@ public class ModListWidget extends ObjectSelectionList<ModListEntry> implements 
         return !children.stream().allMatch(child -> child.isHidden() || libraryVisibility.hideMod(child, this.parent.getModHasConfigScreen(child.getId())));
     }
 
-    public void filter(String searchTerm, boolean refresh, boolean reposition) {
+    public void refreshEntries() {
+        refreshEntries(true);
+    }
+
+    public void refreshEntries(boolean reposition) {
         this.clearEntries();
         addedMods.clear();
         Collection<Mod> mods = ModMenu.MODS.values().stream().filter(mod -> {
@@ -176,13 +172,14 @@ public class ModListWidget extends ObjectSelectionList<ModListEntry> implements 
             mods = new ArrayList<>(mods);
         }
 
-        if (this.mods == null || refresh) {
-            this.mods = new ArrayList<>();
-            this.mods.addAll(mods);
-            this.mods.sort(ModMenuConfig.SORTING.getValue().getComparator());
-        }
 
-        for (Mod mod : ModSearch.search(parent, searchTerm, this.mods)) {
+        this.mods = new ArrayList<>();
+        this.mods.addAll(mods);
+        this.mods.sort(ModMenuConfig.SORTING.getValue().getComparator());
+
+        List<Mod> matched = this.parent.getSearch().getResults(this.mods);
+
+        for (Mod mod : matched) {
             String modId = mod.getId();
 
             //Hide parent lib mods when the config is set to hide
@@ -195,11 +192,14 @@ public class ModListWidget extends ObjectSelectionList<ModListEntry> implements 
                     //Add parent mods when not searching
                     List<Mod> children = ModMenu.PARENT_MAP.get(mod);
                     children.sort(ModMenuConfig.SORTING.getValue().getComparator());
-                    ParentEntry parent = new ParentEntry(mod, children, this);
+
+                    //Get valid children
+                    List<Mod> validChildren = children.stream().filter(matched::contains).toList();
+
+                    ParentEntry parent = new ParentEntry(mod, children, validChildren.size(), this);
                     this.addEntry(parent);
                     //Add children if they are meant to be shown
                     if (this.parent.showModChildren.contains(modId)) {
-                        List<Mod> validChildren = ModSearch.search(this.parent, searchTerm, children);
                         for (Mod child : validChildren) {
                             //Hide child lib mods when the config is set to hide
                             if (ModMenuConfig.SHOW_LIBRARIES.getValue().hideMod(child, this.parent.getModHasConfigScreen(child.getId()))) {

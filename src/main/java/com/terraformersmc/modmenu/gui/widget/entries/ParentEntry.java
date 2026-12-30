@@ -4,7 +4,6 @@ import com.terraformersmc.modmenu.ModMenu;
 import com.terraformersmc.modmenu.config.ModMenuConfig;
 import com.terraformersmc.modmenu.gui.widget.ModListWidget;
 import com.terraformersmc.modmenu.util.mod.Mod;
-import com.terraformersmc.modmenu.util.mod.ModSearch;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.input.KeyEvent;
@@ -22,11 +21,13 @@ import java.util.Objects;
 public class ParentEntry extends ModListEntry {
     private static final Identifier PARENT_MOD_TEXTURE = Identifier.fromNamespaceAndPath(ModMenu.MOD_ID, "textures/gui/parent_mod.png");
     protected List<Mod> children;
+    protected int shownChildren;
     protected ModListWidget list;
 
-    public ParentEntry(Mod parent, List<Mod> children, ModListWidget list) {
+    public ParentEntry(Mod parent, List<Mod> children, int shownChildren, ModListWidget list) {
         super(parent, list);
         this.children = children;
+        this.shownChildren = shownChildren;
         this.list = list;
     }
 
@@ -44,7 +45,6 @@ public class ParentEntry extends ModListEntry {
         int y = this.getContentY() + this.getYOffset();
         int childrenBadgeHeight = font.lineHeight;
         int childrenBadgeWidth = font.lineHeight;
-        int shownChildren = ModSearch.search(list.getParent(), list.getParent().getSearchInput(), getChildren()).size();
         Component str = shownChildren == children.size() ?
                 Component.literal(String.valueOf(shownChildren)) :
                 Component.literal(shownChildren + "/" + children.size());
@@ -145,7 +145,7 @@ public class ParentEntry extends ModListEntry {
             list.getParent().showModChildren.add(id);
         }
 
-        list.filter(list.getParent().getSearchInput(), false, false);
+        list.refreshEntries(false);
     }
 
     @Override
@@ -158,19 +158,19 @@ public class ParentEntry extends ModListEntry {
                 list.getParent().showModChildren.add(modId);
             }
 
-            list.filter(list.getParent().getSearchInput(), false);
+            list.refreshEntries();
             return true;
         } else if (input.isLeft()) {
             if (list.getParent().showModChildren.contains(modId)) {
                 list.getParent().showModChildren.remove(modId);
-                list.filter(list.getParent().getSearchInput(), false);
+                list.refreshEntries();
             }
 
             return true;
         } else if (input.isRight()) {
             if (!list.getParent().showModChildren.contains(modId)) {
                 list.getParent().showModChildren.add(modId);
-                list.filter(list.getParent().getSearchInput(), false);
+                list.refreshEntries();
                 return true;
             } else {
                 return list.keyPressed(new KeyEvent(SDLScancode.SDL_SCANCODE_DOWN, 0, 0));

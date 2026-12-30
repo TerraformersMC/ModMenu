@@ -2,34 +2,42 @@ package com.terraformersmc.modmenu.gui;
 
 import com.google.common.base.Joiner;
 import com.mojang.blaze3d.Blaze3D;
+import com.mojang.brigadier.CommandDispatcher;
+import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.terraformersmc.modmenu.ModMenu;
 import com.terraformersmc.modmenu.config.ModMenuConfig;
 import com.terraformersmc.modmenu.config.ModMenuConfigManager;
 import com.terraformersmc.modmenu.gui.widget.DescriptionListWidget;
 import com.terraformersmc.modmenu.gui.widget.ModListWidget;
+import com.terraformersmc.modmenu.gui.widget.SearchCommandSuggestions;
 import com.terraformersmc.modmenu.gui.widget.entries.ModListEntry;
 import com.terraformersmc.modmenu.util.DrawingUtil;
 import com.terraformersmc.modmenu.util.ModMenuScreenTexts;
 import com.terraformersmc.modmenu.util.TranslationUtil;
 import com.terraformersmc.modmenu.util.mod.Mod;
 import com.terraformersmc.modmenu.util.mod.ModBadgeRenderer;
+import com.terraformersmc.modmenu.util.mod.search.ModSearch;
+import com.terraformersmc.modmenu.util.mod.search.SearchArgumentType;
+import com.terraformersmc.modmenu.util.mod.search.SearchCommand;
 import net.fabricmc.loader.api.FabricLoader;
 import net.fabricmc.loader.api.ModContainer;
 import net.fabricmc.loader.api.metadata.ModOrigin;
 import net.minecraft.SharedConstants;
+import net.minecraft.client.gui.ComponentPath;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
+import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.components.SpriteIconButton;
-import net.minecraft.client.gui.components.WidgetSprites;
-import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
+import net.minecraft.client.gui.components.WidgetSprites;
 import net.minecraft.client.gui.components.toasts.SystemToast;
 import net.minecraft.client.gui.screens.ConfirmLinkScreen;
 import net.minecraft.client.gui.screens.ConfirmScreen;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
+import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.locale.Language;
@@ -74,8 +82,10 @@ public class ModsScreen extends Screen {
     private int filtersWidth;
     private int searchRowWidth;
     public final Set<String> showModChildren = new HashSet<>();
+    public final CommandDispatcher<ModsScreen> dispatcher = SearchCommand.createCommandDispatcher();
 
     private @Nullable EditBox searchBox;
+    private @Nullable ModSearch search;
     private @Nullable SpriteIconButton filtersButton;
     private @Nullable AbstractWidget sortingButton;
     private @Nullable AbstractWidget librariesButton;
@@ -84,6 +94,7 @@ public class ModsScreen extends Screen {
     private @Nullable AbstractWidget websiteButton;
     private @Nullable AbstractWidget issuesButton;
     private @Nullable DescriptionListWidget descriptionListWidget;
+    private @Nullable SearchCommandSuggestions commandSuggestions;
 
     public final Map<String, Boolean> modHasConfigScreen = new HashMap<>();
     public final Map<String, Throwable> modScreenErrors = new HashMap<>();
@@ -127,10 +138,18 @@ public class ModsScreen extends Screen {
                 this.searchBox,
                 ModMenuScreenTexts.SEARCH
         );
-        this.searchBox.setResponder(text -> {
-            assert this.modList != null;
-            this.modList.filter(text, false);
-        });
+        searchBox.setMaxLength(256);
+        searchBox.setHint(Component.literal(SearchArgumentType.TAG_STRING));
+
+
+        this.commandSuggestions = new SearchCommandSuggestions(this.minecraft, this, this.searchBox, this.font, true, true, 0, 7, false, 0xd0000000);
+        this.commandSuggestions.setAllowSuggestions(false);
+        this.commandSuggestions.updateCommandInfo();
+        this.search = new ModSearch();
+
+        this.onSearchUpdate(searchBox.getValue(), false);
+
+        searchBox.setResponder(this::onSearchUpdate);
 
         // Filters button
         Component sortingText = ModMenuConfig.SORTING.getButtonText();
@@ -167,7 +186,7 @@ public class ModsScreen extends Screen {
             ModMenuConfig.SORTING.cycleValue(this.minecraft.hasShiftDown() ? -1 : 1);
             ModMenuConfigManager.save();
             assert modList != null;
-            modList.reloadFilters();
+            modList.refreshEntries();
             button.setMessage(ModMenuConfig.SORTING.getButtonText());
         }).pos(this.filtersX, 45).size(sortingWidth, 20).build();
 
@@ -179,7 +198,7 @@ public class ModsScreen extends Screen {
             ModMenuConfig.SHOW_LIBRARIES.setValue(values[(values.length + value + (minecraft.hasShiftDown() ? -1 : 1) ) % values.length]);
             ModMenuConfigManager.save();
             assert modList != null;
-            modList.reloadFilters();
+            modList.refreshEntries();
             button.setMessage(ModMenuConfig.SHOW_LIBRARIES.getButtonText());
         }).pos(this.filtersX + sortingWidth + 2, 45).size(librariesWidth, 20).build();
 
@@ -292,9 +311,46 @@ public class ModsScreen extends Screen {
         this.keepFilterOptionsShown = true;
     }
 
+    private void onSearchUpdate(String val) {
+        onSearchUpdate(val, true);
+    }
+
+    private void onSearchUpdate(String val, boolean refreshEntries) {
+        assert this.commandSuggestions != null;
+
+        boolean empty = val.isEmpty();
+        this.commandSuggestions.setAllowSuggestions(!empty);
+        this.commandSuggestions.updateCommandInfo();
+        try {
+            if (empty) {
+                getSearch().setMatches(_ -> true);
+            } else {
+                this.dispatcher.execute(val.stripTrailing(), this);
+            }
+            if (refreshEntries) {
+                this.modList.refreshEntries(false);
+            }
+        } catch (CommandSyntaxException _) {
+
+        }
+    }
+
     @Override
     public boolean keyPressed(KeyEvent input) {
-        return super.keyPressed(input) || Objects.requireNonNull(this.searchBox).keyPressed(input);
+        assert this.commandSuggestions != null;
+        return acceptSuggestionInput() && this.commandSuggestions.keyPressed(input) || super.keyPressed(input) || Objects.requireNonNull(this.searchBox).keyPressed(input);
+    }
+
+    @Override
+    public boolean mouseScrolled(final double x, final double y, final double scrollX, final double scrollY) {
+        assert this.commandSuggestions != null;
+        return acceptSuggestionInput() && this.commandSuggestions.mouseScrolled(scrollY) || super.mouseScrolled(x, y, scrollX, scrollY);
+    }
+
+    @Override
+    public boolean mouseClicked(final MouseButtonEvent event, final boolean doubleClick) {
+        assert this.commandSuggestions != null;
+        return acceptSuggestionInput() && this.commandSuggestions.mouseClicked(event) || super.mouseClicked(event, doubleClick);
     }
 
     @Override
@@ -476,6 +532,11 @@ public class ModsScreen extends Screen {
                 );
             }
         }
+
+        if (acceptSuggestionInput()) {
+            assert this.commandSuggestions != null;
+            this.commandSuggestions.extractRenderState(drawContext, mouseX, mouseY);
+        }
     }
 
     private Component computeModCountText(boolean includeLibs, boolean onInit) {
@@ -524,6 +585,16 @@ public class ModsScreen extends Screen {
         } else {
             return new int[]{visible, total};
         }
+    }
+
+    @Override
+    protected void changeFocus(ComponentPath componentPath) {
+        super.changeFocus(componentPath);
+        if (commandSuggestions != null) commandSuggestions.setAllowSuggestions(acceptSuggestionInput());
+    }
+
+    private boolean acceptSuggestionInput() {
+        return this.searchBox != null && !this.searchBox.getValue().isEmpty() && searchBox.isFocused();
     }
 
     @Override
@@ -586,9 +657,9 @@ public class ModsScreen extends Screen {
         this.scrollPercent = scrollPercent;
     }
 
-    public String getSearchInput() {
-        assert this.searchBox != null;
-        return this.searchBox.getValue();
+    public ModSearch getSearch() {
+        assert this.search != null;
+        return this.search;
     }
 
     private boolean updateFiltersX(boolean onInit) {
@@ -686,5 +757,10 @@ public class ModsScreen extends Screen {
             LOGGER.error("Error from mod '{}'", modId, e);
             modScreenErrors.put(modId, e);
         }
+    }
+
+    @Override
+    protected Component getUsageNarration() {
+        return acceptSuggestionInput() && this.commandSuggestions != null && this.commandSuggestions.isVisible() ? this.commandSuggestions.getUsageNarration() : super.getUsageNarration();
     }
 }
