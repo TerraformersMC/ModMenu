@@ -134,7 +134,7 @@ public class MixinCommandSuggestions {
 
     @Definition(id = "clamp", method = "Lnet/minecraft/util/Mth;clamp(III)I")
     @Expression("clamp(?, ?, @(?))")
-    @ModifyExpressionValue(method = "updateUsageInfo", at = @At("MIXINEXTRAS:EXPRESSION"))
+    @ModifyExpressionValue(method = {"updateUsageInfo", "showSuggestions"}, at = @At("MIXINEXTRAS:EXPRESSION"))
     private int updateUsageInfo(int original) {
         if (!isSearchCommandSuggestions()) return original;
         return Integer.MAX_VALUE;
