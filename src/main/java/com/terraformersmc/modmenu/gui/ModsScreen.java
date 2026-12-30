@@ -338,19 +338,19 @@ public class ModsScreen extends Screen {
     @Override
     public boolean keyPressed(KeyEvent input) {
         assert this.commandSuggestions != null;
-        return this.commandSuggestions.keyPressed(input) || super.keyPressed(input) || Objects.requireNonNull(this.searchBox).keyPressed(input);
+        return acceptSuggestionInput() && this.commandSuggestions.keyPressed(input) || super.keyPressed(input) || Objects.requireNonNull(this.searchBox).keyPressed(input);
     }
 
     @Override
     public boolean mouseScrolled(final double x, final double y, final double scrollX, final double scrollY) {
         assert this.commandSuggestions != null;
-        return this.commandSuggestions.mouseScrolled(scrollY) || super.mouseScrolled(x, y, scrollX, scrollY);
+        return acceptSuggestionInput() && this.commandSuggestions.mouseScrolled(scrollY) || super.mouseScrolled(x, y, scrollX, scrollY);
     }
 
     @Override
     public boolean mouseClicked(final MouseButtonEvent event, final boolean doubleClick) {
         assert this.commandSuggestions != null;
-        return this.commandSuggestions.mouseClicked(event) || super.mouseClicked(event, doubleClick);
+        return acceptSuggestionInput() && this.commandSuggestions.mouseClicked(event) || super.mouseClicked(event, doubleClick);
     }
 
     @Override
@@ -533,7 +533,7 @@ public class ModsScreen extends Screen {
             }
         }
 
-        if (!this.searchBox.getValue().isEmpty() && searchBox.isFocused()) {
+        if (acceptSuggestionInput()) {
             assert this.commandSuggestions != null;
             this.commandSuggestions.extractRenderState(drawContext, mouseX, mouseY);
         }
@@ -590,7 +590,11 @@ public class ModsScreen extends Screen {
     @Override
     protected void changeFocus(ComponentPath componentPath) {
         super.changeFocus(componentPath);
-        if (commandSuggestions != null && searchBox != null) commandSuggestions.setAllowSuggestions(searchBox.isFocused() && !searchBox.getValue().isEmpty());
+        if (commandSuggestions != null) commandSuggestions.setAllowSuggestions(acceptSuggestionInput());
+    }
+
+    private boolean acceptSuggestionInput() {
+        return this.searchBox != null && !this.searchBox.getValue().isEmpty() && searchBox.isFocused();
     }
 
     @Override
@@ -757,6 +761,6 @@ public class ModsScreen extends Screen {
 
     @Override
     protected Component getUsageNarration() {
-        return this.commandSuggestions != null && this.commandSuggestions.isVisible() ? this.commandSuggestions.getUsageNarration() : super.getUsageNarration();
+        return acceptSuggestionInput() && this.commandSuggestions != null && this.commandSuggestions.isVisible() ? this.commandSuggestions.getUsageNarration() : super.getUsageNarration();
     }
 }
