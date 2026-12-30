@@ -9,6 +9,7 @@ import com.terraformersmc.modmenu.util.mod.Mod;
 
 public class ModSearch {
     private Predicate<Mod> matches = _ -> true;
+    public final SearchArgumentType.SearchTypes searchTypes = SearchArgumentType.collectAllTags();
 
     public ModSearch() {}
 

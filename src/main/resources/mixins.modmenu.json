@@ -8,6 +8,7 @@
   },
   "client": [
     "MixinCommandSuggestions",
+    "MixinCommandSuggestions$MixinSuggestionsList",
     "MixinPauseScreen",
     "MixinTitleScreen"
   ],

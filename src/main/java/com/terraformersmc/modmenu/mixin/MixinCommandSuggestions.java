@@ -3,6 +3,7 @@ package com.terraformersmc.modmenu.mixin;
 import com.llamalad7.mixinextras.expression.Definition;
 import com.llamalad7.mixinextras.expression.Expression;
 import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.v2.WrapWithCondition;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
@@ -12,6 +13,7 @@ import com.mojang.brigadier.ParseResults;
 import com.mojang.brigadier.StringReader;
 import com.mojang.brigadier.context.ParsedArgument;
 import com.mojang.brigadier.context.SuggestionContext;
+import com.mojang.brigadier.suggestion.Suggestion;
 import com.mojang.brigadier.tree.CommandNode;
 import com.terraformersmc.modmenu.gui.ModsScreen;
 import com.terraformersmc.modmenu.gui.widget.SearchCommandSuggestions;
@@ -24,6 +26,8 @@ import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.client.multiplayer.ClientSuggestionProvider;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Style;
+import net.minecraft.network.chat.TextColor;
+import net.minecraft.util.ARGB;
 import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -200,14 +204,31 @@ public class MixinCommandSuggestions {
             @Local(name = "argument") ParsedArgument<ClientSuggestionProvider, ?> argument
     ) {
         if (argument.getResult() instanceof SearchArgumentType.Search search) {
-            if (search instanceof SearchArgumentType.StringSearch stringSearch && stringSearch.isColored()) return original.call(instance, i);
+            Style searchColor = switch (search.getSearchColor()) {
+                case SearchArgumentType.InheritSearchColor _ -> (Style) original.call(instance, i);
+                case SearchArgumentType.NoSearchColor _ -> Style.EMPTY;
+                case SearchArgumentType.TextSearchColor(TextColor color) -> Style.EMPTY.withColor(color);
+            };
+            if (search instanceof SearchArgumentType.InvertedSearch) {
+                searchColor = searchColor.withShadowColor(ARGB.scaleRGB(TextColor.RED.getValue() | 0xFF000000, 0.25F));
+            }
 
-            return (E) Style.EMPTY.withColor(search.getColor());
+            return (E) searchColor;
         }
         return original.call(instance, i);
     }
     
     private @Unique boolean isSearchCommandSuggestions() {
         return (Object) this instanceof SearchCommandSuggestions;
+    }
+
+    @Mixin(CommandSuggestions.SuggestionsList.class)
+    public static final class MixinSuggestionsList {
+        @Definition(id = "keepSuggestions", field = "Lnet/minecraft/client/gui/components/CommandSuggestions;keepSuggestions:Z")
+        @Expression("?.keepSuggestions = ?")
+        @WrapWithCondition(method = "useSuggestion", at = @At("MIXINEXTRAS:EXPRESSION"))
+        private boolean clearAutoComplete(CommandSuggestions instance, boolean value, @Local(name = "suggestion") Suggestion suggestion) {
+            return !(suggestion instanceof SearchArgumentType.ClearAutoCompleteSuggestion);
+        }
     }
 }

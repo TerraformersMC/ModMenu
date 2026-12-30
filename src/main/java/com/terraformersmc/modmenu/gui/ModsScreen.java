@@ -325,7 +325,7 @@ public class ModsScreen extends Screen {
             if (empty) {
                 getSearch().setMatches(_ -> true);
             } else {
-                this.dispatcher.execute(val, this);
+                this.dispatcher.execute(val.stripTrailing(), this);
             }
             if (refreshEntries) {
                 this.modList.refreshEntries(false);
