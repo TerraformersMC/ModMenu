@@ -8,29 +8,30 @@ import com.terraformersmc.modmenu.ModMenu;
 import com.terraformersmc.modmenu.config.ModMenuConfig;
 import com.terraformersmc.modmenu.gui.ModsScreen;
 import com.terraformersmc.modmenu.util.mod.Mod;
+import com.terraformersmc.modmenu.util.mod.search.term.SearchTerm;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class SearchCommand {
 
-    private static boolean searchMatches(ModsScreen screen, Mod mod, List<SearchArgumentType.Search> searches) {
-        for (SearchArgumentType.Search search : searches) {
-            if (!search.matches(screen, mod)) {
+    private static boolean searchMatches(ModsScreen screen, Mod mod, List<SearchTerm> searchTerms) {
+        for (SearchTerm searchTerm : searchTerms) {
+            if (!searchTerm.matches(screen, mod)) {
                 return false;
             }
         }
         return true;
     }
 
-    private static boolean matches(ModsScreen screen, Mod mod, List<SearchArgumentType.Search> searches) {
+    private static boolean matches(ModsScreen screen, Mod mod, List<SearchTerm> searchTerms) {
         if (
             mod.isHidden() ||
             ModMenuConfig.SHOW_LIBRARIES.getValue().hideMod(mod, ModMenu.hasConfigScreen(mod.getId()))
         ) {
             return false;
         }
-        if (searchMatches(screen, mod, searches)) {
+        if (searchMatches(screen, mod, searchTerms)) {
             return true;
         }
 
@@ -43,7 +44,7 @@ public class SearchCommand {
                 ) {
                     continue;
                 }
-                if (searchMatches(screen, child, searches)) {
+                if (searchMatches(screen, child, searchTerms)) {
                     return true;
                 }
             }
@@ -62,19 +63,19 @@ public class SearchCommand {
             }
         });
 
-        RequiredArgumentBuilder<ModsScreen, SearchArgumentType.Search> q = null;
+        RequiredArgumentBuilder<ModsScreen, SearchTerm> q = null;
         for (int i = 100; i >= 0; i--) {
             int finalI = i;
-            RequiredArgumentBuilder<ModsScreen, SearchArgumentType.Search> argument1 = RequiredArgumentBuilder.<ModsScreen, SearchArgumentType.Search>
+            RequiredArgumentBuilder<ModsScreen, SearchTerm> argument1 = RequiredArgumentBuilder.<ModsScreen, SearchTerm>
                     argument("arg" + i, SearchArgumentType.search())
                     .suggests(SearchArgumentType.listSuggestions(i))
                     .executes(a -> {
                         ModSearch search = a.getSource().getSearch();
-                        List<SearchArgumentType.Search> searches = new ArrayList<>();
+                        List<SearchTerm> searchTerms = new ArrayList<>();
                 for (int j = 0; j <= finalI; j++) {
-                    searches.add(SearchArgumentType.getSearch(a, "arg" + j));
+                    searchTerms.add(SearchArgumentType.getSearch(a, "arg" + j));
                 }
-                search.setMatches(mod -> matches(a.getSource(), mod, searches));
+                search.setMatches(mod -> matches(a.getSource(), mod, searchTerms));
                 return 0;
             });
             if (q != null) argument1.then(q);

@@ -15,6 +15,10 @@ import com.terraformersmc.modmenu.ModMenu;
 import com.terraformersmc.modmenu.config.ModMenuConfig;
 import com.terraformersmc.modmenu.gui.ModsScreen;
 import com.terraformersmc.modmenu.util.mod.Mod;
+import com.terraformersmc.modmenu.util.mod.search.term.*;
+import com.terraformersmc.modmenu.util.mod.search.type.BasicTagSearchType;
+import com.terraformersmc.modmenu.util.mod.search.type.CompoundTagSearchType;
+import com.terraformersmc.modmenu.util.mod.search.type.SearchTypes;
 import net.minecraft.client.resources.language.I18n;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
@@ -26,12 +30,10 @@ import java.lang.invoke.VarHandle;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
-import java.util.Locale;
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
-import java.util.function.Consumer;
 
-public class SearchArgumentType implements ArgumentType<SearchArgumentType.Search> {
+public class SearchArgumentType implements ArgumentType<SearchTerm> {
     public static final char TAG_CHARACTER = '@';
     public static final String TAG_STRING = TAG_CHARACTER + ""; // This gets resolved to a constant at compile time
     public static final char NEGATION_CHARACTER = '!';
@@ -107,7 +109,7 @@ public class SearchArgumentType implements ArgumentType<SearchArgumentType.Searc
                 });
 
             } else if (value.search().contains(parse)) {
-                String formattedSearch = quoteString(value.search, quote);
+                String formattedSearch = quoteString(value.search(), quote);
                 formattedSearch = TAG_CHARACTER + formattedSearch;
 
                 if (inverted) formattedSearch = NEGATION_CHARACTER + formattedSearch;
@@ -170,23 +172,6 @@ public class SearchArgumentType implements ArgumentType<SearchArgumentType.Searc
         return formattedSearch;
     }
 
-    interface BasicModPredicate {
-        boolean matches(ModsScreen screen, Mod mod);
-    }
-
-    interface CompoundModPredicate {
-        boolean matches(ModsScreen screen, Mod mod, String rhs);
-    }
-
-    interface AutocompleteProvider {
-        void provide(ModsScreen screen, Consumer<String> consumer);
-    }
-
-    public record SearchTypes(List<BasicTagSearchType> basicTags, List<CompoundTagSearchType> compoundTags) {}
-
-    public record BasicTagSearchType(String search, BasicModPredicate matches, @Nullable TextColor color) {}
-    public record CompoundTagSearchType(String search, CompoundModPredicate matches, AutocompleteProvider autocomplete, @Nullable TextColor color) {}
-
     private static final TextColor CONFIGURABLE_COLOR = TextColor.GOLD;
     private static final TextColor HAS_UPDATE_COLOR = TextColor.fromRgb(0xb29be5);
     public static SearchTypes collectAllTags() {
@@ -237,44 +222,44 @@ public class SearchArgumentType implements ArgumentType<SearchArgumentType.Searc
     );
 
     @Override
-    public Search parse(StringReader reader) throws CommandSyntaxException {
+    public SearchTerm parse(StringReader reader) throws CommandSyntaxException {
         return parse(reader, null);
     }
 
     @Override
-    public <S> Search parse(StringReader reader, @Nullable S source) throws CommandSyntaxException {
+    public <S> SearchTerm parse(StringReader reader, @Nullable S source) throws CommandSyntaxException {
         return parse(reader, source instanceof ModsScreen screen ? screen : null, false);
     }
 
-    public Search parse(StringReader reader, @Nullable ModsScreen source, boolean alreadyNegating) throws CommandSyntaxException {
+    public SearchTerm parse(StringReader reader, @Nullable ModsScreen source, boolean alreadyNegating) throws CommandSyntaxException {
         if (reader.peek() == NEGATION_CHARACTER) {
             if (alreadyNegating) {
                 throw CommandSyntaxException.BUILT_IN_EXCEPTIONS.readerExpectedSymbol().create("!");
             }
             reader.skip();
             if (reader.getRemainingLength() == 0 || Character.isWhitespace(reader.peek())) throw CommandSyntaxException.BUILT_IN_EXCEPTIONS.readerExpectedSymbol().create("<space>");
-            return new InvertedSearch(parse(reader, source, true));
+            return new InvertedSearchTerm(parse(reader, source, true));
         }
         if (reader.peek() == TAG_CHARACTER) {
             reader.read();
             String name = StringArgumentType.string().parse(reader);
             if (reader.getRemainingLength() > 0 && reader.peek() == SPLIT_CHARACTER) {
                 List<CompoundTagSearchType> compoundTagSearchTypes = (source != null ? source.getSearch().searchTypes : collectAllTags()).compoundTags();
-                Optional<CompoundTagSearchType> compoundTagSearchType = compoundTagSearchTypes.stream().filter(a -> a.search.equals(name)).findAny();
+                Optional<CompoundTagSearchType> compoundTagSearchType = compoundTagSearchTypes.stream().filter(a -> a.search().equals(name)).findAny();
                 reader.skip();
                 if (reader.getRemainingLength() >= 0 && Character.isWhitespace(reader.peek())) throw CommandSyntaxException.BUILT_IN_EXCEPTIONS.readerExpectedSymbol().create("<space>");
                 String argument = StringArgumentType.string().parse(reader);
                 if (compoundTagSearchType.isEmpty()) {
                     throw ERROR_UNKNOWN_ITEM.createWithContext(reader, TAG_CHARACTER + name + SPLIT_CHARACTER + argument);
                 }
-                return new CompoundTagSearch(name, argument, compoundTagSearchType.get());
+                return new CompoundTagSearchTerm(name, argument, compoundTagSearchType.get());
             } else {
                 List<BasicTagSearchType> basicTagSearchTypes = (source != null ? source.getSearch().searchTypes : collectAllTags()).basicTags();
                 Optional<BasicTagSearchType> basicTagSearchType = basicTagSearchTypes.stream().filter(a -> a.search().equals(name)).findAny();
                 if (basicTagSearchType.isEmpty()) {
                     throw ERROR_UNKNOWN_ITEM.createWithContext(reader, TAG_CHARACTER + name);
                 }
-                return new BasicTagSearch(name, basicTagSearchType.get());
+                return new BasicTagSearchTerm(name, basicTagSearchType.get());
             }
         }
 
@@ -288,7 +273,7 @@ public class SearchArgumentType implements ArgumentType<SearchArgumentType.Searc
             }
 
             String rawString = reader.getString().substring(cursor, reader.getCursor());
-            return new StringSearch(parse, rawString.contains("'") || rawString.contains("\""));
+            return new ContentSearchTerm(parse, rawString.contains("'") || rawString.contains("\""));
         } catch (CommandSyntaxException e) {
             // Fall back to just parsing until the next space
             reader.setCursor(cursor);
@@ -297,94 +282,16 @@ public class SearchArgumentType implements ArgumentType<SearchArgumentType.Searc
                 builder.append(reader.read());
             }
 
-            return new StringSearch(builder.toString(), false);
+            return new ContentSearchTerm(builder.toString(), false);
         }
     }
 
-    public static Search getSearch(final CommandContext<?> context, final String name) {
-        return context.getArgument(name, Search.class);
+    public static SearchTerm getSearch(final CommandContext<?> context, final String name) {
+        return context.getArgument(name, SearchTerm.class);
     }
 
     @Override
     public String toString() {
         return "search()";
-    }
-
-    public sealed interface SearchColor {}
-
-    public record InheritSearchColor() implements SearchColor {}
-    public record NoSearchColor() implements SearchColor {}
-    public record TextSearchColor(@Nullable TextColor color) implements SearchColor {}
-
-    public interface Search {
-        boolean matches(ModsScreen screen, Mod mod);
-        SearchColor getSearchColor();
-    }
-    public sealed interface TagSearch extends Search {}
-    public record InvertedSearch(Search search) implements Search {
-
-        @Override
-        public boolean matches(ModsScreen screen, Mod mod) {
-            return !search().matches(screen, mod);
-        }
-
-        @Override
-        public SearchColor getSearchColor() {
-            return search().getSearchColor();
-        }
-    }
-    public record StringSearch(String content, boolean isColored) implements Search {
-        @Override
-        public boolean matches(ModsScreen screen, Mod mod) {
-            String content = this.content.toLowerCase(Locale.ROOT);
-            String modName = mod.getName().toLowerCase(Locale.ROOT);
-            String modTranslatedName = mod.getTranslatedName().toLowerCase(Locale.ROOT);
-            String modId = mod.getId().toLowerCase(Locale.ROOT);
-            String modDescription = mod.getDescription().toLowerCase(Locale.ROOT);
-            String modTranslatedDescription = mod.getTranslatedDescription().toLowerCase(Locale.ROOT);
-            String modSummary = mod.getSummary().toLowerCase(Locale.ROOT);
-
-            return modName.contains(content) // Search mod name
-                    || modTranslatedName.contains(content) // Search mod translated name
-                    || modId.contains(content) // Search mod ID
-                    || modDescription.contains(content) // Search mod description
-                    || modTranslatedDescription.contains(content) // Search mod translated description
-                    || modSummary.contains(content) // Search mod summary
-                    || authorMatches(mod, content); // Search via author
-        }
-
-        private static boolean authorMatches(Mod mod, String query) {
-            return mod.getAuthors().stream()
-                    .map(s -> s.toLowerCase(Locale.ROOT))
-                    .anyMatch(s -> s.contains(query));
-        }
-
-        @Override
-        public SearchColor getSearchColor() {
-            return isColored() ? new InheritSearchColor() : new NoSearchColor();
-        }
-    }
-    public record BasicTagSearch(String tag, BasicTagSearchType searchType) implements TagSearch {
-        @Override
-        public boolean matches(ModsScreen screen, Mod mod) {
-            return searchType.matches().matches(screen, mod);
-        }
-
-        @Override
-        public SearchColor getSearchColor() {
-            return new TextSearchColor(searchType().color());
-        }
-    }
-
-    public record CompoundTagSearch(String tag, String rhs, CompoundTagSearchType searchType) implements TagSearch {
-        @Override
-        public boolean matches(ModsScreen screen, Mod mod) {
-            return searchType.matches().matches(screen, mod, rhs());
-        }
-
-        @Override
-        public SearchColor getSearchColor() {
-            return new TextSearchColor(searchType().color());
-        }
     }
 }

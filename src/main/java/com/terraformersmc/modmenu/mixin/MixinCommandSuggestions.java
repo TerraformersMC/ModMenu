@@ -17,6 +17,11 @@ import com.mojang.brigadier.suggestion.Suggestion;
 import com.mojang.brigadier.tree.CommandNode;
 import com.terraformersmc.modmenu.gui.ModsScreen;
 import com.terraformersmc.modmenu.gui.widget.SearchCommandSuggestions;
+import com.terraformersmc.modmenu.util.mod.search.color.InheritSearchColor;
+import com.terraformersmc.modmenu.util.mod.search.color.NoSearchColor;
+import com.terraformersmc.modmenu.util.mod.search.color.TextSearchColor;
+import com.terraformersmc.modmenu.util.mod.search.term.InvertedSearchTerm;
+import com.terraformersmc.modmenu.util.mod.search.term.SearchTerm;
 import com.terraformersmc.modmenu.util.mod.search.SearchArgumentType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.components.CommandSuggestions;
@@ -203,13 +208,13 @@ public class MixinCommandSuggestions {
             Operation<E> original,
             @Local(name = "argument") ParsedArgument<ClientSuggestionProvider, ?> argument
     ) {
-        if (argument.getResult() instanceof SearchArgumentType.Search search) {
-            Style searchColor = switch (search.getSearchColor()) {
-                case SearchArgumentType.InheritSearchColor _ -> (Style) original.call(instance, i);
-                case SearchArgumentType.NoSearchColor _ -> Style.EMPTY;
-                case SearchArgumentType.TextSearchColor(TextColor color) -> Style.EMPTY.withColor(color);
+        if (argument.getResult() instanceof SearchTerm searchTerm) {
+            Style searchColor = switch (searchTerm.getSearchColor()) {
+                case InheritSearchColor _ -> (Style) original.call(instance, i);
+                case NoSearchColor _ -> Style.EMPTY;
+                case TextSearchColor(TextColor color) -> Style.EMPTY.withColor(color);
             };
-            if (search instanceof SearchArgumentType.InvertedSearch) {
+            if (searchTerm instanceof InvertedSearchTerm) {
                 searchColor = searchColor.withShadowColor(ARGB.scaleRGB(TextColor.RED.getValue() | 0xFF000000, 0.25F));
             }
 
