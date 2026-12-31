@@ -34,14 +34,19 @@ public class FabricIconHandler implements Closeable {
 
             try (InputStream inputStream = Files.newInputStream(path)) {
                 NativeImage image = NativeImage.read(Objects.requireNonNull(inputStream));
-                Validate.validState(image.getHeight() == image.getWidth(), "Must be square icon");
-                DynamicTexture tex = new DynamicTexture(() -> Identifier.fromNamespaceAndPath(ModMenu.MOD_ID, iconPath).toString(), image);
-                cacheModIcon(path, tex);
+                try {
+                    Validate.validState(image.getHeight() == image.getWidth(), "Must be square icon");
+                    DynamicTexture tex = new DynamicTexture(() -> Identifier.fromNamespaceAndPath(ModMenu.MOD_ID, iconPath).toString(), image);
+                    cacheModIcon(path, tex);
 
-                return tex;
+                    return tex;
+                } catch (Throwable t) {
+                    image.close();
+                    throw t;
+                }
             }
         } catch (IllegalStateException e) {
-            if (e.getMessage().equals("Must be square icon")) {
+            if ("Must be square icon".equals(e.getMessage())) {
                 LOGGER.error("Mod icon must be a square for icon source {}: {}",
                         iconSource.getMetadata().getId(),
                         iconPath
