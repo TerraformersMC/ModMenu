@@ -10,12 +10,17 @@ import net.fabricmc.loader.api.ModContainer;
 import net.fabricmc.loader.api.metadata.ContactInformation;
 import net.minecraft.client.renderer.texture.DynamicTexture;
 import org.jspecify.annotations.Nullable;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.util.*;
 
 public class FabricDummyParentMod implements Mod {
+    private static final Logger LOGGER = LoggerFactory.getLogger("Mod Menu | FabricDummyParentMod");
+
     private final String id;
     private final FabricMod host;
+    private boolean defaultIconWarning = true;
     private boolean childHasUpdate;
 
     public FabricDummyParentMod(FabricMod host, String id) {
@@ -42,7 +47,6 @@ public class FabricDummyParentMod implements Mod {
 
     @Override
     public DynamicTexture getIcon(FabricIconHandler iconHandler, int i) {
-        String iconSourceId = host.getId();
         FabricMod.ModMenuData.DummyParentData parentData = host.getModMenuData().getDummyParentData();
         String iconPath = null;
         if (parentData != null) {
@@ -51,20 +55,32 @@ public class FabricDummyParentMod implements Mod {
         if ("inherit".equals(iconPath)) {
             return host.getIcon(iconHandler, i);
         }
-        if (iconPath == null) {
-            iconSourceId = ModMenu.MOD_ID;
-            if (id.equals("fabric-api")) {
-                iconPath = "assets/" + ModMenu.MOD_ID + "/fabric.png";
-            } else {
-                iconPath = "assets/" + ModMenu.MOD_ID + "/unknown_parent.png";
+
+        DynamicTexture icon = null;
+        if (iconPath != null) {
+            String iconSourceId = host.getId();
+            ModContainer iconSource = FabricLoader.getInstance()
+                    .getModContainer(iconSourceId)
+                    .orElseThrow(() -> new RuntimeException("Cannot get ModContainer for Fabric mod with id " + iconSourceId));
+            icon = iconHandler.createIcon(iconSource, iconPath);
+            if (icon == null && defaultIconWarning) {
+                LOGGER.warn("Warning! Dummy parent mod {} has a broken icon, loading default icon", getId());
+                defaultIconWarning = false;
             }
         }
-        final String finalIconSourceId = iconSourceId;
-        ModContainer iconSource = FabricLoader.getInstance()
-                .getModContainer(iconSourceId)
-                .orElseThrow(() -> new RuntimeException("Cannot get ModContainer for Fabric mod with id " + finalIconSourceId));
+
+        if (icon == null) {
+            String defaultIconPath = id.equals("fabric-api")
+                    ? "assets/" + ModMenu.MOD_ID + "/fabric.png"
+                    : "assets/" + ModMenu.MOD_ID + "/unknown_parent.png";
+            ModContainer modMenuContainer = FabricLoader.getInstance()
+                    .getModContainer(ModMenu.MOD_ID)
+                    .orElseThrow(() -> new RuntimeException("Cannot get ModContainer for Fabric mod with id " + ModMenu.MOD_ID));
+            icon = iconHandler.createIcon(modMenuContainer, defaultIconPath);
+        }
+
         return Objects.requireNonNull(
-                iconHandler.createIcon(iconSource, iconPath),
+                icon,
                 "Mod icon for " + getId() + " is null somehow (should be filled with default in this case)"
         );
     }
